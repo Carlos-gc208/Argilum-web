@@ -1581,6 +1581,16 @@
       const tab = v.querySelector(`[role="tab"][data-pagina="${pag}"]`);
       if (tab) setTimeout(() => tab.focus({ preventScroll: true }), sinMovimiento() ? 0 : 450);
     });
+    // Enlaces desde otras páginas (index.html#ventana-espacio): abren esa sección y la analizan.
+    const DESDE_FUERA = { 'ventana-diagnostico': 'diagnostico', 'ventana-espacio': 'espacio', 'ventana-juegos': 'juegos' };
+    const abrirDesdeEnlace = () => {
+      const pag = DESDE_FUERA[decodeURIComponent(location.hash.slice(1))];
+      if (!pag || !ventana || !v) return;
+      v.closest('.ventana-figura').scrollIntoView({ block: 'start' });
+      ventana.abrir(pag, true);
+    };
+    abrirDesdeEnlace();
+    window.addEventListener('hashchange', abrirDesdeEnlace);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar);

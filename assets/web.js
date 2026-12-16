@@ -1,6 +1,6 @@
 /* Argilum · lo común a todas las páginas de la web: el tema (automático, claro u
-   oscuro), el menú del móvil, la sección actual en los menús y la aparición suave
-   de los bloques al llegar a ellos. El tema elegido se recuerda en este navegador
+   oscuro), el menú del móvil, la sección actual en el índice de la guía, los
+   enlaces antiguos de la portada y la aparición suave de los bloques al llegar a ellos. El tema elegido se recuerda en este navegador
    (localStorage, clave "argilum-tema"); no se envía a ningún sitio. */
 (() => {
   'use strict';
@@ -124,8 +124,28 @@
     }, { rootMargin: '-30% 0px -62% 0px' });
     new Set(pares.map(([, s]) => s)).forEach((s) => io.observe(s));
   }
-  vigilar(Array.from(document.querySelectorAll('.menu-principal a[href^="#"], .menu-movil a[href^="#"]')));
   vigilar(Array.from(document.querySelectorAll('.indice a[href^="#"]')));
+
+  /* Enlaces antiguos a apartados de la portada (#descarga…): ahora cada uno tiene su página. */
+  const MUDADOS = {
+    'que-hace': 'que-hace.html',
+    hallazgos: 'que-hace.html#hallazgos',
+    arreglos: 'arreglos.html',
+    nunca: 'arreglos.html#nunca',
+    promesas: 'arreglos.html#nunca',
+    privacidad: 'privacidad.html',
+    juegos: 'juegos.html',
+    descarga: 'descarga.html',
+    preguntas: 'descarga.html#preguntas',
+  };
+  if (document.querySelector('[data-portada]')) {
+    const ir = () => {
+      const destino = MUDADOS[decodeURIComponent(location.hash.slice(1))];
+      if (destino) location.replace(destino);
+    };
+    ir();
+    window.addEventListener('hashchange', ir);
+  }
 
   /* Aparición suave: solo lo que aún no se ve, para que nada parpadee -------- */
   const aparecen = Array.from(document.querySelectorAll('.aparece'));
