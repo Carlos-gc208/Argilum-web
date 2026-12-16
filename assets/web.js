@@ -3,14 +3,14 @@
    enlaces antiguos de la portada, la sombra de la cabecera al bajar y la
    aparición suave de los bloques al llegar a ellos. El tema elegido se recuerda
    en este navegador (localStorage, clave "argilum-tema"); no se envía a ningún
-   sitio. Todo el movimiento respeta la opción «reducir movimiento» del sistema. */
+   sitio. El movimiento se ve siempre, también si el sistema pide menos
+   (así lo decidió el propietario, 16/12/2026). */
 (() => {
   'use strict';
 
   const raiz = document.documentElement;
   const CLAVE = 'argilum-tema';
   const VALIDOS = ['auto', 'claro', 'oscuro'];
-  const reducir = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const CURVA = 'cubic-bezier(0.25, 1, 0.5, 1)';
 
   /* Dónde se tocó o se pulsó por última vez: de ahí sale el círculo del cambio de tema. */
@@ -32,7 +32,7 @@
       const antes = b.getAttribute('aria-checked') === 'true';
       b.setAttribute('aria-checked', String(sel));
       b.tabIndex = sel ? 0 : -1;
-      if (animar && sel && !antes && !reducir()) {
+      if (animar && sel && !antes) {
         // El icono del elegido gira un poco al marcarse.
         b.classList.remove('gira');
         void b.offsetWidth;
@@ -72,13 +72,13 @@
 
   let cambios = 0;
   // El tema nuevo se abre en círculo desde el botón pulsado. Sin esa función del
-  // navegador, o con «reducir movimiento», cambia sin más.
+  // navegador, cambia sin más.
   function ponerTema(valor, origen) {
     if (!VALIDOS.includes(valor) || valor === tema()) {
       actualizarControles();
       return;
     }
-    if (!document.startViewTransition || reducir()) {
+    if (!document.startViewTransition) {
       aplicar(valor);
       return;
     }
@@ -166,7 +166,7 @@
       boton.setAttribute('aria-expanded', 'false');
       const este = ++turno;
       const fin = () => { if (este === turno) menu.classList.remove('abierto', 'cerrando'); };
-      if (suave && !reducir()) {
+      if (suave) {
         menu.classList.add('cerrando');
         setTimeout(fin, 180);
       } else {
@@ -271,7 +271,7 @@
   const ventana = document.querySelector('.ventana');
   if (ventana) {
     document.addEventListener('click', (ev) => {
-      if (!ev.target.closest('a[href="#ventana"]') || reducir()) return;
+      if (!ev.target.closest('a[href="#ventana"]')) return;
       let hecho = false;
       const senalar = () => {
         if (hecho) return;
@@ -294,7 +294,7 @@
     Array.from(grupo.children).forEach((pieza) => pieza.classList.add('aparece'));
   });
   const aparecen = Array.from(document.querySelectorAll('.aparece'));
-  if (aparecen.length && 'IntersectionObserver' in window && !reducir()) {
+  if (aparecen.length && 'IntersectionObserver' in window) {
     const alto = window.innerHeight || 800;
     aparecen.forEach((el) => {
       if (el.getBoundingClientRect().top < alto) el.classList.add('visible');

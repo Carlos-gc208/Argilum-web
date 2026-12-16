@@ -54,5 +54,6 @@ algunas cosas del navegador solo funcionan a través de una dirección.)
 
 Las mismas que la ventana del programa (`docs/DISENO_VENTANA.md` en el proyecto de Argilum): los
 colores de la app, letra Segoe UI, sin degradados (salvo el del propio logo), sin emojis, el dorado
-solo para lo importante, sin palabras alarmistas ni exclamaciones, y nada que se mueva si el sistema
-pide menos movimiento. La web no carga nada de otros sitios y no usa cookies ni estadísticas.
+solo para lo importante y sin palabras alarmistas ni exclamaciones. Una diferencia con el programa:
+el movimiento de la web se ve siempre, también si el sistema pide menos (así lo decidió el
+propietario el 16/12/2026). La web no carga nada de otros sitios y no usa cookies ni estadísticas.

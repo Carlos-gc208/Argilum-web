@@ -18,7 +18,6 @@
   const utc = (d) => `${d.getUTCFullYear()}-${dos(d.getUTCMonth() + 1)}-${dos(d.getUTCDate())} ${dos(d.getUTCHours())}:${dos(d.getUTCMinutes())} UTC`;
   const cuandoResultado = (d) => (d.toDateString() === new Date().toDateString()
     ? `Hoy a las ${hora(d)}` : `El ${fecha(d)} a las ${hora(d)}`);
-  const sinMovimiento = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   let contadorIds = 0;
   const nuevoId = (p) => `${p}-${++contadorIds}`;
@@ -745,7 +744,7 @@
       const tab = tabs.find((t) => t.dataset.pagina === st.pagina);
       if (!tab) return;
       const y = tab.offsetTop + (tab.offsetHeight - 16) / 2;
-      if (animar && yMarca !== null && yMarca !== y && !sinMovimiento() && marca.animate) {
+      if (animar && yMarca !== null && yMarca !== y && marca.animate) {
         const alto = Math.abs(y - yMarca) + 16;
         marca.animate([
           { top: `${yMarca}px`, height: '16px' },
@@ -778,7 +777,7 @@
         comparar: pagComparar, historial: pagHistorial, ajustes: pagAjustes
       }[st.pagina]();
       pagina.innerHTML = html;
-      if (op.entra && !sinMovimiento()) {
+      if (op.entra) {
         pagina.classList.remove('ap-entra');
         void pagina.offsetWidth;
         pagina.classList.add('ap-entra');
@@ -1211,7 +1210,7 @@
             const nueva = pagina.querySelector(`.ap-pestana[data-pestana="${b.dataset.pestana}"]`);
             if (nueva) nueva.focus({ preventScroll: true });
             const panel = pagina.querySelector('[role="tabpanel"]');
-            if (panel && !sinMovimiento()) panel.classList.add('ap-entra');
+            if (panel) panel.classList.add('ap-entra');
           }
           break;
         case 'elegir':
@@ -1576,10 +1575,10 @@
       if (!a || !ventana || !v) return;
       ev.preventDefault();
       const [pag, analisis] = a.dataset.abrirVentana.split(':');
-      v.closest('.ventana-figura').scrollIntoView({ behavior: sinMovimiento() ? 'auto' : 'smooth', block: 'start' });
+      v.closest('.ventana-figura').scrollIntoView({ behavior: 'smooth', block: 'start' });
       ventana.abrir(pag, analisis === 'analizar');
       const tab = v.querySelector(`[role="tab"][data-pagina="${pag}"]`);
-      if (tab) setTimeout(() => tab.focus({ preventScroll: true }), sinMovimiento() ? 0 : 450);
+      if (tab) setTimeout(() => tab.focus({ preventScroll: true }), 450);
     });
     // Enlaces desde otras páginas (index.html#ventana-espacio): abren esa sección y la analizan.
     const DESDE_FUERA = { 'ventana-diagnostico': 'diagnostico', 'ventana-espacio': 'espacio', 'ventana-juegos': 'juegos' };

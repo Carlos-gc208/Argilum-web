@@ -200,9 +200,7 @@ html {
   background: var(--fondo);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -1483,15 +1481,13 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .no-encontrada p { margin-top: 16px; color: var(--suave); max-width: 36rem; font-size: 1.125rem; }
 .no-encontrada .portada-botones { margin-top: 28px; }
 
-/* 19. Aparecer al llegar (solo con JavaScript y si no se pide menos movimiento).
+/* 19. Aparecer al llegar (solo con JavaScript).
    Lo que llega a la vez entra escalonado: web.js le pone --i (0, 1, 2…). */
-@media (prefers-reduced-motion: no-preference) {
-  .js-listo .aparece {
-    transition: opacity var(--entrar) var(--curva), transform var(--entrar) var(--curva);
-    transition-delay: calc(var(--i, 0) * var(--escalon));
-  }
-  .js-listo .aparece:not(.visible) { opacity: 0; transform: translateY(16px); }
+.js-listo .aparece {
+  transition: opacity var(--entrar) var(--curva), transform var(--entrar) var(--curva);
+  transition-delay: calc(var(--i, 0) * var(--escalon));
 }
+.js-listo .aparece:not(.visible) { opacity: 0; transform: translateY(16px); }
 
 /* ==========================================================================
    20. La ventana de Argilum (réplica)
@@ -1672,9 +1668,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   padding: 26px 28px 36px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .ap-entra { animation: ap-entra var(--mover) var(--curva) both; }
-}
+.ap-entra { animation: ap-entra var(--mover) var(--curva) both; }
 @keyframes ap-entra {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
@@ -1893,9 +1887,6 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 @keyframes ap-indeterminado {
   from { transform: translateX(-100%); }
   to { transform: translateX(320%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ap-progreso::before { animation: none; width: 100%; opacity: 0.45; }
 }
 .ap-analizando-fila {
   display: flex;
@@ -2329,10 +2320,8 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   background: var(--velo);
   overflow: auto;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .ap-capa { animation: ap-funde var(--normal) var(--curva) both; }
-  .ap-capa .ap-dialogo { animation: ap-entra var(--mover) var(--curva) both; }
-}
+.ap-capa { animation: ap-funde var(--normal) var(--curva) both; }
+.ap-capa .ap-dialogo { animation: ap-entra var(--mover) var(--curva) both; }
 
 .ap-dialogo {
   container: dialogo / inline-size;
@@ -2466,7 +2455,8 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 
 /* ==========================================================================
    21. Movimiento e interacción
-   Con la curva del programa y solo si el sistema no pide menos movimiento.
+   Con la curva del programa. Se ve siempre, también si el sistema pide menos
+   movimiento: así lo decidió el propietario (16/12/2026).
    Nada cambia de sitio ni de color: solo cómo entra cada cosa y cómo responde
    al ratón, al dedo y al teclado. Las animaciones se llaman "argilum-…":
    web.js las reconoce por ese nombre.
@@ -2491,41 +2481,37 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 }
 
 /* 21.1 Al abrir cada página, su cabecera y lo primero que se ve entran en orden. */
-@media (prefers-reduced-motion: no-preference) {
-  .pagina-cabeza > *,
-  .portada-texto > :not(.hechos),
-  .hechos > li,
-  .no-encontrada > *,
-  .pagina-cabeza + :is(.acciones, .dos-columnas, .descarga, .con-indice) > *,
-  .pagina-cabeza + .novedades > :nth-child(-n+3) {
-    animation-name: argilum-subir;
-    animation-duration: var(--entrar);
-    animation-timing-function: var(--curva);
-    animation-fill-mode: backwards;
-  }
-  :is(.pagina-cabeza, .portada-texto, .no-encontrada) > :nth-child(2) { animation-delay: 70ms; }
-  :is(.pagina-cabeza, .portada-texto, .no-encontrada) > :nth-child(3) { animation-delay: 140ms; }
-  :is(.pagina-cabeza, .portada-texto, .no-encontrada) > :nth-child(4) { animation-delay: 210ms; }
-  .hechos > li { animation-delay: 280ms; }
-  .hechos > li:nth-child(2) { animation-delay: 330ms; }
-  .hechos > li:nth-child(3) { animation-delay: 380ms; }
-  .hechos > li:nth-child(4) { animation-delay: 430ms; }
-  .pagina-cabeza + * > :nth-child(1) { animation-delay: 240ms; }
-  .pagina-cabeza + * > :nth-child(2) { animation-delay: 310ms; }
-  .pagina-cabeza + * > :nth-child(3) { animation-delay: 380ms; }
-  .portada .ventana-figura { animation: argilum-subir-ventana 900ms var(--curva) 300ms backwards; }
+.pagina-cabeza > *,
+.portada-texto > :not(.hechos),
+.hechos > li,
+.no-encontrada > *,
+.pagina-cabeza + :is(.acciones, .dos-columnas, .descarga, .con-indice) > *,
+.pagina-cabeza + .novedades > :nth-child(-n+3) {
+  animation-name: argilum-subir;
+  animation-duration: var(--entrar);
+  animation-timing-function: var(--curva);
+  animation-fill-mode: backwards;
 }
+:is(.pagina-cabeza, .portada-texto, .no-encontrada) > :nth-child(2) { animation-delay: 70ms; }
+:is(.pagina-cabeza, .portada-texto, .no-encontrada) > :nth-child(3) { animation-delay: 140ms; }
+:is(.pagina-cabeza, .portada-texto, .no-encontrada) > :nth-child(4) { animation-delay: 210ms; }
+.hechos > li { animation-delay: 280ms; }
+.hechos > li:nth-child(2) { animation-delay: 330ms; }
+.hechos > li:nth-child(3) { animation-delay: 380ms; }
+.hechos > li:nth-child(4) { animation-delay: 430ms; }
+.pagina-cabeza + * > :nth-child(1) { animation-delay: 240ms; }
+.pagina-cabeza + * > :nth-child(2) { animation-delay: 310ms; }
+.pagina-cabeza + * > :nth-child(3) { animation-delay: 380ms; }
+.portada .ventana-figura { animation: argilum-subir-ventana 900ms var(--curva) 300ms backwards; }
 
 /* 21.2 Al pasar de una página a otra, la cabecera se queda quieta y el resto se funde.
    La raya dorada de la sección actual se desliza hasta la nueva. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  .cabecera { view-transition-name: cabecera; }
-  .menu-principal a[aria-current]::after { view-transition-name: seccion-actual; }
-  ::view-transition-old(root) { animation: argilum-salir 160ms var(--curva) both; }
-  ::view-transition-new(root) { animation: argilum-llegar 300ms var(--curva) 60ms both; }
-  ::view-transition-group(seccion-actual) { animation-duration: 450ms; animation-timing-function: var(--curva); }
-}
+@view-transition { navigation: auto; }
+.cabecera { view-transition-name: cabecera; }
+.menu-principal a[aria-current]::after { view-transition-name: seccion-actual; }
+::view-transition-old(root) { animation: argilum-salir 160ms var(--curva) both; }
+::view-transition-new(root) { animation: argilum-llegar 300ms var(--curva) 60ms both; }
+::view-transition-group(seccion-actual) { animation-duration: 450ms; animation-timing-function: var(--curva); }
 
 /* 21.3 Cambio de tema: el nuevo se abre en círculo desde el botón pulsado
    (web.js lo anima). Mientras dura, la página entera es una sola foto. */
@@ -2549,10 +2535,8 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 }
 .tema button { position: relative; }
 .tema button[aria-checked="true"] { background: transparent; }
-@media (prefers-reduced-motion: no-preference) {
-  .tema-listo .tema::before { transition: transform var(--mover) var(--curva); }
-  .tema button.gira .icono { animation: argilum-girar 480ms var(--curva); }
-}
+.tema-listo .tema::before { transition: transform var(--mover) var(--curva); }
+.tema button.gira .icono { animation: argilum-girar 480ms var(--curva); }
 
 /* 21.4 La cabecera gana una sombra suave en cuanto se baja por la página. */
 .cabecera { transition: box-shadow var(--normal) var(--curva); }
@@ -2575,26 +2559,24 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 }
 .pie nav a:hover { text-decoration-color: currentColor; }
 
-@media (prefers-reduced-motion: no-preference) {
-  a { transition: text-decoration-thickness var(--rapido) var(--curva), text-decoration-color var(--rapido) var(--curva); }
-  .paginas a, .secuencia a {
-    transition: background-color var(--rapido) var(--curva), border-color var(--rapido) var(--curva),
-      transform var(--normal) var(--curva), box-shadow var(--normal) var(--curva);
-  }
-  .boton {
-    transition: background-color var(--rapido) var(--curva), border-color var(--rapido) var(--curva), color var(--rapido) var(--curva),
-      transform var(--normal) var(--curva), box-shadow var(--normal) var(--curva);
-  }
-  .menu-principal a, .menu-boton {
-    transition: background-color var(--rapido) var(--curva), color var(--rapido) var(--curva), transform var(--normal) var(--curva);
-  }
-  .paginas-flecha, .paginas-icono, .secuencia .icono { transition: transform var(--normal) var(--curva); }
-  .pregunta[open] .pregunta-respuesta { animation: argilum-aparecer var(--mover) var(--curva) backwards; }
-  :is(a, button, summary):focus-visible:not(.ap *) { animation: argilum-foco 200ms var(--curva); }
-  .ventana.llamada { outline: 2px solid transparent; animation: argilum-llamada 1300ms var(--curva); }
+a { transition: text-decoration-thickness var(--rapido) var(--curva), text-decoration-color var(--rapido) var(--curva); }
+.paginas a, .secuencia a {
+  transition: background-color var(--rapido) var(--curva), border-color var(--rapido) var(--curva),
+    transform var(--normal) var(--curva), box-shadow var(--normal) var(--curva);
 }
+.boton {
+  transition: background-color var(--rapido) var(--curva), border-color var(--rapido) var(--curva), color var(--rapido) var(--curva),
+    transform var(--normal) var(--curva), box-shadow var(--normal) var(--curva);
+}
+.menu-principal a, .menu-boton {
+  transition: background-color var(--rapido) var(--curva), color var(--rapido) var(--curva), transform var(--normal) var(--curva);
+}
+.paginas-flecha, .paginas-icono, .secuencia .icono { transition: transform var(--normal) var(--curva); }
+.pregunta[open] .pregunta-respuesta { animation: argilum-aparecer var(--mover) var(--curva) backwards; }
+:is(a, button, summary):focus-visible:not(.ap *) { animation: argilum-foco 200ms var(--curva); }
+.ventana.llamada { outline: 2px solid transparent; animation: argilum-llamada 1300ms var(--curva); }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) {
   .paginas a:hover, .secuencia a:hover { transform: translateY(-2px); box-shadow: var(--sombra-alzada); }
   .paginas a:hover .paginas-flecha { transform: translateX(3px); }
   .paginas a:hover .paginas-icono { transform: scale(1.06); }
@@ -2609,30 +2591,26 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 }
 
 /* Al pulsar (va después del ratón para ganarle). */
-@media (prefers-reduced-motion: no-preference) {
-  .paginas a:active, .secuencia a:active { transform: scale(0.985); box-shadow: 0 1px 3px var(--sombra-tarjeta); transition-duration: 50ms; }
-  .boton:not([aria-disabled="true"]):active,
-  .menu-principal .menu-descarga a:active,
-  .menu-boton:active { transform: scale(0.97); box-shadow: none; transition-duration: 50ms; }
-}
+.paginas a:active, .secuencia a:active { transform: scale(0.985); box-shadow: 0 1px 3px var(--sombra-tarjeta); transition-duration: 50ms; }
+.boton:not([aria-disabled="true"]):active,
+.menu-principal .menu-descarga a:active,
+.menu-boton:active { transform: scale(0.97); box-shadow: none; transition-duration: 50ms; }
 
 /* 21.7 El menú del móvil se despliega y se pliega; sus enlaces entran en orden. */
-@media (prefers-reduced-motion: no-preference) {
-  .menu-movil.abierto { animation: argilum-aparecer var(--mover) var(--curva); }
-  .menu-movil.abierto li,
-  .menu-movil.abierto .menu-movil-tema { animation: argilum-subir-poco var(--mover) var(--curva) backwards; }
-  .menu-movil.abierto li:nth-child(2) { animation-delay: 25ms; }
-  .menu-movil.abierto li:nth-child(3) { animation-delay: 50ms; }
-  .menu-movil.abierto li:nth-child(4) { animation-delay: 75ms; }
-  .menu-movil.abierto li:nth-child(5) { animation-delay: 100ms; }
-  .menu-movil.abierto li:nth-child(6) { animation-delay: 125ms; }
-  .menu-movil.abierto li:nth-child(7) { animation-delay: 150ms; }
-  .menu-movil.abierto li:nth-child(n+8) { animation-delay: 175ms; }
-  .menu-movil.abierto .menu-movil-tema { animation-delay: 200ms; }
-  .menu-movil.cerrando { animation: argilum-plegar 160ms var(--curva) forwards; }
-  .menu-movil.cerrando li,
-  .menu-movil.cerrando .menu-movil-tema { animation: none; }
-}
+.menu-movil.abierto { animation: argilum-aparecer var(--mover) var(--curva); }
+.menu-movil.abierto li,
+.menu-movil.abierto .menu-movil-tema { animation: argilum-subir-poco var(--mover) var(--curva) backwards; }
+.menu-movil.abierto li:nth-child(2) { animation-delay: 25ms; }
+.menu-movil.abierto li:nth-child(3) { animation-delay: 50ms; }
+.menu-movil.abierto li:nth-child(4) { animation-delay: 75ms; }
+.menu-movil.abierto li:nth-child(5) { animation-delay: 100ms; }
+.menu-movil.abierto li:nth-child(6) { animation-delay: 125ms; }
+.menu-movil.abierto li:nth-child(7) { animation-delay: 150ms; }
+.menu-movil.abierto li:nth-child(n+8) { animation-delay: 175ms; }
+.menu-movil.abierto .menu-movil-tema { animation-delay: 200ms; }
+.menu-movil.cerrando { animation: argilum-plegar 160ms var(--curva) forwards; }
+.menu-movil.cerrando li,
+.menu-movil.cerrando .menu-movil-tema { animation: none; }
 
 @media print {
   .cabecera, .menu-movil, .tema, .ventana-figura, .demo, .portada-botones, .saltar, .indice { display: none !important; }
