@@ -3,320 +3,208 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Argilum</title>
-<meta name="claude:search" content="Página web de presentación de Argilum, un programa de diagnóstico para PC con Windows. Explica qué revisa, cómo se leen sus hallazgos, su privacidad y sus requisitos. Diseño sobrio en azul marino y dorado con una maqueta de la ventana del programa. Es una landing page de producto de software.">
-<meta name="description" content="Argilum revisa tu PC con Windows y te explica lo que ve, en palabras claras. Solo lee, no usa internet y solo arregla con tu permiso.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B2D54'/%3E%3Cpath d='M9 24 16 8l7 16M12 18h8' stroke='%23F2B84B' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>
-:root{color-scheme:light dark;
---navy:#1B2D54;--gold:#F2B84B;
---bg:light-dark(#F3F4F6,#17191D);--srf:light-dark(#FFFFFF,#1F2227);--line:light-dark(#DADDE2,#30343B);
---ink:light-dark(#1B1F24,#E7E9EC);--soft:light-dark(#5B6470,#A0A7B1);
---acc:light-dark(#1B2D54,#F2B84B);--onacc:light-dark(#FFFFFF,#17191D);
---crit:light-dark(#B42318,#F97066);--warn:light-dark(#B54708,#FDB022);--info:light-dark(#175CD3,#84ADFF);--ok:light-dark(#067647,#47CD89)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
-h1{font-size:clamp(36px,5.4vw,56px);font-weight:700}
-h2{font-size:clamp(28px,3.6vw,42px);font-weight:700}
-h3{font-size:20px;font-weight:600;line-height:1.25}
-p{margin:0 0 1em}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:background .1s}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-
-/* cabecera */
-header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
-header .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none}
-.logo svg{width:30px;height:30px}
-nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
-nav a{text-decoration:none;opacity:.85;font-size:15px}
-nav a:hover{opacity:1}
-@media(max-width:760px){nav{display:none}}
-
-/* portada */
-.hero{background:var(--navy);color:#fff;padding:clamp(40px,7vw,90px) 0 clamp(56px,8vw,110px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,64px);align-items:center}
-.hero p.lead{font-size:20px;color:#D5DBE8;max-width:34em}
-.hero .btn.main{background:var(--gold);color:#17191D}
-.hero .btn.main:hover{background:#F5C76E}
-.hero .btn.sec{border-color:#5A6B90;color:#fff}
-.hero .btn.sec:hover{background:#24386A}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
-.small{font-size:14px;color:#AEB8CE}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-
-/* maqueta de la ventana */
-.win{background:#141619;border:1px solid #30343B;border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden;color:#E7E9EC;font-size:14px;display:grid;grid-template-columns:150px minmax(0,1fr)}
-.win .bar{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:9px 14px;background:#1A1D21;font-size:13px;font-weight:600}
-.win .bar svg{width:18px;height:18px}
-.win .bar i{margin-left:auto;letter-spacing:14px;color:#A0A7B1;font-style:normal}
-.side{background:#1A1D21;padding:8px 8px 14px}
-.side div{padding:7px 10px;border-radius:5px;color:#A0A7B1;position:relative}
-.side div.on{background:#262A31;color:#fff}
-.side div.on::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--gold)}
-.main{padding:18px 20px 20px}
-.main .sum{font-size:20px;font-weight:600;margin-bottom:2px}
-.main .when{color:#A0A7B1;font-size:12.5px;margin-bottom:14px}
-.glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.glance div{background:#1F2227;border:1px solid #30343B;border-radius:6px;padding:8px 10px}
-.glance b{display:block;font-size:13px;font-weight:600}
-.glance span{color:#A0A7B1;font-size:12.5px}
-.meter{height:6px;background:#30343B;border-radius:3px;margin-top:6px;overflow:hidden}
-.meter u{display:block;height:100%;background:#FDB022}
-.find{display:flex;gap:10px;align-items:baseline;background:#1F2227;border:1px solid #30343B;border-radius:6px;padding:9px 12px;margin-top:6px;flex-wrap:wrap}
-.tag{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:4px;border:1px solid currentColor}
-.find small{color:#A0A7B1;margin-left:auto}
-@media(max-width:520px){.win{grid-template-columns:minmax(0,1fr)}.side{display:none}}
-
-/* bandas */
-section{padding:clamp(56px,8vw,100px) 0}
-.intro{max-width:42em;color:var(--soft);font-size:18px;margin-bottom:40px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:var(--srf);border:1px solid var(--line);border-radius:10px;padding:26px}
-.card p{color:var(--soft);margin:0}
-.card .t{color:var(--soft);font-size:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.ico{width:40px;height:40px;border-radius:8px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;margin-bottom:16px}
-.ico svg{width:22px;height:22px}
-
-/* promesas */
-.promise{background:var(--srf);border-block:1px solid var(--line)}
-.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px 40px}
-.plist h3{display:flex;gap:10px;align-items:center}
-.plist h3::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px light-dark(#FCEFD3,#3A3120)}
-.plist p{color:var(--soft);margin:0}
-
-/* hallazgo explicado */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
-@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
-.finding{background:var(--srf);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.finding .head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:18px 22px;border-bottom:1px solid var(--line)}
-.finding .head b{font-size:18px}
-.finding .head small{color:var(--soft);margin-left:auto}
-.finding dl{margin:0;padding:8px 22px 18px}
-.finding dt{font-weight:600;margin-top:12px;font-size:15px}
-.finding dd{margin:2px 0 0;color:var(--soft);font-size:15.5px}
-.levels{display:grid;gap:14px;margin-top:8px}
-.levels div{display:flex;gap:14px;align-items:baseline}
-.levels .tag{flex:none;min-width:104px;text-align:center}
-.levels p{margin:0;color:var(--soft)}
-
-/* juegos */
-.games{background:var(--navy);color:#fff}
-.games .intro{color:#C9D1E2}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.cols div{border:1px solid #3A4B72;border-radius:10px;padding:24px}
-.cols h3{color:var(--gold)}
-.cols ul{margin:0;padding-left:20px;color:#D5DBE8}
-.cols li{margin:4px 0}
-
-/* descarga */
-.dl{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:center}
-@media(max-width:860px){.dl{grid-template-columns:minmax(0,1fr)}}
-.req{background:var(--srf);border:1px solid var(--line);border-radius:10px;padding:8px 24px}
-.req div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.req div:last-child{border:0}
-.req span{color:var(--soft)}
-.soon{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;background:var(--acc);color:var(--onacc);font-weight:600}
-
-/* preguntas */
-details{background:var(--srf);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
-summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px}
-summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{padding:0 20px 6px;color:var(--soft)}
-.faq{max-width:820px}
-
-footer{background:var(--navy);color:#AEB8CE;padding:36px 0;font-size:15px}
-footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
-footer .logo{color:#fff;font-size:17px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+<title>Argilum · Entiende qué le pasa a tu PC, en palabras claras</title>
+<meta name="description" content="Argilum revisa tu PC con Windows y te explica lo que ve, en palabras claras: memoria, discos, espacio, tarjeta gráfica y programas de inicio. No usa internet y solo arregla algo con tu permiso.">
+<link rel="canonical" href="https://argilum.com/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Argilum">
+<meta property="og:title" content="Argilum · Entiende qué le pasa a tu PC, en palabras claras">
+<meta property="og:description" content="Revisa tu PC con Windows y te explica lo que ve. No usa internet y solo arregla algo con tu permiso.">
+<meta property="og:url" content="https://argilum.com/">
+<meta property="og:image" content="https://argilum.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La ventana de Argilum con el resultado de un diagnóstico de ejemplo.">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('argilum-tema');if(t==='claro'||t==='oscuro')d.dataset.tema=t;}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/argilum.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Argilum",
+  "description": "Diagnóstico para PC con Windows: revisa el equipo y explica lo que ve, en palabras claras. No usa internet y solo arregla algo con permiso.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "0.1.0",
+  "inLanguage": "es",
+  "url": "https://argilum.com/",
+  "image": "https://argilum.com/assets/og.png"
+}
+</script>
+<script src="assets/web.js" defer></script>
+<script src="assets/ejemplo.js" defer></script>
+<script src="assets/ventana.js" defer></script>
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="Argilum, inicio">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#24386A"/><path d="M9 24 16 8l7 16M12 18h8" stroke="#F2B84B" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Argilum
+<header class="cabecera">
+  <div class="contenedor cabecera-fila">
+    <a class="marca" href="./">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="logo-fondo" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1B2D54"/><stop offset="1" stop-color="#0D172E"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#logo-fondo)"/><polyline points="27,80 50,20 73,80" fill="none" stroke="#FFC44D" stroke-width="11.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="60" r="8.5" fill="#F6F2E2"/></svg>
+      <span>Argilum</span>
     </a>
-    <nav aria-label="Secciones">
-      <a href="#que-hace">Qué hace</a>
-      <a href="#promesas">Lo que nunca hace</a>
-      <a href="#hallazgos">Cómo te lo explica</a>
-      <a href="#juegos">Para juegos</a>
-      <a href="#descarga">Descarga</a>
-      <a href="#preguntas">Preguntas</a>
+    <nav class="menu-principal" aria-label="Principal">
+      <ul>
+        <li><a href="que-hace.html">Qué hace</a></li>
+        <li><a href="arreglos.html">Arreglos</a></li>
+        <li><a href="privacidad.html">Privacidad</a></li>
+        <li><a href="juegos.html">Juegos</a></li>
+        <li><a href="guia.html">Guía</a></li>
+        <li class="menu-descarga"><a href="descarga.html"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descarga</a></li>
+      </ul>
     </nav>
+    <div class="tema tema--cabecera" role="radiogroup" aria-label="Tema de la web">
+      <button type="button" role="radio" aria-checked="true" data-tema-valor="auto" title="Automático: el mismo que tu sistema"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="oculto-visual">Automático</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-tema-valor="claro" title="Claro"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="oculto-visual">Claro</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-tema-valor="oscuro" title="Oscuro"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="oculto-visual">Oscuro</span></button>
+    </div>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-movil"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="menu-boton-texto">Menú</span></button>
+  </div>
+  <div class="menu-movil" id="menu-movil">
+    <div class="contenedor">
+      <ul>
+        <li><a href="./" aria-current="page">Inicio</a></li>
+        <li><a href="que-hace.html">Qué hace</a></li>
+        <li><a href="arreglos.html">Arreglos con tu permiso</a></li>
+        <li><a href="privacidad.html">Privacidad</a></li>
+        <li><a href="juegos.html">Para quien juega</a></li>
+        <li><a href="guia.html">Guía de uso</a></li>
+        <li><a href="novedades.html">Novedades</a></li>
+      </ul>
+      <div class="menu-movil-tema">
+        <span>Tema de la web</span>
+        <div class="tema" role="radiogroup" aria-label="Tema de la web">
+      <button type="button" role="radio" aria-checked="true" data-tema-valor="auto" title="Automático"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="oculto-visual">Automático</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-tema-valor="claro" title="Claro"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="oculto-visual">Claro</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-tema-valor="oscuro" title="Oscuro"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="oculto-visual">Oscuro</span></button>
+    </div>
+      </div>
+    </div>
   </div>
 </header>
 
-<div class="hero" id="inicio">
-  <div class="wrap">
-    <div>
-      <h1>Entiende qué le pasa a tu PC, en palabras claras</h1>
-      <p class="lead">Argilum revisa tu equipo con Windows y te explica lo que ve: memoria, discos, espacio, Windows y programas de inicio. Te dice qué conviene mirar, por qué y cómo hacerlo tú.</p>
-      <div class="ctas">
-        <a class="btn main" href="#descarga">Quiero probarlo</a>
-        <a class="btn sec" href="#que-hace">Ver qué hace</a>
-      </div>
-      <p class="small">Para Windows 10 y 11. Solo lee, no usa internet y no pide permisos de administrador.</p>
-    </div>
-
-    <div class="win" role="img" aria-label="Ventana de Argilum con el resultado de una revisión: hay 2 cosas que conviene mirar">
-      <div class="bar">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#24386A"/><path d="M9 24 16 8l7 16M12 18h8" stroke="#F2B84B" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Argilum <i>–▢✕</i>
-      </div>
-      <div class="side">
-        <div>Inicio</div><div class="on">Diagnóstico</div><div>Espacio</div><div>Juegos</div><div>Comparar</div><div>Historial</div><div>Ajustes</div>
-      </div>
-      <div class="main">
-        <div class="sum">Hay 2 cosas que conviene mirar</div>
-        <div class="when">Revisado hace un momento · Copiar · Guardar informe</div>
-        <div class="glance">
-          <div><b>Memoria</b><span>16 GiB · 58 % en uso</span><div class="meter"><u style="width:58%;background:#47CD89"></u></div></div>
-          <div><b>Disco C:</b><span>9 % libre</span><div class="meter"><u style="width:91%"></u></div></div>
-          <div><b>Procesador</b><span>8 núcleos · 12 % de uso</span></div>
-          <div><b>Tarjeta gráfica</b><span>Controlador de 2026</span></div>
+<main id="contenido">
+  <!-- Apertura: qué es Argilum, y su ventana para probarla -->
+  <section class="portada" aria-labelledby="titulo-portada" data-portada>
+    <div class="contenedor">
+      <div class="portada-texto">
+        <p class="antetitulo">Diagnóstico para PC con Windows</p>
+        <h1 id="titulo-portada">Entiende qué le pasa a tu PC, en palabras claras</h1>
+        <p class="portada-entradilla">Argilum revisa tu equipo con Windows y te explica lo que ve: memoria, discos, espacio, tarjeta gráfica y programas que arrancan con Windows. Te dice qué conviene mirar, por qué y cómo hacerlo tú. Y si te propone un arreglo, antes te pide permiso.</p>
+        <div class="portada-botones">
+          <a class="boton boton--principal" href="#ventana">Probar la ventana de ejemplo</a>
+          <a class="boton boton--secundario" href="descarga.html">Descarga: próximamente</a>
         </div>
-        <div class="find"><span class="tag" style="color:#FDB022">AVISO</span>La unidad C: está casi llena<small>Confianza alta</small></div>
-        <div class="find"><span class="tag" style="color:#84ADFF">INFORMACIÓN</span>14 programas arrancan con Windows<small>Confianza media</small></div>
+        <ul class="hechos" aria-label="En pocas palabras">
+          <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.4a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18"/></svg>No usa internet</li>
+          <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>Revisar no cambia nada</li>
+          <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5V18a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-8l-2-2.5H4a1 1 0 0 0-1 1z"/></svg>Sin instalar nada ni ser administrador</li>
+          <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Para Windows 10 y 11</li>
+        </ul>
       </div>
-    </div>
-  </div>
-</div>
 
-<section id="que-hace">
-  <div class="wrap">
-    <h2>Tres botones, tres respuestas</h2>
-    <p class="intro">Abres Argilum con doble clic, sin instalar nada, y eliges qué quieres saber. Cada resultado empieza con una frase que lo resume y luego te da el detalle.</p>
-    <div class="grid3">
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 10l3 2 4-4 3 2"/></svg></div>
-        <h3>Revisar mi PC</h3>
-        <p>El diagnóstico general: memoria, discos y su estado de salud, procesador, tarjeta gráfica, versión de Windows, programas de inicio y archivos temporales.</p>
-        <p class="t">Tarda unos segundos</p>
+      <figure class="ventana-figura" id="ventana">
+        <div class="ventana" data-ventana>
+          <noscript><div class="sin-js-aviso"><p>La ventana de ejemplo necesita JavaScript para funcionar. El resto de la página se lee igual sin él.</p></div></noscript>
+        </div>
+        <figcaption class="ventana-pie">
+          <strong>Esta es la ventana de Argilum, y se puede usar.</strong>
+          <span>Pulsa «Revisar mi PC» o cualquier sección. Muestra un equipo de ejemplo con datos inventados, los de las pruebas del programa: no lee nada de tu ordenador.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Una página para cada cosa -->
+  <section class="seccion seccion--banda" aria-labelledby="t-mirar">
+    <div class="contenedor">
+      <header class="seccion-cabeza aparece">
+        <p class="antetitulo">Sigue por aquí</p>
+        <h2 id="t-mirar">Qué conviene mirar</h2>
+        <p>Cada apartado tiene su propia página. Empieza por el que más te interese.</p>
+      </header>
+      <ul class="paginas aparece">
+        <li>
+          <a href="que-hace.html">
+            <span class="paginas-icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
+            <h3 class="paginas-titulo">Qué hace<svg class="icono paginas-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
+            <p class="paginas-texto">Los tres botones de Argilum y cómo te explica cada aviso que encuentra.</p>
+          </a>
+        </li>
+        <li>
+          <a href="arreglos.html">
+            <span class="paginas-icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <h3 class="paginas-titulo">Arreglos con tu permiso<svg class="icono paginas-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
+            <p class="paginas-texto">Los dos únicos arreglos que puede hacer, cómo te pide permiso y lo que nunca hace.</p>
+          </a>
+        </li>
+        <li>
+          <a href="privacidad.html">
+            <span class="paginas-icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></span>
+            <h3 class="paginas-titulo">Privacidad<svg class="icono paginas-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
+            <p class="paginas-texto">Lo que lee de tu equipo, lo que no lee nunca y por qué nada sale de él.</p>
+          </a>
+        </li>
+        <li>
+          <a href="juegos.html">
+            <span class="paginas-icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10a4 4 0 0 1 3.9 4.9l-.6 2.6a2 2 0 0 1-3.4.9L15 15H9l-1.9 2.4a2 2 0 0 1-3.4-.9l-.6-2.6A4 4 0 0 1 7 9z"/><path d="M8 11v3M6.5 12.5h3M16 12.5h.01"/></svg></span>
+            <h3 class="paginas-titulo">Para quien juega<svg class="icono paginas-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
+            <p class="paginas-texto">Qué revisa para los juegos, qué no puede saber y cómo comprobar si un cambio se nota.</p>
+          </a>
+        </li>
+        <li>
+          <a href="guia.html">
+            <span class="paginas-icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a1.5 1.5 0 0 0-1.5-1.5h-5A1.5 1.5 0 0 1 4 17z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>
+            <h3 class="paginas-titulo">Guía de uso<svg class="icono paginas-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
+            <p class="paginas-texto">El manual de Argilum, paso a paso: la ventana, los hallazgos, el historial y más.</p>
+          </a>
+        </li>
+        <li class="paginas-descarga">
+          <a href="descarga.html">
+            <span class="paginas-icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
+            <h3 class="paginas-titulo">Descarga<svg class="icono paginas-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
+            <p class="paginas-texto">La primera versión pública llegará pronto. Qué necesitas y cómo se abre.</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-fila">
+      <div>
+        <a class="marca" href="./"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="logo-pie" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1B2D54"/><stop offset="1" stop-color="#0D172E"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#logo-pie)"/><polyline points="27,80 50,20 73,80" fill="none" stroke="#FFC44D" stroke-width="11.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="60" r="8.5" fill="#F6F2E2"/></svg><span>Argilum</span></a>
+        <p class="pie-descripcion">Diagnóstico para PC con Windows. Te explica lo que ve, sin usar internet, y solo arregla algo con tu permiso.</p>
       </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div>
-        <h3>Ver qué ocupa el disco</h3>
-        <p>Mide cuánto ocupa cada gran parte de la unidad de Windows, de mayor a menor, y te avisa de casos conocidos: cachés que crecen, la hibernación, Descargas muy grande.</p>
-        <p class="t">Hasta un minuto, y puedes cancelar</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13h.01"/></svg></div>
-        <h3>Revisión para juegos</h3>
-        <p>El mismo diagnóstico, ordenado para quien juega: lo que puede influir en tus juegos y, con honestidad, lo que Argilum no puede saber.</p>
-        <p class="t">Tarda unos segundos</p>
-      </div>
+      <nav aria-label="Pie de página">
+        <ul>
+          <li><a href="que-hace.html">Qué hace</a></li>
+          <li><a href="arreglos.html">Arreglos</a></li>
+          <li><a href="privacidad.html">Privacidad</a></li>
+          <li><a href="juegos.html">Juegos</a></li>
+          <li><a href="guia.html">Guía de uso</a></li>
+          <li><a href="novedades.html">Novedades</a></li>
+          <li><a href="descarga.html">Descarga</a></li>
+        </ul>
+      </nav>
     </div>
-    <div class="grid3" style="margin-top:20px">
-      <div class="card"><h3>Comparar antes y después</h3><p>Guarda un informe, cambia algo y vuelve a revisar. Argilum te dice qué ha cambiado en el equipo y qué es solo el estado del momento.</p></div>
-      <div class="card"><h3>Historial de arreglos</h3><p>Todo lo que se arregla con tu permiso queda anotado, con dónde comprobarlo y cómo deshacerlo.</p></div>
-      <div class="card"><h3>Tema claro u oscuro</h3><p>Sigue el tema de Windows o elige tú. La ventana se ve y se mueve como una aplicación más de Windows 11.</p></div>
+    <div class="pie-legal">
+      <span>© 2026 Argilum. Todos los derechos reservados.</span>
+      <span>Esta web no usa cookies ni estadísticas, y no carga nada de otros sitios.</span>
     </div>
-  </div>
-</section>
-
-<section class="promise" id="promesas">
-  <div class="wrap">
-    <h2>Lo que Argilum nunca hace</h2>
-    <p class="intro">Muchos "optimizadores" tocan cosas sin explicar y prometen milagros. Argilum va al revés: primero te explica, y casi nunca toca nada.</p>
-    <div class="plist">
-      <div><h3>Revisar no cambia nada</h3><p>Analizar solo lee. No borra, no mueve, no cambia ajustes de Windows, no cierra programas y no instala nada.</p></div>
-      <div><h3>Solo arregla con tu permiso</h3><p>Puede hacer dos cosas de una lista cerrada, una a una y preguntando: mandar a la papelera tus temporales antiguos y abrirte la herramienta de Windows adecuada. Nunca vacía la papelera.</p></div>
-      <div><h3>No usa internet</h3><p>Nada de lo que lee sale de tu equipo. No recoge tu nombre de usuario, el nombre del equipo ni identificadores del hardware.</p></div>
-      <div><h3>No pide ser administrador</h3><p>Funciona con tu usuario normal. Si Windows no le deja ver algo, el informe te lo dice en lugar de inventárselo.</p></div>
-      <div><h3>No promete milagros</h3><p>No dice que tu PC irá más rápido. Te da datos y te dice cuánto se fía de cada conclusión.</p></div>
-      <div><h3>Puedes ocultar nombres</h3><p>Con un interruptor, el informe oculta qué programas usas, para que puedas compartirlo con quien te ayuda.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="hallazgos">
-  <div class="wrap split">
-    <div>
-      <h2>Cada aviso viene con su explicación</h2>
-      <p class="intro" style="margin-bottom:28px">Argilum no te deja con un "error" y ya está. Cada cosa que encuentra te dice qué ha visto, qué significa, qué puedes hacer tú y cómo comprobarlo.</p>
-      <h3>Cuánto importa</h3>
-      <div class="levels">
-        <div><span class="tag" style="color:var(--crit)">CRÍTICO</span><p>Conviene atenderlo pronto.</p></div>
-        <div><span class="tag" style="color:var(--warn)">AVISO</span><p>Merece que le eches un ojo.</p></div>
-        <div><span class="tag" style="color:var(--info)">INFORMACIÓN</span><p>Bueno saberlo, sin prisa.</p></div>
-      </div>
-      <h3 style="margin-top:28px">Cuánto se fía</h3>
-      <p style="color:var(--soft)">Cada hallazgo lleva su confianza: alta, media o baja. Una sola medición de memoria, por ejemplo, da confianza baja, y Argilum te lo dice.</p>
-    </div>
-    <div class="finding" aria-label="Ejemplo de hallazgo">
-      <div class="head"><span class="tag" style="color:var(--warn)">AVISO</span><b>La unidad C: está casi llena</b><small>Confianza alta</small></div>
-      <dl>
-        <dt>Lo que se ha visto</dt><dd>Quedan 21 GiB libres de 238 GiB (9 %).</dd>
-        <dt>Qué significa</dt><dd>Windows necesita espacio libre para actualizarse y para su memoria virtual.</dd>
-        <dt>Impacto</dt><dd>Las actualizaciones pueden fallar y el equipo puede ir más lento.</dd>
-        <dt>Qué puedes hacer</dt><dd>Mira en "Ver qué ocupa el disco" qué es lo más grande y libera espacio desde Configuración de Windows.</dd>
-        <dt>Cómo comprobarlo</dt><dd>En el Explorador de archivos, abre "Este equipo" y mira la barra de la unidad C:.</dd>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="games" id="juegos">
-  <div class="wrap">
-    <h2>Pensado también para quien juega</h2>
-    <p class="intro">La revisión para juegos junta lo que importa para jugar. Y te dice con claridad dónde acaba lo que puede saber.</p>
-    <div class="cols">
-      <div><h3>Lo que revisa</h3><ul><li>Procesador, memoria, tarjeta gráfica y discos</li><li>Antigüedad del controlador gráfico</li><li>Si Windows está en un SSD o en un disco duro</li><li>Espacio libre y programas de inicio</li><li>Resolución y frecuencia de la pantalla</li></ul></div>
-      <div><h3>Lo que no puede saber</h3><ul><li>Las imágenes por segundo de tus juegos</li><li>Qué tarjeta usa cada juego</li><li>Dónde está instalado cada juego</li><li>Las temperaturas</li><li>La frecuencia máxima que admite tu pantalla</li></ul></div>
-      <div><h3>Medir con calma</h3><ul><li>Apunta los resultados de varias pasadas de una prueba, antes y después de cambiar una sola cosa</li><li>Argilum hace las cuentas y te dice si la diferencia se distingue de la variación normal</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="descarga">
-  <div class="wrap dl">
-    <div>
-      <h2>Descarga</h2>
-      <p class="intro" style="margin-bottom:24px">Argilum está en fase de pruebas. La primera versión pública llegará pronto. Es una carpeta que descomprimes y abres con doble clic, sin instalación.</p>
-      <span class="soon">Próximamente · versión 0.1</span>
-      <p style="color:var(--soft);font-size:15px;margin-top:18px">Los programas aún no están firmados, así que Windows puede avisar de "editor desconocido" la primera vez. Junto a la descarga se publicará la huella SHA-256 de cada archivo para que puedas comprobarlo.</p>
-    </div>
-    <div class="req" aria-label="Requisitos">
-      <div><b>Sistema</b><span>Windows 10 u 11</span></div>
-      <div><b>Instalación</b><span>No hace falta</span></div>
-      <div><b>Permisos</b><span>Tu usuario normal</span></div>
-      <div><b>Internet</b><span>No lo usa</span></div>
-      <div><b>Tamaño</b><span>Unos 27 MiB comprimido</span></div>
-      <div><b>Para quitarlo</b><span>Borra su carpeta</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="preguntas" style="padding-top:0">
-  <div class="wrap">
-    <div class="faq">
-      <h2>Preguntas frecuentes</h2>
-      <details><summary>¿Argilum hará que mi PC vaya más rápido?</summary><p>No lo promete. Te explica qué ve y qué puedes hacer tú. Si cambias algo, puedes comparar un informe de antes con uno de después para ver qué cambió de verdad.</p></details>
-      <details><summary>¿Puede romper algo?</summary><p>Revisar solo lee, así que no. Los únicos arreglos son dos, siempre con tu permiso y uno a uno: mandar temporales antiguos a la papelera (de donde puedes recuperarlos) y abrirte una herramienta de Windows.</p></details>
-      <details><summary>¿Envía mis datos a algún sitio?</summary><p>No. Argilum no usa internet. El informe se queda en tu equipo, y solo se guarda en un archivo si tú lo pides y donde tú digas.</p></details>
-      <details><summary>¿Por qué Windows me avisa al abrirlo?</summary><p>Porque los programas aún no tienen firma digital, algo habitual en programas nuevos. Windows muestra "editor desconocido" y te deja abrirlo igualmente desde "Más información".</p></details>
-      <details><summary>¿Cómo lo desinstalo?</summary><p>Borra la carpeta de Argilum y, si existe, la carpeta %LOCALAPPDATA%\Argilum, donde guarda tus ajustes y el historial de arreglos.</p></details>
-      <details><summary>¿Puedo compartir el informe con quien me ayuda?</summary><p>Sí. Con "Copiar" o "Guardar informe" lo tienes en un momento. Activa "Ocultar nombres de programas" antes de analizar si no quieres que se vea qué programas usas.</p></details>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><rect width="32" height="32" rx="7" fill="#24386A"/><path d="M9 24 16 8l7 16M12 18h8" stroke="#F2B84B" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Argilum</span>
-    <span>Diagnóstico para PC con Windows · © 2026 · Todos los derechos reservados</span>
   </div>
 </footer>
-
 </body>
 </html>
