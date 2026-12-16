@@ -471,6 +471,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   background: var(--apagado-fondo);
   border-color: transparent;
   color: var(--apagado);
+  text-align: start; /* es un <button disabled>: si el texto ocupa dos líneas, van a la izquierda */
   cursor: default;
 }
 
