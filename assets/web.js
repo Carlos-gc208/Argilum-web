@@ -84,6 +84,46 @@
     return { x: window.innerWidth / 2, y: 0 };
   }
 
+  /* Clics durante una animación de transición (cambio de tema o paso entre páginas).
+     Mientras dura, el navegador pone encima una «foto» de la página y los clics no
+     llegan a nada. Así, el clic corta la animación en seco y va a lo que se ha pulsado. */
+  let activa = null;
+  let circulo = null; // la animación del círculo del tema, si está en marcha
+  let cortada = false;
+  const vigilarTransicion = (t) => {
+    activa = t;
+    const fin = () => { if (activa === t) activa = null; };
+    if (t.finished && t.finished.then) t.finished.then(fin, fin);
+  };
+  const cortar = () => {
+    if (!activa) return false;
+    const t = activa;
+    activa = null;
+    // Primero se para el círculo: cortar la transición con él aún en marcha
+    // hace que Chrome se cuelgue al empezar la siguiente.
+    if (circulo) { try { circulo.cancel(); } catch (e) { /* ya parada */ } circulo = null; }
+    try { t.skipTransition(); } catch (e) { /* ya había acabado */ }
+    return true;
+  };
+  document.addEventListener('pointerdown', () => { cortada = cortar(); }, true);
+  document.addEventListener('click', (ev) => {
+    if (!cortada) return;
+    cortada = false;
+    // El clic se quedó en la «foto» (la página entera): se manda a lo que hay debajo.
+    if (ev.target !== raiz && ev.target !== document.body) return;
+    const debajo = document.elementFromPoint(ev.clientX, ev.clientY);
+    const destino = debajo && debajo.closest('a[href], button, summary, label, input, select, textarea, [tabindex]');
+    if (!destino || destino === raiz || destino === document.body) return;
+    ev.stopImmediatePropagation();
+    ev.preventDefault();
+    destino.dispatchEvent(new MouseEvent('click', {
+      bubbles: true, cancelable: true, view: window, detail: ev.detail,
+      clientX: ev.clientX, clientY: ev.clientY, screenX: ev.screenX, screenY: ev.screenY,
+      ctrlKey: ev.ctrlKey, shiftKey: ev.shiftKey, altKey: ev.altKey, metaKey: ev.metaKey, button: ev.button,
+    }));
+    if (destino.focus) { try { destino.focus({ preventScroll: true }); } catch (e) { /* sin foco */ } }
+  }, true);
+
   let cambios = 0;
   // El tema nuevo se abre en círculo desde el botón pulsado. Sin esa función del
   // navegador, cambia sin más.
@@ -101,6 +141,7 @@
     const ancho = window.innerWidth;
     const alto = window.innerHeight;
     const radio = Math.ceil(Math.hypot(Math.max(x, ancho - x), Math.max(y, alto - y)));
+    cortar(); // si aún se abre el círculo de otro tema, se corta y empieza este
     const este = ++cambios;
     const terminar = () => { if (este === cambios) raiz.classList.remove('cambia-tema'); };
     raiz.classList.add('cambia-tema');
@@ -112,9 +153,11 @@
       aplicar(valor);
       return;
     }
+    vigilarTransicion(transicion);
     transicion.updateCallbackDone.catch(() => {});
     transicion.ready.then(() => {
-      raiz.animate(
+      if (activa !== transicion) return; // la cortó otro clic antes de empezar
+      circulo = raiz.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radio}px at ${x}px ${y}px)`] },
         { duration: 560, easing: CURVA, pseudoElement: '::view-transition-new(root)' }
       );
@@ -153,6 +196,7 @@
     if (!t) return;
     [t.ready, t.finished, t.updateCallbackDone].forEach((pr) => { if (pr && pr.catch) pr.catch(() => {}); });
     if (enMarco && ev.type === 'pageswap' && t.skipTransition) t.skipTransition();
+    if (ev.type === 'pagereveal') vigilarTransicion(t);
   };
   window.addEventListener('pageswap', sinErrores);
   window.addEventListener('pagereveal', sinErrores);
