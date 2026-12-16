@@ -1,7 +1,9 @@
 /* Argilum · lo común a todas las páginas de la web: el tema (automático, claro u
    oscuro), el menú del móvil, la sección actual en el índice de la guía, los
-   enlaces antiguos de la portada y la aparición suave de los bloques al llegar a ellos. El tema elegido se recuerda en este navegador
-   (localStorage, clave "argilum-tema"); no se envía a ningún sitio. */
+   enlaces antiguos de la portada, la sombra de la cabecera al bajar y la
+   aparición suave de los bloques al llegar a ellos. El tema elegido se recuerda
+   en este navegador (localStorage, clave "argilum-tema"); no se envía a ningún
+   sitio. Todo el movimiento respeta la opción «reducir movimiento» del sistema. */
 (() => {
   'use strict';
 
@@ -9,6 +11,13 @@
   const CLAVE = 'argilum-tema';
   const VALIDOS = ['auto', 'claro', 'oscuro'];
   const reducir = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const CURVA = 'cubic-bezier(0.25, 1, 0.5, 1)';
+
+  /* Dónde se tocó o se pulsó por última vez: de ahí sale el círculo del cambio de tema. */
+  let toque = null;
+  document.addEventListener('pointerdown', (ev) => {
+    toque = { x: ev.clientX, y: ev.clientY, t: Date.now() };
+  }, { capture: true, passive: true });
 
   /* Tema ------------------------------------------------------------------- */
   function tema() {
@@ -16,12 +25,25 @@
     return t === 'claro' || t === 'oscuro' ? t : 'auto';
   }
 
-  function actualizarControles() {
+  function actualizarControles(animar) {
     const t = tema();
     document.querySelectorAll('[data-tema-valor]').forEach((b) => {
       const sel = b.dataset.temaValor === t;
+      const antes = b.getAttribute('aria-checked') === 'true';
       b.setAttribute('aria-checked', String(sel));
       b.tabIndex = sel ? 0 : -1;
+      if (animar && sel && !antes && !reducir()) {
+        // El icono del elegido gira un poco al marcarse.
+        b.classList.remove('gira');
+        void b.offsetWidth;
+        b.classList.add('gira');
+      }
+    });
+    // La marca del elegido se coloca (y se desliza) bajo su botón.
+    document.querySelectorAll('.tema').forEach((grupo) => {
+      const botones = Array.from(grupo.querySelectorAll('[data-tema-valor]'));
+      const i = botones.findIndex((b) => b.dataset.temaValor === t);
+      grupo.style.setProperty('--tema-pos', String(Math.max(0, i)));
     });
   }
 
@@ -34,23 +56,58 @@
     } catch (e) {
       /* Sin almacenamiento (modo privado o una vista previa): el tema dura hasta cerrar la página. */
     }
-    actualizarControles();
+    actualizarControles(true);
     document.dispatchEvent(new CustomEvent('argilum:tema', { detail: valor }));
   }
 
-  // El tema nuevo aparece fundiéndose sobre una foto del anterior, como en la ventana.
-  function ponerTema(valor) {
+  // Centro del círculo: el botón pulsado, o donde se acaba de tocar (por ejemplo, dentro de la ventana).
+  function centro(origen) {
+    if (toque && Date.now() - toque.t < 1500) return toque;
+    if (origen && origen.getBoundingClientRect) {
+      const r = origen.getBoundingClientRect();
+      if (r.width || r.height) return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+    return { x: window.innerWidth / 2, y: 0 };
+  }
+
+  // El tema nuevo se abre en círculo desde el botón pulsado. Sin esa función del
+  // navegador, o con «reducir movimiento», cambia sin más.
+  function ponerTema(valor, origen) {
     if (!VALIDOS.includes(valor) || valor === tema()) {
       actualizarControles();
       return;
     }
-    if (document.startViewTransition && !reducir()) document.startViewTransition(() => aplicar(valor));
-    else aplicar(valor);
+    if (!document.startViewTransition || reducir()) {
+      aplicar(valor);
+      return;
+    }
+    const { x, y } = centro(origen);
+    toque = null;
+    const ancho = window.innerWidth;
+    const alto = window.innerHeight;
+    const radio = Math.ceil(Math.hypot(Math.max(x, ancho - x), Math.max(y, alto - y)));
+    raiz.classList.add('cambia-tema');
+    let transicion;
+    try {
+      transicion = document.startViewTransition(() => aplicar(valor));
+    } catch (e) {
+      raiz.classList.remove('cambia-tema');
+      aplicar(valor);
+      return;
+    }
+    transicion.updateCallbackDone.catch(() => {});
+    transicion.ready.then(() => {
+      raiz.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radio}px at ${x}px ${y}px)`] },
+        { duration: 560, easing: CURVA, pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(() => {});
+    transicion.finished.catch(() => {}).then(() => raiz.classList.remove('cambia-tema'));
   }
 
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-tema-valor]');
-    if (b) ponerTema(b.dataset.temaValor);
+    if (b) ponerTema(b.dataset.temaValor, b);
   });
 
   document.addEventListener('keydown', (ev) => {
@@ -64,40 +121,74 @@
     else if (ev.key === 'End') i = items.length - 1;
     else return;
     ev.preventDefault();
-    ponerTema(items[i].dataset.temaValor);
+    toque = null;
+    ponerTema(items[i].dataset.temaValor, items[i]);
     items[i].focus();
   });
 
   window.ArgilumWeb = { tema, ponerTema };
   actualizarControles();
+  // La marca del tema solo se desliza a partir de ahora, no al cargar.
+  requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.add('tema-listo')));
 
   /* Menú del móvil ----------------------------------------------------------- */
   const boton = document.querySelector('.menu-boton');
   const menu = document.getElementById('menu-movil');
   if (boton && menu) {
-    const cerrar = () => {
-      menu.classList.remove('abierto');
+    let turno = 0;
+    const abierto = () => menu.classList.contains('abierto') && !menu.classList.contains('cerrando');
+    const abrir = () => {
+      turno++;
+      menu.classList.remove('cerrando');
+      menu.classList.add('abierto');
+      boton.setAttribute('aria-expanded', 'true');
+    };
+    // Suave: se pliega antes de ocultarse. Si no, se oculta en el acto (al ir a otra página).
+    const cerrar = (suave) => {
+      if (!menu.classList.contains('abierto')) return;
       boton.setAttribute('aria-expanded', 'false');
+      const este = ++turno;
+      const fin = () => { if (este === turno) menu.classList.remove('abierto', 'cerrando'); };
+      if (suave && !reducir()) {
+        menu.classList.add('cerrando');
+        setTimeout(fin, 180);
+      } else {
+        fin();
+      }
     };
     boton.addEventListener('click', () => {
-      const abrir = !menu.classList.contains('abierto');
-      menu.classList.toggle('abierto', abrir);
-      boton.setAttribute('aria-expanded', String(abrir));
+      if (abierto()) cerrar(true);
+      else abrir();
     });
     menu.addEventListener('click', (ev) => {
-      if (ev.target.closest('a')) cerrar();
+      if (ev.target.closest('a')) cerrar(false);
     });
     document.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape' && menu.classList.contains('abierto')) {
-        cerrar();
+      if (ev.key === 'Escape' && abierto()) {
+        cerrar(true);
         boton.focus();
       }
     });
     if (window.matchMedia) {
       const ancho = matchMedia('(min-width: 961px)');
-      const alCambiar = (e) => { if (e.matches) cerrar(); };
+      const alCambiar = (e) => { if (e.matches) cerrar(false); };
       if (ancho.addEventListener) ancho.addEventListener('change', alCambiar);
     }
+  }
+
+  /* La cabecera, con sombra en cuanto se baja ------------------------------- */
+  const cabecera = document.querySelector('.cabecera');
+  if (cabecera) {
+    let conSombra = null;
+    const mirar = () => {
+      const s = (window.scrollY || window.pageYOffset || 0) > 2;
+      if (s !== conSombra) {
+        conSombra = s;
+        cabecera.classList.toggle('con-sombra', s);
+      }
+    };
+    mirar();
+    window.addEventListener('scroll', mirar, { passive: true });
   }
 
   /* La sección que se está leyendo, marcada en el menú y en el índice -------- */
@@ -147,7 +238,44 @@
     window.addEventListener('hashchange', ir);
   }
 
-  /* Aparición suave: solo lo que aún no se ve, para que nada parpadee -------- */
+  /* Si se llega a un punto concreto de la página (#…), lo de arriba no se mueve
+     mientras se baja hasta él: su entrada se da por terminada. */
+  if (location.hash.length > 1 && document.getAnimations) {
+    try {
+      document.getAnimations().forEach((a) => {
+        if (a.animationName && a.animationName.indexOf('argilum-') === 0) a.finish();
+      });
+    } catch (e) {
+      /* Nada que terminar. */
+    }
+  }
+
+  /* «Probar la ventana de ejemplo»: al llegar a ella, un aro dorado la señala. */
+  const ventana = document.querySelector('.ventana');
+  if (ventana) {
+    document.addEventListener('click', (ev) => {
+      if (!ev.target.closest('a[href="#ventana"]') || reducir()) return;
+      let hecho = false;
+      const senalar = () => {
+        if (hecho) return;
+        hecho = true;
+        ventana.classList.remove('llamada');
+        void ventana.offsetWidth;
+        ventana.classList.add('llamada');
+        setTimeout(() => ventana.classList.remove('llamada'), 1400);
+      };
+      if ('onscrollend' in window) window.addEventListener('scrollend', senalar, { once: true });
+      setTimeout(senalar, 900);
+    });
+  }
+
+  /* Aparición suave: solo lo que aún no se ve, para que nada parpadee. Lo que
+     llega a la vez entra escalonado, de arriba abajo. ----------------------- */
+  // En estos grupos entra cada pieza por separado, no el grupo entero.
+  document.querySelectorAll('.paginas.aparece, .gravedades.aparece, .preguntas.aparece').forEach((grupo) => {
+    grupo.classList.remove('aparece');
+    Array.from(grupo.children).forEach((pieza) => pieza.classList.add('aparece'));
+  });
   const aparecen = Array.from(document.querySelectorAll('.aparece'));
   if (aparecen.length && 'IntersectionObserver' in window && !reducir()) {
     const alto = window.innerHeight || 800;
@@ -155,18 +283,24 @@
       if (el.getBoundingClientRect().top < alto) el.classList.add('visible');
     });
     raiz.classList.add('js-listo');
+    const antes = (a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
     const io = new IntersectionObserver((entradas) => {
-      entradas.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          io.unobserve(e.target);
-        }
-      });
+      entradas
+        .filter((e) => e.isIntersecting)
+        .map((e) => e.target)
+        .sort(antes)
+        .forEach((el, n) => {
+          el.style.setProperty('--i', String(Math.min(n, 5)));
+          el.classList.add('visible');
+          io.unobserve(el);
+        });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
     aparecen.forEach((el) => { if (!el.classList.contains('visible')) io.observe(el); });
     // Si se salta a un enlace (#descarga), lo que hay encima no debe quedarse oculto.
     window.addEventListener('hashchange', () => {
       aparecen.forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible'); });
     });
+    // Al imprimir, todo a la vista.
+    window.addEventListener('beforeprint', () => aparecen.forEach((el) => el.classList.add('visible')));
   }
 })();

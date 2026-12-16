@@ -19,8 +19,8 @@ sale en directo** a los pocos minutos.
 | `descarga.html` | La descarga: el botón, cómo se abre, el aviso de Windows, los requisitos y las preguntas frecuentes. |
 | `novedades.html` | Lo que ha cambiado en cada versión. |
 | `404.html` | La página que sale si alguien abre una dirección que no existe. |
-| `assets/argilum.css` | Todos los estilos: colores, letra, tamaños. Los colores son los del programa. |
-| `assets/web.js` | El tema claro u oscuro, el menú del móvil y el índice que se marca al bajar. |
+| `assets/argilum.css` | Todos los estilos: colores, letra, tamaños y movimiento (la sección 21). Los colores son los del programa. |
+| `assets/web.js` | El tema claro u oscuro (el nuevo se abre en círculo), el menú del móvil, el índice que se marca al bajar, la sombra de la cabecera y la aparición suave de los bloques. |
 | `assets/ventana.js` | La ventana de ejemplo: cada pantalla, la ventana de permiso, el historial y las cuentas de Medidas. |
 | `assets/ejemplo.js` | Los datos inventados del equipo de ejemplo (los de las pruebas del programa). |
 | `assets/og.png` | La imagen que sale al compartir el enlace en redes o en mensajería. |
