@@ -47,9 +47,23 @@
     });
   }
 
+  /* La barra del navegador del móvil va del color de la cabecera: con un tema
+     elegido en la web, el de ese tema; en Automático, el del sistema. */
+  const metasBarra = Array.from(document.querySelectorAll('meta[name="theme-color"]'));
+  const barraOriginal = metasBarra.map((m) => m.getAttribute('content'));
+  function colorBarra() {
+    const t = tema();
+    const i = metasBarra.findIndex((m) => (m.getAttribute('media') || '').indexOf(t === 'oscuro' ? 'dark' : 'light') !== -1);
+    metasBarra.forEach((m, j) => {
+      const color = t === 'auto' || i === -1 ? barraOriginal[j] : barraOriginal[i];
+      if (m.getAttribute('content') !== color) m.setAttribute('content', color);
+    });
+  }
+
   function aplicar(valor) {
     if (valor === 'auto') delete raiz.dataset.tema;
     else raiz.dataset.tema = valor;
+    colorBarra();
     try {
       if (valor === 'auto') localStorage.removeItem(CLAVE);
       else localStorage.setItem(CLAVE, valor);
@@ -145,6 +159,7 @@
 
   window.ArgilumWeb = { tema, ponerTema };
   actualizarControles();
+  colorBarra();
   // La marca del tema solo se desliza a partir de ahora, no al cargar.
   requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.add('tema-listo')));
 

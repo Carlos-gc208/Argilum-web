@@ -498,7 +498,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 }
 .boton--texto:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 
-.boton[aria-disabled="true"] {
+.boton--apagado {
   background: var(--apagado-fondo);
   border-color: transparent;
   color: var(--apagado);
@@ -2601,7 +2601,7 @@ a { transition: text-decoration-thickness var(--rapido) var(--curva), text-decor
   .paginas a:hover .paginas-icono { transform: scale(1.06); }
   .secuencia-anterior:hover .icono { transform: translateX(-3px); }
   .secuencia-siguiente:hover .icono { transform: translateX(3px); }
-  .boton:is(.boton--principal, .boton--secundario):not([aria-disabled="true"]):hover { transform: translateY(-1px); box-shadow: var(--sombra-alzada); }
+  .boton:is(.boton--principal, .boton--secundario):not(.boton--apagado):hover { transform: translateY(-1px); box-shadow: var(--sombra-alzada); }
   .menu-principal .menu-descarga a:hover .icono,
   .paginas-descarga a:hover .paginas-icono .icono { animation: argilum-descargar 600ms var(--curva); }
   .marca:hover svg polyline { animation: argilum-trazar 700ms var(--curva); }
@@ -2611,7 +2611,7 @@ a { transition: text-decoration-thickness var(--rapido) var(--curva), text-decor
 
 /* Al pulsar (va después del ratón para ganarle). */
 .paginas a:active, .secuencia a:active { transform: scale(0.985); box-shadow: 0 1px 3px var(--sombra-tarjeta); transition-duration: 50ms; }
-.boton:not([aria-disabled="true"]):active,
+.boton:not(.boton--apagado):active,
 .menu-principal .menu-descarga a:active,
 .menu-boton:active { transform: scale(0.97); box-shadow: none; transition-duration: 50ms; }
 
