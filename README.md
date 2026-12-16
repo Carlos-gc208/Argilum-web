@@ -1,0 +1,53 @@
+# Web de Argilum
+
+La página web de [Argilum](https://argilum.com), el programa de diagnóstico para PC con Windows.
+
+Es una web estática: HTML, CSS y JavaScript sin nada que instalar ni compilar. GitHub Pages
+publica en argilum.com todo lo que entra en la rama `main`, así que **cualquier cambio en `main`
+sale en directo** a los pocos minutos.
+
+## Qué hay en cada archivo
+
+| Archivo | Qué es |
+|---|---|
+| `index.html` | La página principal, con la ventana de ejemplo que se puede usar. |
+| `guia.html` | La guía de uso (el manual del programa, adaptado a la web). |
+| `privacidad.html` | La privacidad del programa y de esta web. |
+| `novedades.html` | Lo que ha cambiado en cada versión. |
+| `404.html` | La página que sale si alguien abre una dirección que no existe. |
+| `assets/argilum.css` | Todos los estilos: colores, letra, tamaños. Los colores son los del programa. |
+| `assets/web.js` | El tema claro u oscuro, el menú del móvil y el índice que se marca al bajar. |
+| `assets/ventana.js` | La ventana de ejemplo: cada pantalla, la ventana de permiso, el historial y las cuentas de Medidas. |
+| `assets/ejemplo.js` | Los datos inventados del equipo de ejemplo (los de las pruebas del programa). |
+| `assets/og.png` | La imagen que sale al compartir el enlace en redes o en mensajería. |
+| `favicon.*`, `apple-touch-icon.png`, `assets/icono-*.png`, `assets/logo.svg` | El logo, dibujado como el icono del programa. |
+| `CNAME` | El dominio, argilum.com. No hay que tocarlo. |
+| `.nojekyll`, `robots.txt`, `sitemap.xml`, `site.webmanifest` | Archivos para GitHub Pages y los buscadores. |
+
+## Cambios habituales
+
+- **Un texto:** búscalo en el `.html` que toque y cámbialo. La cabecera y el pie se repiten en
+  cada página: si cambias uno, cambia los cinco.
+- **Cuando haya descarga:** en `index.html`, la parte `id="descarga"`. El botón está desactivado
+  (`aria-disabled="true"`): hay que convertirlo en un enlace al archivo y poner su huella SHA-256.
+  Cambia también la pregunta frecuente sobre el aviso de Windows si deja de hacer falta.
+- **Una versión nueva:** añade una entrada arriba del todo en `novedades.html` y cambia la versión
+  en `index.html` (busca `0.1`), en `guia.html` y en `privacidad.html`.
+
+## Verla en tu ordenador antes de publicar
+
+Abre una terminal en esta carpeta y ejecuta:
+
+```
+python -m http.server 8000
+```
+
+y entra en <http://localhost:8000>. (Con doble clic en `index.html` también se ve casi todo, pero
+algunas cosas del navegador solo funcionan a través de una dirección.)
+
+## Reglas de diseño
+
+Las mismas que la ventana del programa (`docs/DISENO_VENTANA.md` en el proyecto de Argilum): los
+colores de la app, letra Segoe UI, sin degradados (salvo el del propio logo), sin emojis, el dorado
+solo para lo importante, sin palabras alarmistas ni exclamaciones, y nada que se mueva si el sistema
+pide menos movimiento. La web no carga nada de otros sitios y no usa cookies ni estadísticas.
