@@ -10,30 +10,30 @@
    Primero los del tema claro, para navegadores antiguos. Después, cada ficha
    con su valor claro y oscuro: el navegador elige según el tema. */
 :root {
-  --fondo: #E8ECF2;
-  --banda: #DAE1EA;
-  --superficie: #FFFFFF;
-  --hundido: #F4F6F9;
-  --borde: #C6CFDA;
-  --borde-fuerte: #A7B2C1;
-  --texto: #141A22;
-  --suave: #4B5666;
+  --fondo: #DAE4F1;
+  --banda: #C6D5E9;
+  --superficie: #F3F7FC;
+  --hundido: #E8EEF7;
+  --borde: #B2C1D7;
+  --borde-fuerte: #879AB5;
+  --texto: #131A26;
+  --suave: #435165;
   --acento: #1B2D54;
   --acento-hover: #263D6E;
   --acento-pulsado: #14223F;
   --sobre-acento: #FFFFFF;
   --sobre-acento-tinte: rgb(255 255 255 / 0.12);
   --oro: #C8901A;
-  --nav-hover: #DFE5EC;
-  --nav-activo: #D3DBE5;
-  --sup-hover: #F3F6F9;
-  --sup-pulsado: #E5EAF0;
-  --entrada: #FFFFFF;
+  --nav-hover: #CBD9EC;
+  --nav-activo: #BDCEE5;
+  --sup-hover: #E8F0FA;
+  --sup-pulsado: #D9E3F2;
+  --entrada: #F9FBFE;
   --pista: #E4E7EB;
   --barra: #1B2D54;
   --enlace: #1F4FA3;
   --foco: #1F4FA3;
-  --icono-fondo: #DCE5F3;
+  --icono-fondo: #CFDCF2;
   --crit: #B42318;
   --crit-fondo: #FEE4E2;
   --aviso: #A4430A;
@@ -49,45 +49,45 @@
   --sombra-2: rgb(16 24 40 / 0.22);
   --seleccion: #DCEBFE;
   --cerrar: #C42B1C;
-  --cabecera-fondo: #FFFFFF;
-  --demo-cabeza: #EEF1F5;
-  --demo-cuerpo: #F6F7F9;
+  --cabecera-fondo: #F3F7FC;
+  --demo-cabeza: #E3EAF5;
+  --demo-cuerpo: #EFF4FB;
   --descarga-fondo: #F2B84B;
   --descarga-hover: #F5C76A;
   --descarga-pulsado: #E3A83E;
   --descarga-borde: #D9A23C;
   --descarga-texto: #1B2D54;
   --pie-fondo: #14223F;
-  --sombra-tarjeta: rgb(16 24 40 / 0.08);
+  --sombra-tarjeta: rgb(16 32 64 / 0.10);
 }
 
 @supports (color: light-dark(#000, #fff)) {
   :root {
     color-scheme: light dark;
-    --fondo: light-dark(#E8ECF2, #141619);
-    --banda: light-dark(#DAE1EA, #1A1D21);
-    --superficie: light-dark(#FFFFFF, #22262B);
-    --hundido: light-dark(#F4F6F9, #1A1D21);
-    --borde: light-dark(#C6CFDA, #31353C);
-    --borde-fuerte: light-dark(#A7B2C1, #454A53);
-    --texto: light-dark(#141A22, #E7E9EC);
-    --suave: light-dark(#4B5666, #A3AAB4);
+    --fondo: light-dark(#DAE4F1, #141619);
+    --banda: light-dark(#C6D5E9, #1A1D21);
+    --superficie: light-dark(#F3F7FC, #22262B);
+    --hundido: light-dark(#E8EEF7, #1A1D21);
+    --borde: light-dark(#B2C1D7, #31353C);
+    --borde-fuerte: light-dark(#879AB5, #454A53);
+    --texto: light-dark(#131A26, #E7E9EC);
+    --suave: light-dark(#435165, #A3AAB4);
     --acento: light-dark(#1B2D54, #F2B84B);
     --acento-hover: light-dark(#263D6E, #F5C76A);
     --acento-pulsado: light-dark(#14223F, #D9A23C);
     --sobre-acento: light-dark(#FFFFFF, #17191D);
     --sobre-acento-tinte: light-dark(rgb(255 255 255 / 0.12), rgb(23 25 29 / 0.12));
     --oro: light-dark(#C8901A, #F2B84B);
-    --nav-hover: light-dark(#DFE5EC, #202328);
-    --nav-activo: light-dark(#D3DBE5, #2A2E34);
-    --sup-hover: light-dark(#F3F6F9, #2A2E34);
-    --sup-pulsado: light-dark(#E5EAF0, #31353C);
-    --entrada: light-dark(#FFFFFF, #1A1D21);
+    --nav-hover: light-dark(#CBD9EC, #202328);
+    --nav-activo: light-dark(#BDCEE5, #2A2E34);
+    --sup-hover: light-dark(#E8F0FA, #2A2E34);
+    --sup-pulsado: light-dark(#D9E3F2, #31353C);
+    --entrada: light-dark(#F9FBFE, #1A1D21);
     --pista: light-dark(#E4E7EB, #2E333A);
     --barra: light-dark(#1B2D54, #9DB4E0);
     --enlace: light-dark(#1F4FA3, #F2B84B);
     --foco: light-dark(#1F4FA3, #F2B84B);
-    --icono-fondo: light-dark(#DCE5F3, #2B3037);
+    --icono-fondo: light-dark(#CFDCF2, #2B3037);
     --crit: light-dark(#B42318, #F97066);
     --crit-fondo: light-dark(#FEE4E2, #3B1C1A);
     --aviso: light-dark(#A4430A, #FDB022);
@@ -102,16 +102,16 @@
     --sombra-1: light-dark(rgb(16 24 40 / 0.05), rgb(0 0 0 / 0.3));
     --sombra-2: light-dark(rgb(16 24 40 / 0.22), rgb(0 0 0 / 0.6));
     --seleccion: light-dark(#DCEBFE, #3A2A12);
-    --cabecera-fondo: light-dark(#FFFFFF, #141619);
-    --demo-cabeza: light-dark(#EEF1F5, #1A1D21);
-    --demo-cuerpo: light-dark(#F6F7F9, #1A1D21);
+    --cabecera-fondo: light-dark(#F3F7FC, #141619);
+    --demo-cabeza: light-dark(#E3EAF5, #1A1D21);
+    --demo-cuerpo: light-dark(#EFF4FB, #1A1D21);
     --descarga-fondo: light-dark(#F2B84B, #F2B84B);
     --descarga-hover: light-dark(#F5C76A, #F5C76A);
     --descarga-pulsado: light-dark(#E3A83E, #D9A23C);
     --descarga-borde: light-dark(#D9A23C, #F2B84B);
     --descarga-texto: light-dark(#1B2D54, #17191D);
     --pie-fondo: light-dark(#14223F, #1A1D21);
-    --sombra-tarjeta: light-dark(rgb(16 24 40 / 0.08), transparent);
+    --sombra-tarjeta: light-dark(rgb(16 32 64 / 0.10), transparent);
   }
   html[data-tema="claro"] { color-scheme: light; }
   html[data-tema="oscuro"] { color-scheme: dark; }
@@ -135,6 +135,8 @@
   --sup-hover: #F3F4F6;
   --sup-pulsado: #E8EAEE;
   --icono-fondo: #E8ECF3;
+  --superficie: #FFFFFF;
+  --entrada: #FFFFFF;
 }
 /* El pie es azul marino en el tema claro: sus textos pasan a claros. */
 .pie {
@@ -158,6 +160,8 @@
     --sup-hover: light-dark(#F3F4F6, #2A2E34);
     --sup-pulsado: light-dark(#E8EAEE, #31353C);
     --icono-fondo: light-dark(#E8ECF3, #2B3037);
+    --superficie: light-dark(#FFFFFF, #22262B);
+    --entrada: light-dark(#FFFFFF, #1A1D21);
   }
   .pie {
     --texto: light-dark(#EEF1F6, #E7E9EC);
