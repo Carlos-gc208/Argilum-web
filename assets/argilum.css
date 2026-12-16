@@ -120,24 +120,9 @@
   html[data-theme="dark"]:not([data-tema]) { color-scheme: dark; }
 }
 
-/* La ventana de ejemplo y sus piezas usan los colores exactos del programa,
-   aunque la web tenga los suyos. */
-.ap {
-  --fondo: #F6F7F9;
-  --banda: #EEF0F3;
-  --hundido: #F3F4F6;
-  --borde: #DADDE2;
-  --borde-fuerte: #C3C8D0;
-  --texto: #1B1F24;
-  --suave: #5B6470;
-  --nav-hover: #E6E8EC;
-  --nav-activo: #E2E5EA;
-  --sup-hover: #F3F4F6;
-  --sup-pulsado: #E8EAEE;
-  --icono-fondo: #E8ECF3;
-  --superficie: #FFFFFF;
-  --entrada: #FFFFFF;
-}
+/* La ventana de ejemplo y sus piezas usan los mismos colores que la web: desde el
+   16/12/2026 son también los del programa (tema claro azul, T201; el oscuro ya
+   coincidía). */
 /* El pie es azul marino en el tema claro: sus textos pasan a claros. */
 .pie {
   --texto: #EEF1F6;
@@ -147,22 +132,6 @@
   --foco: #F2B84B;
 }
 @supports (color: light-dark(#000, #fff)) {
-  .ap {
-    --fondo: light-dark(#F6F7F9, #141619);
-    --banda: light-dark(#EEF0F3, #1A1D21);
-    --hundido: light-dark(#F3F4F6, #1A1D21);
-    --borde: light-dark(#DADDE2, #31353C);
-    --borde-fuerte: light-dark(#C3C8D0, #454A53);
-    --texto: light-dark(#1B1F24, #E7E9EC);
-    --suave: light-dark(#5B6470, #A3AAB4);
-    --nav-hover: light-dark(#E6E8EC, #202328);
-    --nav-activo: light-dark(#E2E5EA, #2A2E34);
-    --sup-hover: light-dark(#F3F4F6, #2A2E34);
-    --sup-pulsado: light-dark(#E8EAEE, #31353C);
-    --icono-fondo: light-dark(#E8ECF3, #2B3037);
-    --superficie: light-dark(#FFFFFF, #22262B);
-    --entrada: light-dark(#FFFFFF, #1A1D21);
-  }
   .pie {
     --texto: light-dark(#EEF1F6, #E7E9EC);
     --suave: light-dark(#B6C0D0, #A3AAB4);
