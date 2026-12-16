@@ -267,6 +267,25 @@
     }
   }
 
+  /* Al pulsar un enlace a otro punto de la misma página, se baja deslizando.
+     Solo entonces: puesto para toda la página (en el CSS), el navegador también
+     deslizaba al recargar, y a veces la página subía sola y volvía a bajar. */
+  document.addEventListener('click', (ev) => {
+    if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target.closest('a[href*="#"]');
+    if (!a || (a.target && a.target !== '_self') || a.hash.length < 2) return;
+    if (a.origin !== location.origin || a.pathname !== location.pathname || a.search !== location.search) return;
+    raiz.style.scrollBehavior = 'smooth';
+    let quitado = false;
+    const quitar = () => {
+      if (quitado) return;
+      quitado = true;
+      raiz.style.removeProperty('scroll-behavior');
+    };
+    if ('onscrollend' in window) window.addEventListener('scrollend', quitar, { once: true });
+    setTimeout(quitar, 1500);
+  });
+
   /* «Probar la ventana de ejemplo»: al llegar a ella, un aro dorado la señala. */
   const ventana = document.querySelector('.ventana');
   if (ventana) {

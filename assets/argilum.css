@@ -200,7 +200,9 @@ html {
   background: var(--fondo);
 }
 
-html { scroll-behavior: smooth; }
+/* El deslizamiento suave lo pone web.js solo al pulsar un enlace de la misma
+   página. Aquí, para toda la página, el navegador también deslizaba al recargar
+   y a veces la página subía sola arriba del todo y volvía a bajar. */
 
 body {
   margin: 0;
@@ -210,6 +212,7 @@ body {
   font-family: var(--letra);
   font-size: 1rem;
   line-height: 1.6;
+  overflow-wrap: break-word; /* una ruta larga, como %LOCALAPPDATA%\Argilum, se parte en vez de salirse */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -1424,6 +1427,22 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .prosa th { color: var(--suave); font-weight: 600; font-size: 0.875rem; }
 .tabla-desplazable { overflow-x: auto; margin: 0 0 16px; }
 .tabla-desplazable table { margin: 0; min-width: 32rem; }
+/* Si no cabe (el móvil), cada fila es una ficha: nada se corta ni hay que deslizar. */
+@supports (container-type: inline-size) {
+  .tabla-desplazable { container-type: inline-size; }
+  @container (max-width: 32rem) {
+    .tabla-desplazable table, .tabla-desplazable tbody { display: block; min-width: 0; }
+    .tabla-desplazable thead {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+    .tabla-desplazable tbody { border-top: 1px solid var(--borde); }
+    .tabla-desplazable tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--borde); }
+    .tabla-desplazable td { display: block; padding: 0; border: 0; }
+    .tabla-desplazable td + td { margin-top: 4px; }
+    .tabla-desplazable td[data-col]::before { content: attr(data-col) ": "; color: var(--suave); }
+  }
+}
 
 .caja {
   padding: 16px 18px;
