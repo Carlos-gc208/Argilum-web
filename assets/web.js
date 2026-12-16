@@ -47,9 +47,23 @@
     });
   }
 
+  /* La barra del navegador del móvil va del color de la cabecera: con un tema
+     elegido en la web, el de ese tema; en Automático, el del sistema. */
+  const metasBarra = Array.from(document.querySelectorAll('meta[name="theme-color"]'));
+  const barraOriginal = metasBarra.map((m) => m.getAttribute('content'));
+  function colorBarra() {
+    const t = tema();
+    const i = metasBarra.findIndex((m) => (m.getAttribute('media') || '').indexOf(t === 'oscuro' ? 'dark' : 'light') !== -1);
+    metasBarra.forEach((m, j) => {
+      const color = t === 'auto' || i === -1 ? barraOriginal[j] : barraOriginal[i];
+      if (m.getAttribute('content') !== color) m.setAttribute('content', color);
+    });
+  }
+
   function aplicar(valor) {
     if (valor === 'auto') delete raiz.dataset.tema;
     else raiz.dataset.tema = valor;
+    colorBarra();
     try {
       if (valor === 'auto') localStorage.removeItem(CLAVE);
       else localStorage.setItem(CLAVE, valor);
@@ -145,6 +159,7 @@
 
   window.ArgilumWeb = { tema, ponerTema };
   actualizarControles();
+  colorBarra();
   // La marca del tema solo se desliza a partir de ahora, no al cargar.
   requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.add('tema-listo')));
 
@@ -266,6 +281,25 @@
       /* Nada que terminar. */
     }
   }
+
+  /* Al pulsar un enlace a otro punto de la misma página, se baja deslizando.
+     Solo entonces: puesto para toda la página (en el CSS), el navegador también
+     deslizaba al recargar, y a veces la página subía sola y volvía a bajar. */
+  document.addEventListener('click', (ev) => {
+    if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target.closest('a[href*="#"]');
+    if (!a || (a.target && a.target !== '_self') || a.hash.length < 2) return;
+    if (a.origin !== location.origin || a.pathname !== location.pathname || a.search !== location.search) return;
+    raiz.style.scrollBehavior = 'smooth';
+    let quitado = false;
+    const quitar = () => {
+      if (quitado) return;
+      quitado = true;
+      raiz.style.removeProperty('scroll-behavior');
+    };
+    if ('onscrollend' in window) window.addEventListener('scrollend', quitar, { once: true });
+    setTimeout(quitar, 1500);
+  });
 
   /* «Probar la ventana de ejemplo»: al llegar a ella, un aro dorado la señala. */
   const ventana = document.querySelector('.ventana');

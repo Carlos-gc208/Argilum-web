@@ -7,7 +7,7 @@
 <meta name="description" content="Descargar Argilum para Windows 10 y 11. La primera versión pública llegará pronto: sin instalación, sin permisos de administrador y sin usar internet.">
 <link rel="canonical" href="https://argilum.com/descarga.html">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F3F7FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -27,6 +27,7 @@
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('argilum-tema');if(t==='claro'||t==='oscuro')d.dataset.tema=t;}catch(e){}})();</script>
 <link rel="stylesheet" href="assets/argilum.css">
 <script src="assets/web.js" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -98,7 +99,7 @@
               </div>
             </div>
             <p>Todavía no se puede descargar. Cuando esté lista, este botón te dará el archivo, y aquí mismo tendrás su huella SHA-256 para que puedas comprobar que es el original.</p>
-            <span class="boton boton--grande" aria-disabled="true"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar Argilum · próximamente</span>
+            <button type="button" class="boton boton--grande boton--apagado" disabled><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar Argilum · próximamente</button>
             <p class="descarga-detalle">Para Windows 10 y 11 de 64 bits · unos 27 MiB · sin instalación</p>
           </div>
 
