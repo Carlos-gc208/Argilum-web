@@ -185,6 +185,9 @@
   --rapido: 100ms;
   --normal: 170ms;
   --mover: 250ms;
+  /* Para la web: lo que entra al cargar o al bajar, y el paso entre una cosa y la siguiente. */
+  --entrar: 560ms;
+  --escalon: 70ms;
 }
 
 /* 3. Base ------------------------------------------------------------------ */
@@ -1480,15 +1483,15 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .no-encontrada p { margin-top: 16px; color: var(--suave); max-width: 36rem; font-size: 1.125rem; }
 .no-encontrada .portada-botones { margin-top: 28px; }
 
-/* 19. Aparecer al llegar (solo con JavaScript y si no se pide menos movimiento) */
+/* 19. Aparecer al llegar (solo con JavaScript y si no se pide menos movimiento).
+   Lo que llega a la vez entra escalonado: web.js le pone --i (0, 1, 2…). */
 @media (prefers-reduced-motion: no-preference) {
-  .js-listo .aparece { transition: opacity var(--mover) var(--curva), transform var(--mover) var(--curva); }
-  .js-listo .aparece:not(.visible) { opacity: 0; transform: translateY(12px); }
+  .js-listo .aparece {
+    transition: opacity var(--entrar) var(--curva), transform var(--entrar) var(--curva);
+    transition-delay: calc(var(--i, 0) * var(--escalon));
+  }
+  .js-listo .aparece:not(.visible) { opacity: 0; transform: translateY(16px); }
 }
-
-/* Cambio de tema: el nuevo aparece fundiéndose sobre una foto del anterior. */
-::view-transition-old(root),
-::view-transition-new(root) { animation-duration: var(--mover); animation-timing-function: var(--curva); }
 
 /* ==========================================================================
    20. La ventana de Argilum (réplica)
@@ -2460,6 +2463,177 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 }
 
 /* 21. Impresión ------------------------------------------------------------ */
+
+/* ==========================================================================
+   21. Movimiento e interacción
+   Con la curva del programa y solo si el sistema no pide menos movimiento.
+   Nada cambia de sitio ni de color: solo cómo entra cada cosa y cómo responde
+   al ratón, al dedo y al teclado. Las animaciones se llaman "argilum-…":
+   web.js las reconoce por ese nombre.
+   ========================================================================== */
+:root { --sombra-alzada: 0 2px 4px var(--sombra-tarjeta), 0 12px 24px -16px var(--sombra-2); }
+
+@keyframes argilum-subir { from { opacity: 0; transform: translateY(16px); } }
+@keyframes argilum-subir-poco { from { opacity: 0; transform: translateY(8px); } }
+@keyframes argilum-subir-ventana { from { opacity: 0; transform: translateY(40px) scale(0.97); } }
+@keyframes argilum-aparecer { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes argilum-plegar { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes argilum-salir { to { opacity: 0; } }
+@keyframes argilum-llegar { from { opacity: 0; } }
+@keyframes argilum-trazar { from { stroke-dashoffset: 131; } }
+@keyframes argilum-punto { from { transform: scale(0); } }
+@keyframes argilum-descargar { 40% { transform: translateY(3px); } }
+@keyframes argilum-girar { from { transform: rotate(-90deg) scale(0.4); } }
+@keyframes argilum-foco { from { outline-offset: 6px; outline-color: transparent; } }
+@keyframes argilum-llamada {
+  from { outline-color: var(--oro); outline-offset: 2px; }
+  to { outline-color: transparent; outline-offset: 14px; }
+}
+
+/* 21.1 Al abrir cada página, su cabecera y lo primero que se ve entran en orden. */
+@media (prefers-reduced-motion: no-preference) {
+  .pagina-cabeza > *,
+  .portada-texto > :not(.hechos),
+  .hechos > li,
+  .no-encontrada > *,
+  .pagina-cabeza + :is(.acciones, .dos-columnas, .descarga, .con-indice) > *,
+  .pagina-cabeza + .novedades > :nth-child(-n+3) {
+    animation-name: argilum-subir;
+    animation-duration: var(--entrar);
+    animation-timing-function: var(--curva);
+    animation-fill-mode: backwards;
+  }
+  :is(.pagina-cabeza, .portada-texto, .no-encontrada) > :nth-child(2) { animation-delay: 70ms; }
+  :is(.pagina-cabeza, .portada-texto, .no-encontrada) > :nth-child(3) { animation-delay: 140ms; }
+  :is(.pagina-cabeza, .portada-texto, .no-encontrada) > :nth-child(4) { animation-delay: 210ms; }
+  .hechos > li { animation-delay: 280ms; }
+  .hechos > li:nth-child(2) { animation-delay: 330ms; }
+  .hechos > li:nth-child(3) { animation-delay: 380ms; }
+  .hechos > li:nth-child(4) { animation-delay: 430ms; }
+  .pagina-cabeza + * > :nth-child(1) { animation-delay: 240ms; }
+  .pagina-cabeza + * > :nth-child(2) { animation-delay: 310ms; }
+  .pagina-cabeza + * > :nth-child(3) { animation-delay: 380ms; }
+  .portada .ventana-figura { animation: argilum-subir-ventana 900ms var(--curva) 300ms backwards; }
+}
+
+/* 21.2 Al pasar de una página a otra, la cabecera se queda quieta y el resto se funde.
+   La raya dorada de la sección actual se desliza hasta la nueva. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .cabecera { view-transition-name: cabecera; }
+  .menu-principal a[aria-current]::after { view-transition-name: seccion-actual; }
+  ::view-transition-old(root) { animation: argilum-salir 160ms var(--curva) both; }
+  ::view-transition-new(root) { animation: argilum-llegar 300ms var(--curva) 60ms both; }
+  ::view-transition-group(seccion-actual) { animation-duration: 450ms; animation-timing-function: var(--curva); }
+}
+
+/* 21.3 Cambio de tema: el nuevo se abre en círculo desde el botón pulsado
+   (web.js lo anima). Mientras dura, la página entera es una sola foto. */
+.cambia-tema::view-transition-old(root),
+.cambia-tema::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.cambia-tema .cabecera,
+.cambia-tema .menu-principal a[aria-current]::after { view-transition-name: none; }
+
+/* El selector de tema: la marca del elegido se desliza de un botón a otro. */
+.tema { position: relative; }
+.tema::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 32px;
+  height: 28px;
+  border-radius: 4px;
+  background: var(--nav-activo);
+  transform: translateX(calc(var(--tema-pos, 0) * 34px));
+}
+.tema button { position: relative; }
+.tema button[aria-checked="true"] { background: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .tema-listo .tema::before { transition: transform var(--mover) var(--curva); }
+  .tema button.gira .icono { animation: argilum-girar 480ms var(--curva); }
+}
+
+/* 21.4 La cabecera gana una sombra suave en cuanto se baja por la página. */
+.cabecera { transition: box-shadow var(--normal) var(--curva); }
+.cabecera.con-sombra { box-shadow: 0 1px 2px var(--sombra-tarjeta), 0 8px 18px -12px var(--sombra-2); }
+
+/* 21.5 El logo: al pasar el ratón, la A se dibuja y el punto aparece. */
+.marca svg polyline { stroke-dasharray: 130 200; }
+.marca svg circle { transform-box: fill-box; transform-origin: center; }
+
+/* 21.6 Respuesta al ratón y al dedo: los cuadros que llevan a otra página se
+   levantan un poco, las flechas apuntan, y todo lo que se pulsa se hunde. */
+.paginas a, .secuencia a, .boton, .menu-principal .menu-descarga a, .menu-boton, .tema button {
+  -webkit-tap-highlight-color: transparent;
+}
+.pregunta summary { transition: color var(--rapido) var(--curva); }
+.pie nav a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--rapido) var(--curva);
+}
+.pie nav a:hover { text-decoration-color: currentColor; }
+
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: text-decoration-thickness var(--rapido) var(--curva), text-decoration-color var(--rapido) var(--curva); }
+  .paginas a, .secuencia a {
+    transition: background-color var(--rapido) var(--curva), border-color var(--rapido) var(--curva),
+      transform var(--normal) var(--curva), box-shadow var(--normal) var(--curva);
+  }
+  .boton {
+    transition: background-color var(--rapido) var(--curva), border-color var(--rapido) var(--curva), color var(--rapido) var(--curva),
+      transform var(--normal) var(--curva), box-shadow var(--normal) var(--curva);
+  }
+  .menu-principal a, .menu-boton {
+    transition: background-color var(--rapido) var(--curva), color var(--rapido) var(--curva), transform var(--normal) var(--curva);
+  }
+  .paginas-flecha, .paginas-icono, .secuencia .icono { transition: transform var(--normal) var(--curva); }
+  .pregunta[open] .pregunta-respuesta { animation: argilum-aparecer var(--mover) var(--curva) backwards; }
+  :is(a, button, summary):focus-visible:not(.ap *) { animation: argilum-foco 200ms var(--curva); }
+  .ventana.llamada { outline: 2px solid transparent; animation: argilum-llamada 1300ms var(--curva); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .paginas a:hover, .secuencia a:hover { transform: translateY(-2px); box-shadow: var(--sombra-alzada); }
+  .paginas a:hover .paginas-flecha { transform: translateX(3px); }
+  .paginas a:hover .paginas-icono { transform: scale(1.06); }
+  .secuencia-anterior:hover .icono { transform: translateX(-3px); }
+  .secuencia-siguiente:hover .icono { transform: translateX(3px); }
+  .boton:is(.boton--principal, .boton--secundario):not([aria-disabled="true"]):hover { transform: translateY(-1px); box-shadow: var(--sombra-alzada); }
+  .menu-principal .menu-descarga a:hover .icono,
+  .paginas-descarga a:hover .paginas-icono .icono { animation: argilum-descargar 600ms var(--curva); }
+  .marca:hover svg polyline { animation: argilum-trazar 700ms var(--curva); }
+  .marca:hover svg circle { animation: argilum-punto 420ms var(--curva) 300ms backwards; }
+  .pregunta:not([open]) summary:hover .icono { transform: translateY(2px); }
+}
+
+/* Al pulsar (va después del ratón para ganarle). */
+@media (prefers-reduced-motion: no-preference) {
+  .paginas a:active, .secuencia a:active { transform: scale(0.985); box-shadow: 0 1px 3px var(--sombra-tarjeta); transition-duration: 50ms; }
+  .boton:not([aria-disabled="true"]):active,
+  .menu-principal .menu-descarga a:active,
+  .menu-boton:active { transform: scale(0.97); box-shadow: none; transition-duration: 50ms; }
+}
+
+/* 21.7 El menú del móvil se despliega y se pliega; sus enlaces entran en orden. */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-movil.abierto { animation: argilum-aparecer var(--mover) var(--curva); }
+  .menu-movil.abierto li,
+  .menu-movil.abierto .menu-movil-tema { animation: argilum-subir-poco var(--mover) var(--curva) backwards; }
+  .menu-movil.abierto li:nth-child(2) { animation-delay: 25ms; }
+  .menu-movil.abierto li:nth-child(3) { animation-delay: 50ms; }
+  .menu-movil.abierto li:nth-child(4) { animation-delay: 75ms; }
+  .menu-movil.abierto li:nth-child(5) { animation-delay: 100ms; }
+  .menu-movil.abierto li:nth-child(6) { animation-delay: 125ms; }
+  .menu-movil.abierto li:nth-child(7) { animation-delay: 150ms; }
+  .menu-movil.abierto li:nth-child(n+8) { animation-delay: 175ms; }
+  .menu-movil.abierto .menu-movil-tema { animation-delay: 200ms; }
+  .menu-movil.cerrando { animation: argilum-plegar 160ms var(--curva) forwards; }
+  .menu-movil.cerrando li,
+  .menu-movil.cerrando .menu-movil-tema { animation: none; }
+}
+
 @media print {
   .cabecera, .menu-movil, .tema, .ventana-figura, .demo, .portada-botones, .saltar, .indice { display: none !important; }
   body, .seccion--banda, .pie { background: #fff !important; color: #000 !important; }
@@ -2467,4 +2641,6 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   a { color: #000; }
   .con-indice { grid-template-columns: minmax(0, 1fr); }
   .pregunta-respuesta { display: block !important; }
+  .aparece { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
