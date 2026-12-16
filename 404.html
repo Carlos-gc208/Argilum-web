@@ -24,7 +24,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La ventana de Argilum con el resultado de un diagnóstico de ejemplo.">
 <meta name="twitter:card" content="summary_large_image">
-<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('argilum-tema');if(t==='claro'||t==='oscuro')d.dataset.tema=t;}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('argilum-tema');if(t==='claro'||t==='oscuro')d.dataset.tema=t;}catch(e){}
+/* Paso entre páginas: si se corta (por ejemplo, al pulsar otro enlace muy deprisa), sin errores en la consola. Va aquí, y no en web.js, para estar listo antes de que la página se muestre. */
+function c(e){var v=e.viewTransition;if(!v)return;[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){if(p&&p.catch)p.catch(function(){});});if(e.type==='pagereveal')window.argilumEntrada=v;}
+addEventListener('pageswap',c);addEventListener('pagereveal',c);
+/* A veces el propio navegador cancela el paso entre páginas por dentro, sin dejar que la página lo vea: ese aviso tampoco va a la consola. */
+addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='InvalidStateError'&&/[Tt]ransition/.test(r.message||''))e.preventDefault();});})();</script>
 <link rel="stylesheet" href="/assets/argilum.css">
 <script src="/assets/web.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
@@ -45,6 +50,7 @@
         <li><a href="/privacidad.html">Privacidad</a></li>
         <li><a href="/juegos.html">Juegos</a></li>
         <li><a href="/guia.html">Guía</a></li>
+        <li><a href="/novedades.html">Novedades</a></li>
         <li class="menu-descarga"><a href="/descarga.html"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descarga</a></li>
       </ul>
     </nav>

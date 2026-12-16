@@ -25,19 +25,25 @@ sale en directo** a los pocos minutos.
 | `assets/ejemplo.js` | Los datos inventados del equipo de ejemplo (los de las pruebas del programa). |
 | `assets/og.png` | La imagen que sale al compartir el enlace en redes o en mensajería. |
 | `favicon.*`, `apple-touch-icon.png`, `assets/icono-*.png`, `assets/logo.svg` | El logo, dibujado como el icono del programa. |
+| `herramientas/` | Lo que no es la web en sí: el generador de las páginas y las pruebas automáticas. Se publica también, pero no enlazado. |
 | `CNAME` | El dominio, argilum.com. No hay que tocarlo. |
 | `.nojekyll`, `robots.txt`, `sitemap.xml`, `site.webmanifest` | Archivos para GitHub Pages y los buscadores. |
 
 ## Cambios habituales
 
-- **Un texto:** búscalo en el `.html` que toque y cámbialo. La cabecera (con el menú) y el pie se
-  repiten en todas las páginas: si cambias uno, cámbialo en todas.
-- **Cuando haya descarga:** en `descarga.html`. El botón está desactivado (`aria-disabled="true"`):
-  hay que convertirlo en un enlace al archivo y poner su huella SHA-256 (hay una nota en el propio
-  archivo). Cambia también el botón «Descarga: próximamente» de `index.html` y la pregunta
-  frecuente sobre el aviso de Windows si deja de hacer falta.
-- **Una versión nueva:** añade una entrada arriba del todo en `novedades.html` y cambia la versión
-  en `descarga.html` y `index.html` (busca `0.1`), en `guia.html` y en `privacidad.html`.
+- **Cómo se hacen las páginas:** los `.html` los escriben los scripts de Python de
+  `herramientas/generador/` (léete su `LEEME.md`). La cabecera, el menú y el pie están una sola vez,
+  en `plantilla.py`, y cada página tiene su script. Para cambiar un texto, cámbialo en el script
+  de esa página y ejecuta `python herramientas/generador/todo.py`, que vuelve a escribir todas.
+  Si cambias un `.html` a mano, lleva el mismo cambio a su script, o se perderá la próxima vez.
+- **Cuando haya descarga:** en `herramientas/generador/descarga.py`. El botón es un
+  `<button ... disabled>`: hay que cambiarlo por un enlace `<a href="...">` al archivo, con las
+  clases `boton boton--principal boton--grande` (sin `boton--apagado`), y poner su huella SHA-256
+  (hay una nota en el propio archivo). Cambia también el botón «Descarga: próximamente» de la
+  portada (`inicio.py`) y la pregunta frecuente sobre el aviso de Windows (`preguntas.html`) si
+  deja de hacer falta.
+- **Una versión nueva:** añade una entrada arriba del todo en `novedades.py` y cambia la versión
+  en `descarga.py`, `inicio.py`, `guia.py` y `privacidad.py` (busca `0.1`).
 
 ## Verla en tu ordenador antes de publicar
 

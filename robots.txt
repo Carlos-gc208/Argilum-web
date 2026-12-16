@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /herramientas/
 
 Sitemap: https://argilum.com/sitemap.xml
