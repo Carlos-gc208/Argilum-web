@@ -70,6 +70,7 @@
     return { x: window.innerWidth / 2, y: 0 };
   }
 
+  let cambios = 0;
   // El tema nuevo se abre en círculo desde el botón pulsado. Sin esa función del
   // navegador, o con «reducir movimiento», cambia sin más.
   function ponerTema(valor, origen) {
@@ -86,6 +87,8 @@
     const ancho = window.innerWidth;
     const alto = window.innerHeight;
     const radio = Math.ceil(Math.hypot(Math.max(x, ancho - x), Math.max(y, alto - y)));
+    const este = ++cambios;
+    const terminar = () => { if (este === cambios) raiz.classList.remove('cambia-tema'); };
     raiz.classList.add('cambia-tema');
     let transicion;
     try {
@@ -102,7 +105,8 @@
         { duration: 560, easing: CURVA, pseudoElement: '::view-transition-new(root)' }
       );
     }).catch(() => {});
-    transicion.finished.catch(() => {}).then(() => raiz.classList.remove('cambia-tema'));
+    transicion.finished.catch(() => {}).then(terminar);
+    setTimeout(terminar, 2000); // por si el navegador no llega a avisar del final
   }
 
   document.addEventListener('click', (ev) => {
@@ -125,6 +129,19 @@
     ponerTema(items[i].dataset.temaValor, items[i]);
     items[i].focus();
   });
+
+  // Paso entre páginas (lo hace el navegador con la regla @view-transition del CSS). Dentro
+  // de otra página (una vista previa, por ejemplo) no siempre puede completarlo: ahí se salta,
+  // y en ningún caso deja errores.
+  const enMarco = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  const sinErrores = (ev) => {
+    const t = ev.viewTransition;
+    if (!t) return;
+    [t.ready, t.finished, t.updateCallbackDone].forEach((pr) => { if (pr && pr.catch) pr.catch(() => {}); });
+    if (enMarco && ev.type === 'pageswap' && t.skipTransition) t.skipTransition();
+  };
+  window.addEventListener('pageswap', sinErrores);
+  window.addEventListener('pagereveal', sinErrores);
 
   window.ArgilumWeb = { tema, ponerTema };
   actualizarControles();
