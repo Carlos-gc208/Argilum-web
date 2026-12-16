@@ -959,75 +959,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 
 .bloque-juegos + .bloque-juegos { margin-top: 36px; }
 
-/* 14. El nombre, en la portada ---------------------------------------------
-   Un panel azul marino con la A del logo: los colores del propio logo, iguales
-   en el tema claro y en el oscuro. */
-.portada-rejilla {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
-}
-.portada-rejilla .portada-texto { max-width: none; }
-.portada-rejilla h1 { font-size: clamp(2.25rem, 1.2rem + 3.1vw, 3.625rem); max-width: 13em; }
-
-.nombre-panel {
-  --np-texto: #F6F2E2;
-  --np-suave: rgb(246 242 226 / 0.8);
-  --np-oro: #FFC44D;
-  --np-linea: rgb(246 242 226 / 0.2);
-  padding: clamp(24px, 3vw, 34px);
-  border-radius: 8px;
-  background: #1B2D54;
-  color: var(--np-suave);
-  scroll-margin-top: calc(var(--alto-cabecera) + 16px);
-}
-.nombre-cabeza { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-.nombre-a { width: 46px; height: auto; flex: none; }
-.nombre-panel h2 { color: var(--np-texto); font-size: 1.375rem; line-height: 1.25; }
-
-.nombre-partes { margin: 0; }
-.nombre-partes > div,
-.nombre-suma {
-  display: grid;
-  grid-template-columns: 7.25rem minmax(0, 1fr);
-  gap: 16px;
-  align-items: baseline;
-  padding: 13px 0;
-  border-top: 1px solid var(--np-linea);
-}
-.nombre-partes dt {
-  color: var(--np-oro);
-  font-family: var(--letra-titulos);
-  font-size: 1.625rem;
-  font-style: italic;
-  font-weight: 600;
-  line-height: 1.15;
-}
-.nombre-partes dd { margin: 0; }
-.nombre-suma { border-bottom: 1px solid var(--np-linea); color: var(--np-texto); }
-.nombre-suma strong {
-  font-family: var(--letra-titulos);
-  font-size: 1.625rem;
-  font-weight: 600;
-  line-height: 1.15;
-}
-.nombre-suma span { font-size: 1.1875rem; font-weight: 600; }
-.nombre-texto { margin-top: 16px; }
-.nombre-texto + .nombre-texto { margin-top: 10px; }
-
-@media (max-width: 1040px) {
-  .portada-rejilla { grid-template-columns: minmax(0, 1fr); }
-  .nombre-panel { max-width: 40rem; }
-}
-@media (max-width: 420px) {
-  .nombre-partes > div,
-  .nombre-suma { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-}
-
-/* La portada sigue con la ventana de ejemplo y con una página para cada cosa. */
-.seccion .ventana-figura { margin-top: 0; }
-
+/* 14. Una página para cada cosa, al final de la portada ------------------ */
 .paginas {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

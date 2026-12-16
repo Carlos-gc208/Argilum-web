@@ -10,7 +10,7 @@ sale en directo** a los pocos minutos.
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | La portada: qué es Argilum, por qué se llama así, la ventana de ejemplo que se puede usar y un enlace a cada página. |
+| `index.html` | La portada: qué es Argilum, la ventana de ejemplo que se puede usar y un enlace a cada página. |
 | `que-hace.html` | Qué hace: los tres botones y cómo explica cada aviso. |
 | `arreglos.html` | Los arreglos con permiso, con uno de ejemplo, y lo que Argilum nunca hace. |
 | `privacidad.html` | La privacidad del programa y de esta web: un resumen arriba y el detalle debajo. |
