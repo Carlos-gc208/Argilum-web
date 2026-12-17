@@ -77,10 +77,10 @@ cuerpo = r'''
           <p class="texto-suave pequeno" style="margin-top:10px">Un hallazgo del equipo de ejemplo, tal como sale en la ventana.</p>
         </div>
         <ol class="partes aparece" aria-label="Las partes de un hallazgo">
-          <li><div><strong>Gravedad</strong><p>Cuánto importa, si es cierto: crítico, aviso o información.</p></div></li>
+          <li class="parte-gravedad"><div><strong>Gravedad</strong><span class="tres-tonos" aria-hidden="true"><i class="t-crit"></i><i class="t-aviso"></i><i class="t-info"></i></span><p>Cuánto importa, si es cierto: crítico, aviso o información.</p></div></li>
           <li><div><strong>Confianza</strong><p>Cuánto se fía Argilum de su propia conclusión: alta, media o baja. Algo puede ser grave y poco seguro a la vez.</p></div></li>
-          <li><div><strong>Qué significa</strong><p>La explicación, sin tecnicismos.</p></div></li>
           <li class="parte-clave"><div><strong>Qué hacer</strong><p>Los pasos, que das tú desde Windows. Si hay un arreglo, Argilum te lo propone y te pide permiso.</p></div></li>
+          <li><div><strong>Qué significa</strong><p>La explicación, sin tecnicismos.</p></div></li>
           <li><div><strong>Por qué importa</strong><p>Qué puede pasar si lo dejas así.</p></div></li>
           <li class="parte-secundaria"><div><strong>Cómo comprobarlo</strong><p>Cómo saber que ha quedado resuelto, sin depender de la palabra de Argilum.</p></div></li>
           <li class="parte-secundaria"><div><strong>Datos</strong><p>Los datos concretos en los que se basa.</p></div></li>

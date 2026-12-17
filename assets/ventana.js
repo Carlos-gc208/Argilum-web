@@ -562,10 +562,9 @@
         <span class="ap-confianza">${esc(f.confidence)}</span>${ico('derecha', 'ap-flecha')}
       </button>
       <div class="ap-plegable${abierto ? ' abierto' : ''}" id="${id}"${abierto ? '' : ' inert'}><div><div class="ap-detalle">
-        <div class="ap-detalle-columnas"><div><span class="ap-etiqueta">Qué significa</span><p>${esc(f.meaning)}</p></div><div class="ap-que-hacer"><span class="ap-etiqueta">Qué hacer</span><p>${esc(f.todo)}</p></div></div>
-        <div><span class="ap-etiqueta">Por qué importa</span><p>${esc(f.impact)}</p></div>
-        <div class="ap-secundario"><span class="ap-etiqueta">Cómo comprobarlo</span><p>${esc(f.check)}</p></div>
-        <p class="ap-datos">Datos: ${esc(f.evidence.join('; '))}</p>
+        <div class="ap-que-hacer"><span class="ap-etiqueta">Qué hacer</span><p>${esc(f.todo)}</p></div>
+        <div class="ap-detalle-columnas"><div><span class="ap-etiqueta">Qué significa</span><p>${esc(f.meaning)}</p></div><div><span class="ap-etiqueta">Por qué importa</span><p>${esc(f.impact)}</p></div></div>
+        <div class="ap-secundario"><span class="ap-etiqueta">Cómo comprobarlo</span><p>${esc(f.check)}</p><p class="ap-datos">Datos: ${esc(f.evidence.join('; '))}</p></div>
         ${enlaces.length ? `<div class="ap-botones">${enlaces.join('')}</div>` : ''}
       </div></div></div>
     </div>`;
@@ -1547,13 +1546,12 @@
         <span class="ap-confianza">${esc(f.confidence)}</span>
       </div>
       <div class="ap-detalle" style="padding-left:16px">
+        <div class="ap-que-hacer"><span class="ap-etiqueta">Qué hacer</span><p>${esc(f.todo)}</p></div>
         <div class="ap-detalle-columnas">
           <div><span class="ap-etiqueta">Qué significa</span><p>${esc(f.meaning)}</p></div>
-          <div class="ap-que-hacer"><span class="ap-etiqueta">Qué hacer</span><p>${esc(f.todo)}</p></div>
+          <div><span class="ap-etiqueta">Por qué importa</span><p>${esc(f.impact)}</p></div>
         </div>
-        <div><span class="ap-etiqueta">Por qué importa</span><p>${esc(f.impact)}</p></div>
-        <div class="ap-secundario"><span class="ap-etiqueta">Cómo comprobarlo</span><p>${esc(f.check)}</p></div>
-        <p class="ap-datos">Datos: ${esc(f.evidence.join('; '))}</p>
+        <div class="ap-secundario"><span class="ap-etiqueta">Cómo comprobarlo</span><p>${esc(f.check)}</p><p class="ap-datos">Datos: ${esc(f.evidence.join('; '))}</p></div>
       </div>
     </div></div>`;
   }

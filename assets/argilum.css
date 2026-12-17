@@ -802,12 +802,23 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .partes strong { display: block; font-weight: 600; }
 .partes p { color: var(--suave); font-size: 0.9375rem; }
 /* Lo que más busca la gente: qué hacer. Lo de comprobar, más discreto. */
-.partes .parte-clave strong { font-size: 1.0625rem; }
-.partes .parte-clave { margin: 0 -22px; padding-left: 22px; padding-right: 22px; background: var(--sup-hover); }
+.partes .parte-gravedad strong, .partes .parte-clave strong { font-size: 1.125rem; font-weight: 700; }
+.tres-tonos { display: flex; gap: 6px; margin: 6px 0 4px; }
+.tres-tonos i { width: 40px; height: 8px; border-radius: 4px; }
+.tres-tonos .t-crit { background: var(--crit); }
+.tres-tonos .t-aviso { background: var(--aviso); }
+.tres-tonos .t-info { background: var(--info); }
+.partes .parte-clave {
+  margin: 0 -22px;
+  padding-left: 18px;
+  padding-right: 22px;
+  border-left: 4px solid var(--oro);
+  background: color-mix(in srgb, var(--oro) 16%, var(--superficie));
+}
 .partes .parte-clave p { color: var(--texto); }
-.partes .parte-secundaria { padding: 10px 0; }
-.partes .parte-secundaria strong { font-size: 0.9375rem; color: var(--suave); }
-.partes .parte-secundaria p { font-size: 0.875rem; }
+.partes .parte-secundaria { padding: 8px 0; }
+.partes .parte-secundaria strong { font-size: 0.875rem; font-weight: 500; color: var(--suave); }
+.partes .parte-secundaria p { font-size: 0.8125rem; }
 
 .gravedades {
   display: grid;
@@ -822,10 +833,14 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   background: var(--superficie);
   box-shadow: 0 1px 3px var(--sombra-tarjeta);
 }
-.gravedades > .grav--crit { box-shadow: inset 4px 0 0 var(--crit), 0 1px 3px var(--sombra-tarjeta); }
-.gravedades > .grav--aviso { box-shadow: inset 4px 0 0 var(--aviso), 0 1px 3px var(--sombra-tarjeta); }
-.gravedades > .grav--info { box-shadow: inset 4px 0 0 var(--info), 0 1px 3px var(--sombra-tarjeta); }
-.gravedades .chip { min-width: 108px; padding: 3px 10px; font-size: 12px; }
+.gravedades > .grav--crit { border-left: 6px solid var(--crit); background: var(--crit-fondo); }
+.gravedades > .grav--aviso { border-left: 6px solid var(--aviso); background: var(--aviso-fondo); }
+.gravedades > .grav--info { border-left: 6px solid var(--info); background: var(--info-fondo); }
+.gravedades > div p { color: var(--texto); }
+.gravedades .chip--crit { background: var(--crit); color: var(--superficie); }
+.gravedades .chip--aviso { background: var(--aviso); color: var(--superficie); }
+.gravedades .chip--info { background: var(--info); color: var(--superficie); }
+.gravedades .chip { min-width: 120px; padding: 4px 12px; font-size: 13px; }
 .gravedades p { margin-top: 10px; color: var(--suave); font-size: 0.9375rem; }
 
 .nota-confianza {
@@ -2023,7 +2038,9 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .ap-fila-titulo { flex: 1; min-width: 0; font-weight: 600; }
 
 /* Hallazgos: una franja del color de su gravedad, para ver de un vistazo qué importa más. */
-.ap-hallazgo { position: relative; }
+.ap-hallazgo { position: relative; --tono-hallazgo: var(--info); --tono-fondo: var(--info-fondo); }
+.ap-hallazgo--crit { --tono-hallazgo: var(--crit); --tono-fondo: var(--crit-fondo); }
+.ap-hallazgo--aviso { --tono-hallazgo: var(--aviso); --tono-fondo: var(--aviso-fondo); }
 .ap-hallazgo::before {
   content: "";
   position: absolute;
@@ -2031,18 +2048,20 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   top: 0;
   bottom: 0;
   left: 0;
-  width: 4px;
-  background: var(--tono-hallazgo, transparent);
+  width: 6px;
+  background: var(--tono-hallazgo);
   pointer-events: none;
 }
-.ap-hallazgo--crit { --tono-hallazgo: var(--crit); }
-.ap-hallazgo--aviso { --tono-hallazgo: var(--aviso); }
-/* La información pesa menos: franja más suave y título sin negrita fuerte. */
-.ap-hallazgo--info { --tono-hallazgo: color-mix(in srgb, var(--info) 45%, transparent); }
-.ap-hallazgo--info .ap-fila-titulo { font-weight: 500; }
-.ap-hallazgo .ap-chip { min-width: 108px; padding: 3px 10px; font-size: 12px; }
+/* Crítico y aviso: la cabecera entera con el fondo de su color y la etiqueta rellena. */
+.ap-hallazgo--crit > .ap-fila-boton, .ap-hallazgo--aviso > .ap-fila-boton { background: var(--tono-fondo); }
+.ap-hallazgo--crit > .ap-fila-boton:hover, .ap-hallazgo--aviso > .ap-fila-boton:hover { background: color-mix(in srgb, var(--tono-hallazgo) 22%, var(--tono-fondo)); }
+.ap-hallazgo--crit .ap-chip, .ap-hallazgo--aviso .ap-chip { background: var(--tono-hallazgo); color: var(--superficie); }
+.ap-hallazgo .ap-chip { min-width: 116px; padding: 4px 10px; font-size: 12.5px; }
 .ap-hallazgo .ap-fila-titulo { font-size: 15px; }
-.ap-hallazgo--crit .ap-fila-titulo, .ap-hallazgo--aviso .ap-fila-titulo { font-weight: 700; }
+.ap-hallazgo--crit .ap-fila-titulo, .ap-hallazgo--aviso .ap-fila-titulo { font-size: 16px; font-weight: 700; }
+/* La información pesa menos: franja suave, etiqueta clara y título normal. */
+.ap-hallazgo--info::before { background: color-mix(in srgb, var(--info) 45%, transparent); }
+.ap-hallazgo--info .ap-fila-titulo { font-weight: 500; }
 .ap-confianza { flex: none; color: var(--suave); font-size: 12px; white-space: nowrap; }
 .ap-flecha {
   width: 16px !important;
@@ -2072,9 +2091,20 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .ap-etiqueta { display: block; margin-bottom: 2px; color: var(--suave); font-size: 12px; line-height: 16px; font-weight: 600; }
 .ap-datos { color: var(--suave); font-size: 12px; line-height: 16px; }
 /* Dentro de un hallazgo: «Qué hacer» destacado; «Cómo comprobarlo» y los datos, en segundo plano. */
-.ap-que-hacer { padding: 10px 12px; border: 1px solid var(--borde); border-radius: 6px; background: var(--sup-hover); }
-.ap-que-hacer .ap-etiqueta { color: var(--texto); font-size: 13px; font-weight: 700; }
-.ap-secundario p { color: var(--suave); font-size: 13px; }
+.ap-que-hacer {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--tono-hallazgo) 45%, transparent);
+  border-left: 4px solid var(--tono-hallazgo);
+  border-radius: 6px;
+  background: var(--tono-fondo);
+}
+.ap-que-hacer .ap-etiqueta { margin-bottom: 4px; color: var(--tono-hallazgo); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.ap-que-hacer p { font-size: 14.5px; }
+.ap-secundario { padding-top: 10px; border-top: 1px dashed var(--borde); }
+.ap-secundario .ap-etiqueta { font-weight: 500; }
+.ap-secundario p { color: var(--suave); font-size: 12.5px; line-height: 18px; }
+.ap-secundario .ap-datos { margin-top: 6px; }
 .ap-detalle .ap-botones { gap: 4px 12px; }
 
 /* Espacio */
