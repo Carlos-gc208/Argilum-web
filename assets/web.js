@@ -196,10 +196,12 @@
     if (!t) return;
     [t.ready, t.finished, t.updateCallbackDone].forEach((pr) => { if (pr && pr.catch) pr.catch(() => {}); });
     if (enMarco && ev.type === 'pageswap' && t.skipTransition) t.skipTransition();
-    if (ev.type === 'pagereveal') vigilarTransicion(t);
+    if (ev.type === 'pagereveal') { window.argilumEntrada = null; vigilarTransicion(t); }
   };
   window.addEventListener('pageswap', sinErrores);
   window.addEventListener('pagereveal', sinErrores);
+  // Si la página nueva ya se mostró antes de cargar este archivo, la cabecera de la página guardó su transición.
+  if (window.argilumEntrada) { vigilarTransicion(window.argilumEntrada); window.argilumEntrada = null; }
 
   window.ArgilumWeb = { tema, ponerTema };
   actualizarControles();
