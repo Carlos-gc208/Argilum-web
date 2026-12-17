@@ -42,7 +42,7 @@ sale en directo** a los pocos minutos.
   (hay una nota en el propio archivo). Cambia también el botón «Descarga: próximamente» de la
   portada (`inicio.py`) y la pregunta frecuente sobre el aviso de Windows (`preguntas.html`) si
   deja de hacer falta.
-- **Una versión nueva:** añade una entrada arriba del todo en `novedades.py` y cambia la versión
+- **Una versión nueva:** añade una entrada arriba del todo en la lista `VERSIONES` de `novedades.py` (mientras esté vacía, la página solo dice que la primera versión llegará pronto) y cambia la versión
   en `descarga.py`, `inicio.py`, `guia.py` y `privacidad.py` (busca `0.1`).
 
 ## Verla en tu ordenador antes de publicar

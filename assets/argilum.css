@@ -1491,13 +1491,15 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   border-top: 1px solid var(--borde);
 }
 .novedad:last-child { border-bottom: 1px solid var(--borde); }
-.novedad time { color: var(--suave); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.novedad time, .novedad-fecha { margin: 0; color: var(--suave); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .novedad h2 {
   font-size: 1.25rem;
   margin-bottom: 10px;
   scroll-margin-top: calc(var(--alto-cabecera) + 24px);
 }
 .novedad ul { margin: 0; padding-left: 1.2rem; color: var(--suave); }
+.novedad-texto { margin: 0; color: var(--suave); max-width: 44rem; }
+.novedades--final { margin-bottom: clamp(64px, 8vw, 112px); }
 .novedad li + li { margin-top: 6px; }
 .novedad li::marker { color: var(--borde-fuerte); }
 
