@@ -785,22 +785,6 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   align-items: start;
 }
 
-.marcador {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 22px;
-  height: 22px;
-  border: 1.5px solid var(--oro);
-  border-radius: 50%;
-  color: var(--texto);
-  font-family: var(--letra);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  font-style: normal;
-}
-
 .partes {
   margin: 0;
   padding: 2px 22px;
@@ -811,15 +795,19 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   box-shadow: 0 1px 3px var(--sombra-tarjeta);
 }
 .partes li {
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
-  gap: 14px;
   padding: 14px 0;
   border-top: 1px solid var(--borde);
 }
 .partes li:first-child { border-top: 0; }
 .partes strong { display: block; font-weight: 600; }
 .partes p { color: var(--suave); font-size: 0.9375rem; }
+/* Lo que más busca la gente: qué hacer. Lo de comprobar, más discreto. */
+.partes .parte-clave strong { font-size: 1.0625rem; }
+.partes .parte-clave { margin: 0 -22px; padding-left: 22px; padding-right: 22px; background: var(--sup-hover); }
+.partes .parte-clave p { color: var(--texto); }
+.partes .parte-secundaria { padding: 10px 0; }
+.partes .parte-secundaria strong { font-size: 0.9375rem; color: var(--suave); }
+.partes .parte-secundaria p { font-size: 0.875rem; }
 
 .gravedades {
   display: grid;
@@ -834,6 +822,10 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   background: var(--superficie);
   box-shadow: 0 1px 3px var(--sombra-tarjeta);
 }
+.gravedades > .grav--crit { box-shadow: inset 4px 0 0 var(--crit), 0 1px 3px var(--sombra-tarjeta); }
+.gravedades > .grav--aviso { box-shadow: inset 4px 0 0 var(--aviso), 0 1px 3px var(--sombra-tarjeta); }
+.gravedades > .grav--info { box-shadow: inset 4px 0 0 var(--info), 0 1px 3px var(--sombra-tarjeta); }
+.gravedades .chip { min-width: 108px; padding: 3px 10px; font-size: 12px; }
 .gravedades p { margin-top: 10px; color: var(--suave); font-size: 0.9375rem; }
 
 .nota-confianza {
@@ -2029,6 +2021,28 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 }
 
 .ap-fila-titulo { flex: 1; min-width: 0; font-weight: 600; }
+
+/* Hallazgos: una franja del color de su gravedad, para ver de un vistazo qué importa más. */
+.ap-hallazgo { position: relative; }
+.ap-hallazgo::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--tono-hallazgo, transparent);
+  pointer-events: none;
+}
+.ap-hallazgo--crit { --tono-hallazgo: var(--crit); }
+.ap-hallazgo--aviso { --tono-hallazgo: var(--aviso); }
+/* La información pesa menos: franja más suave y título sin negrita fuerte. */
+.ap-hallazgo--info { --tono-hallazgo: color-mix(in srgb, var(--info) 45%, transparent); }
+.ap-hallazgo--info .ap-fila-titulo { font-weight: 500; }
+.ap-hallazgo .ap-chip { min-width: 108px; padding: 3px 10px; font-size: 12px; }
+.ap-hallazgo .ap-fila-titulo { font-size: 15px; }
+.ap-hallazgo--crit .ap-fila-titulo, .ap-hallazgo--aviso .ap-fila-titulo { font-weight: 700; }
 .ap-confianza { flex: none; color: var(--suave); font-size: 12px; white-space: nowrap; }
 .ap-flecha {
   width: 16px !important;
@@ -2057,6 +2071,10 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .ap-detalle-columnas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 24px; }
 .ap-etiqueta { display: block; margin-bottom: 2px; color: var(--suave); font-size: 12px; line-height: 16px; font-weight: 600; }
 .ap-datos { color: var(--suave); font-size: 12px; line-height: 16px; }
+/* Dentro de un hallazgo: «Qué hacer» destacado; «Cómo comprobarlo» y los datos, en segundo plano. */
+.ap-que-hacer { padding: 10px 12px; border: 1px solid var(--borde); border-radius: 6px; background: var(--sup-hover); }
+.ap-que-hacer .ap-etiqueta { color: var(--texto); font-size: 13px; font-weight: 700; }
+.ap-secundario p { color: var(--suave); font-size: 13px; }
 .ap-detalle .ap-botones { gap: 4px 12px; }
 
 /* Espacio */
