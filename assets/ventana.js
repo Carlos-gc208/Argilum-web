@@ -555,17 +555,16 @@
     const enlaces = [];
     if (op.enlaceEspacio && f.aboutSpace) enlaces.push(`<button type="button" class="ap-boton ap-boton--texto" data-accion="ver-espacio">Ver qué ocupa el disco</button>`);
     if (op.arreglos && f.fix) enlaces.push(`<button type="button" class="ap-boton ap-boton--texto" data-accion="ver-arreglo" data-clave="${esc(f.fix)}" data-porque="${esc(f.title)}">Ver el arreglo</button>`);
-    return `<div class="ap-fila">
+    return `<div class="ap-fila ap-hallazgo ap-hallazgo--${TONO[f.chip]}">
       <button type="button" class="ap-fila-boton" aria-expanded="${abierto}" aria-controls="${id}" data-accion="hallazgo" data-i="${i}">
         <span class="ap-chip tono-${TONO[f.chip]}">${esc(f.label)}</span>
         <span class="ap-fila-titulo">${esc(f.title)}</span>
         <span class="ap-confianza">${esc(f.confidence)}</span>${ico('derecha', 'ap-flecha')}
       </button>
       <div class="ap-plegable${abierto ? ' abierto' : ''}" id="${id}"${abierto ? '' : ' inert'}><div><div class="ap-detalle">
-        <div class="ap-detalle-columnas"><div><span class="ap-etiqueta">Qué significa</span><p>${esc(f.meaning)}</p></div><div><span class="ap-etiqueta">Qué hacer</span><p>${esc(f.todo)}</p></div></div>
-        <div><span class="ap-etiqueta">Por qué importa</span><p>${esc(f.impact)}</p></div>
-        <div><span class="ap-etiqueta">Cómo comprobarlo</span><p>${esc(f.check)}</p></div>
-        <p class="ap-datos">Datos: ${esc(f.evidence.join('; '))}</p>
+        <div class="ap-que-hacer"><span class="ap-etiqueta">Qué hacer</span><p>${esc(f.todo)}</p></div>
+        <div class="ap-detalle-columnas"><div><span class="ap-etiqueta">Qué significa</span><p>${esc(f.meaning)}</p></div><div><span class="ap-etiqueta">Por qué importa</span><p>${esc(f.impact)}</p></div></div>
+        <div class="ap-secundario"><span class="ap-etiqueta">Cómo comprobarlo</span><p>${esc(f.check)}</p><p class="ap-datos">Datos: ${esc(f.evidence.join('; '))}</p></div>
         ${enlaces.length ? `<div class="ap-botones">${enlaces.join('')}</div>` : ''}
       </div></div></div>
     </div>`;
@@ -592,7 +591,7 @@
     else panel.setAttribute('inert', '');
   }
   function htmlFilaSimple(f) {
-    return `<div class="ap-fila"><div class="ap-fila-boton" style="cursor:default"><span class="ap-chip tono-${TONO[f.chip]}">${esc(f.label)}</span><span class="ap-fila-titulo">${esc(f.title)}</span><span class="ap-confianza">${esc(f.confidence)}</span></div></div>`;
+    return `<div class="ap-fila ap-hallazgo ap-hallazgo--${TONO[f.chip]}"><div class="ap-fila-boton" style="cursor:default"><span class="ap-chip tono-${TONO[f.chip]}">${esc(f.label)}</span><span class="ap-fila-titulo">${esc(f.title)}</span><span class="ap-confianza">${esc(f.confidence)}</span></div></div>`;
   }
   const lista = (items) => `<ul class="ap-vinetas">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
 
@@ -1358,7 +1357,7 @@
     let mensaje = '';
     function pintar(enfocar) {
       if (!d) {
-        raiz.innerHTML = `<div class="ap-lista"><div class="ap-fila"><div class="ap-fila-boton" style="cursor:default;flex-wrap:wrap">
+        raiz.innerHTML = `<div class="ap-lista"><div class="ap-fila ap-hallazgo ap-hallazgo--info"><div class="ap-fila-boton" style="cursor:default;flex-wrap:wrap">
             <span class="ap-chip tono-info">INFORMACIÓN</span><span class="ap-fila-titulo">${esc(A1.porque)}</span><span class="ap-confianza">Confianza alta</span></div>
             <div style="padding:0 16px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between">
               <span class="ap-pequeno">Datos: Temporales del usuario: 1,5 GiB en 120 archivos con más de 7 días</span>
@@ -1537,24 +1536,22 @@
     pintar(false);
   }
 
-  /* 13. Muestra de un hallazgo con sus partes numeradas -------------------- */
+  /* 13. Muestra de un hallazgo, abierta, igual que en la ventana -------- */
   function crearMuestra(raiz) {
     const f = E.diag.findings[0];
-    const m = (n) => `<i class="marcador" aria-hidden="true">${n}</i>`;
-    raiz.innerHTML = `<div class="ap-lista"><div class="ap-fila">
+    raiz.innerHTML = `<div class="ap-lista"><div class="ap-fila ap-hallazgo ap-hallazgo--${TONO[f.chip]}">
       <div class="ap-fila-boton" style="cursor:default;flex-wrap:wrap;row-gap:8px">
-        <span style="display:inline-flex;align-items:center;gap:8px"><span class="ap-chip tono-${TONO[f.chip]}">${esc(f.label)}</span>${m(1)}</span>
+        <span class="ap-chip tono-${TONO[f.chip]}">${esc(f.label)}</span>
         <span class="ap-fila-titulo">${esc(f.title)}</span>
-        <span style="display:inline-flex;align-items:center;gap:8px"><span class="ap-confianza">${esc(f.confidence)}</span>${m(2)}</span>
+        <span class="ap-confianza">${esc(f.confidence)}</span>
       </div>
       <div class="ap-detalle" style="padding-left:16px">
+        <div class="ap-que-hacer"><span class="ap-etiqueta">Qué hacer</span><p>${esc(f.todo)}</p></div>
         <div class="ap-detalle-columnas">
-          <div><span class="ap-etiqueta" style="display:flex;align-items:center;gap:8px">Qué significa ${m(3)}</span><p>${esc(f.meaning)}</p></div>
-          <div><span class="ap-etiqueta" style="display:flex;align-items:center;gap:8px">Qué hacer ${m(4)}</span><p>${esc(f.todo)}</p></div>
+          <div><span class="ap-etiqueta">Qué significa</span><p>${esc(f.meaning)}</p></div>
+          <div><span class="ap-etiqueta">Por qué importa</span><p>${esc(f.impact)}</p></div>
         </div>
-        <div><span class="ap-etiqueta" style="display:flex;align-items:center;gap:8px">Por qué importa ${m(5)}</span><p>${esc(f.impact)}</p></div>
-        <div><span class="ap-etiqueta" style="display:flex;align-items:center;gap:8px">Cómo comprobarlo ${m(6)}</span><p>${esc(f.check)}</p></div>
-        <p class="ap-datos" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">Datos: ${esc(f.evidence.join('; '))} ${m(7)}</p>
+        <div class="ap-secundario"><span class="ap-etiqueta">Cómo comprobarlo</span><p>${esc(f.check)}</p><p class="ap-datos">Datos: ${esc(f.evidence.join('; '))}</p></div>
       </div>
     </div></div>`;
   }

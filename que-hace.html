@@ -162,19 +162,19 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
           <p class="texto-suave pequeno" style="margin-top:10px">Un hallazgo del equipo de ejemplo, tal como sale en la ventana.</p>
         </div>
         <ol class="partes aparece" aria-label="Las partes de un hallazgo">
-          <li><i class="marcador" aria-hidden="true">1</i><div><strong>Gravedad</strong><p>Cuánto importa, si es cierto: crítico, aviso o información.</p></div></li>
-          <li><i class="marcador" aria-hidden="true">2</i><div><strong>Confianza</strong><p>Cuánto se fía Argilum de su propia conclusión: alta, media o baja. Algo puede ser grave y poco seguro a la vez.</p></div></li>
-          <li><i class="marcador" aria-hidden="true">3</i><div><strong>Qué significa</strong><p>La explicación, sin tecnicismos.</p></div></li>
-          <li><i class="marcador" aria-hidden="true">4</i><div><strong>Qué hacer</strong><p>Los pasos, que das tú desde Windows. Si hay un arreglo, Argilum te lo propone y te pide permiso.</p></div></li>
-          <li><i class="marcador" aria-hidden="true">5</i><div><strong>Por qué importa</strong><p>Qué puede pasar si lo dejas así.</p></div></li>
-          <li><i class="marcador" aria-hidden="true">6</i><div><strong>Cómo comprobarlo</strong><p>Cómo saber que ha quedado resuelto, sin depender de la palabra de Argilum.</p></div></li>
-          <li><i class="marcador" aria-hidden="true">7</i><div><strong>Datos</strong><p>Los datos concretos en los que se basa.</p></div></li>
+          <li class="parte-gravedad"><div><strong>Gravedad</strong><span class="tres-tonos" aria-hidden="true"><i class="t-crit"></i><i class="t-aviso"></i><i class="t-info"></i></span><p>Cuánto importa, si es cierto: crítico, aviso o información.</p></div></li>
+          <li><div><strong>Confianza</strong><p>Cuánto se fía Argilum de su propia conclusión: alta, media o baja. Algo puede ser grave y poco seguro a la vez.</p></div></li>
+          <li class="parte-clave"><div><strong>Qué hacer</strong><p>Los pasos, que das tú desde Windows. Si hay un arreglo, Argilum te lo propone y te pide permiso.</p></div></li>
+          <li><div><strong>Qué significa</strong><p>La explicación, sin tecnicismos.</p></div></li>
+          <li><div><strong>Por qué importa</strong><p>Qué puede pasar si lo dejas así.</p></div></li>
+          <li class="parte-secundaria"><div><strong>Cómo comprobarlo</strong><p>Cómo saber que ha quedado resuelto, sin depender de la palabra de Argilum.</p></div></li>
+          <li class="parte-secundaria"><div><strong>Datos</strong><p>Los datos concretos en los que se basa.</p></div></li>
         </ol>
       </div>
       <div class="gravedades aparece">
-        <div><span class="chip chip--crit">CRÍTICO</span><p>Conviene ocuparse pronto.</p></div>
-        <div><span class="chip chip--aviso">AVISO</span><p>Conviene revisarlo.</p></div>
-        <div><span class="chip chip--info">INFORMACIÓN</span><p>Está bien saberlo; puede que no haya nada que hacer.</p></div>
+        <div class="grav--crit"><span class="chip chip--crit">CRÍTICO</span><p>Conviene ocuparse pronto.</p></div>
+        <div class="grav--aviso"><span class="chip chip--aviso">AVISO</span><p>Conviene revisarlo.</p></div>
+        <div class="grav--info"><span class="chip chip--info">INFORMACIÓN</span><p>Está bien saberlo; puede que no haya nada que hacer.</p></div>
       </div>
       <p class="nota-confianza aparece"><strong>Los umbrales son criterio de Argilum, no una norma de Microsoft,</strong> y cuando un dato viene de Microsoft, el hallazgo lo dice. Si no aparece ningún hallazgo, es que esas comprobaciones no han visto nada: una buena señal, no una garantía.</p>
     </div>
