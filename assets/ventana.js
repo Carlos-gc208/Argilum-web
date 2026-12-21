@@ -483,7 +483,6 @@
         <div class="ap-dialogo-botones"><button type="button" class="ap-boton" data-accion="p-parar"${d.fase === 'parando' ? ' disabled' : ''}>Parar</button></div></div>`;
     }
     if (d.fase === 'hecho' || d.fase === 'parado') {
-      const movido = d.hechos * A1.porArchivo;
       const resto = (A1.archivos - d.hechos) * A1.porArchivo;
       const total = A1.archivos * A1.porArchivo;
       const parado = d.fase === 'parado';
@@ -496,7 +495,6 @@
         </div>
         ${web}
         <div class="ap-dialogo-botones"><button type="button" class="ap-boton" data-accion="p-papelera">Abrir la papelera</button><button type="button" class="ap-boton ap-boton--principal" data-accion="p-seguir">Seguir</button></div></div>`;
-      // movido se usa en el historial
     }
     return '';
   }
