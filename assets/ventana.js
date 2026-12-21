@@ -8,6 +8,17 @@
   const E = window.ARGILUM_EJEMPLO;
   if (!E) return;
 
+  /* El informe de ejemplo es del 15/11/2026, pero la ventana lo enseña como hecho ahora. Lo que
+     cuenta desde hoy (los meses del controlador y el último arranque) se pone al día con él. */
+  const CONTROLADOR = new Date(2024, 11, 6);
+  const mesesControlador = (d) => (d.getFullYear() - CONTROLADOR.getFullYear()) * 12 + d.getMonth() - CONTROLADOR.getMonth()
+    - (d.getDate() < CONTROLADOR.getDate() ? 1 : 0);
+  const conMeses = (t, d) => t.replace(/hace 23(\s+meses)/g, `hace ${Math.max(23, mesesControlador(d))}$1`);
+  E.diag.findings.forEach((f) => {
+    f.title = conMeses(f.title, new Date());
+    f.evidence = f.evidence.map((x) => conMeses(x, new Date()));
+  });
+
   /* 1. Utilidades ------------------------------------------------------------ */
   const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   // Para los informes, tal cual: es el texto que se copia y se guarda.
@@ -645,7 +656,7 @@
       if (malo) {
         const valor = malo[1].length > 20 ? malo[1].slice(0, 19) + '…' : malo[1];
         st.campo = malo[0];
-        st.error = `En las pasadas de ${malo[0] === 'antes' ? 'antes' : 'después'}, "${valor}" no es un número mayor que cero. Sepáralas con espacios.`;
+        st.error = `En las pasadas de ${malo[0] === 'antes' ? 'antes' : 'después'}, «${valor}» no es un número mayor que cero. Sepáralas con espacios.`;
         return 'error';
       }
       st.campo = '';
@@ -769,6 +780,7 @@
 
     function ir(nueva, opciones = {}) {
       const cambia = nueva !== st.pagina;
+      if (cambia) delete st.estadoPagina[st.pagina]; // lo que se dijo en una pantalla no espera a la vuelta
       st.pagina = nueva;
       tabs.forEach((t) => {
         const sel = t.dataset.pagina === nueva;
@@ -826,7 +838,10 @@
       </div>`;
     }
     function informeConHora(texto, r) {
-      return texto.replace(/^Generado: .*$/m, `Generado: ${utc(r.cuando)} | duración: ${r.segundos} s`);
+      const arranque = new Date(r.cuando.getTime() - 14 * 3600e3 - 50 * 60e3); // encendido unas horas antes, como en el informe original
+      return conMeses(texto, r.cuando)
+        .replace(/^Generado: .*$/m, `Generado: ${utc(r.cuando)} | duración: ${r.segundos} s`)
+        .replace(/^(  Último arranque completo: )\S+ \S+ UTC/m, `$1${utc(arranque)}`);
     }
 
     function pagInicio() {
@@ -987,6 +1002,13 @@
       raya.style.transform = `translateX(${sel.offsetLeft + 12}px)`;
     }
 
+    // «Hay otro análisis en marcha» deja de ser verdad en cuanto ese análisis acaba.
+    function quitarOcupado() {
+      Object.keys(st.estadoPagina).forEach((k) => { if (st.estadoPagina[k] === T.ocupado) delete st.estadoPagina[k]; });
+      const lugar = pagina.querySelector('[data-estado]');
+      if (lugar && lugar.textContent === T.ocupado) lugar.textContent = '';
+    }
+
     /* Análisis de mentira, con los tiempos de verdad aproximados */
     async function analizar(que) {
       if (st.ocupado) {
@@ -1015,6 +1037,7 @@
       if (st.cancelar) {
         st.ocupado = null;
         st.cancelar = false;
+        quitarOcupado();
         const dicho = st.espacio ? T.cancelado : T.canceladoPrimero;
         st.estadoPagina.espacio = dicho;
         if (st.pagina === 'espacio') pintar({ enfocar: pagina.contains(document.activeElement) || document.activeElement === document.body });
@@ -1035,6 +1058,7 @@
         st.informes.espacio = false;
       }
       st.ocupado = null;
+      quitarOcupado();
       const visible = (que === 'diag' && (st.pagina === 'diagnostico' || st.pagina === 'juegos')) || (que === 'espacio' && st.pagina === 'espacio');
       if (visible) {
         const foco = document.activeElement;
@@ -1390,6 +1414,8 @@
     const idT = nuevoId('a1');
     let d = null;
     let mensaje = '';
+    // Lo que termina solo no se lleva el foco si ya se está en otra parte de la página.
+    const aqui = () => { const f = document.activeElement; return !f || f === document.body || raiz.contains(f); };
     function pintar(enfocar) {
       if (!d) {
         raiz.innerHTML = `<div class="ap-lista"><div class="ap-fila ap-hallazgo ap-hallazgo--info"><div class="ap-fila-boton" style="cursor:default;flex-wrap:wrap">
@@ -1427,18 +1453,18 @@
         await espera(1400);
         if (d !== actual || actual.cancelado) return;
         d.fase = 'pregunta';
-        pintar(true);
+        pintar(aqui());
       } else if (a === 'p-confirmar') {
         d.fase = 'trabajando';
         pintar(false);
         raiz.querySelector('[data-accion="p-parar"]').focus({ preventScroll: true });
         const actual = d;
-        trabajarA1(actual, pintarCuenta, () => { if (d === actual) { anotarA1(actual); pintar(true); } });
+        trabajarA1(actual, pintarCuenta, () => { if (d === actual) { anotarA1(actual); pintar(aqui()); } });
       } else if (a === 'p-parar') {
         const actual = d;
         pararA1(actual, (fin) => {
           if (d !== actual) return;
-          if (fin) { anotarA1(actual); pintar(true); } else { pintar(false); }
+          if (fin) { anotarA1(actual); pintar(aqui()); } else { pintar(false); }
         });
       } else if (a === 'p-no-tocar') {
         Historial.rechazar('a1:temporales');

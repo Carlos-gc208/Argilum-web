@@ -134,6 +134,25 @@ const ok = (bien, que, dato) => { if (!bien) fallos++; console.log(`${bien ? 'OK
       });
       ok(r[0] !== r[1], 'el interruptor se distingue de su fondo', r);
     }),
+    caso('aviso de otro análisis', grande, async (p) => {
+      await p.goto(B);
+      await pulsar(p, '[data-que="diagnostico"]');
+      await p.click('[data-pagina="espacio"]');
+      await p.click('[data-accion="empezar"]');
+      ok((await p.textContent('[data-estado]')).startsWith('Hay otro análisis'), 'sale mientras hay otro en marcha');
+      await p.waitForSelector('.ap-capa');
+      ok(await p.textContent('[data-estado]') === '', 'y se quita cuando ese acaba');
+    }),
+    caso('fechas del informe', grande, async (p) => {
+      await p.goto(B);
+      await pulsar(p, '[data-que="diagnostico"]');
+      await p.waitForSelector('.ap-capa');
+      const t = await p.locator('.ap-informe pre').textContent();
+      const [, g] = t.match(/Generado: (\S+ \S+) UTC/);
+      const [, a] = t.match(/arranque completo: (\S+ \S+) UTC/);
+      const horas = (Date.parse(g.replace(' ', 'T') + 'Z') - Date.parse(a.replace(' ', 'T') + 'Z')) / 3600e3;
+      ok(horas > 0 && horas < 24, 'el último arranque es de hace menos de 1 día, como dice', [g, a]);
+    }),
   ]);
   // Sin JavaScript, el menú del móvil está a la vista.
   const c = await b.newContext({ ...movil, javaScriptEnabled: false });
