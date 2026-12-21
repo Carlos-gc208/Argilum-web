@@ -175,11 +175,18 @@ addEventListener('unhandledrejection',function(e){{var r=e.reason;if(r&&r.name==
 '''
 
 
+def unidades_juntas(html):
+    """Una cifra y su unidad («1,5 GiB», «64 bits») no se separan al partir la línea. No toca etiquetas, <pre> ni <code>."""
+    trozos = re.split(r'(<pre.*?</pre>|<code.*?</code>|<!--.*?-->|<[^>]+>)', html, flags=re.S)
+    return ''.join(t if t.startswith('<') else re.sub(r'(\d) (%|GiB|MiB|GB|MHz|Hz|bits)\b', r'\1&nbsp;\2', t) for t in trozos)
+
+
 def pagina(nombre, titulo, descripcion, cuerpo, actual=None, absoluta=False, indexar=True, scripts=(), og_titulo=None, og_descripcion=None, extra=''):
     base = '/' if absoluta else ''
     actual = actual if actual is not None else nombre
     ruta = '' if nombre == 'index.html' else nombre
     cuerpo = re.sub(r'<code>(--[\w-]+)</code>', r'<code class="junto">\1</code>', cuerpo)  # una opción no se parte por el guion
+    cuerpo = unidades_juntas(cuerpo)
     html = (cabeza(titulo, descripcion, ruta, absoluta, indexar, scripts, og_titulo, og_descripcion, extra)
             + cabecera(actual, base)
             + '\n\n<main id="contenido">\n' + cuerpo.strip('\n') + '\n' + secuencia(actual, base) + '</main>\n\n'

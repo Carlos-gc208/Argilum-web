@@ -10,7 +10,10 @@
 
   /* 1. Utilidades ------------------------------------------------------------ */
   const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ESC[c]);
+  // Para los informes, tal cual: es el texto que se copia y se guarda.
+  const escCrudo = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ESC[c]);
+  // Para el resto: además, una cifra y su unidad («10,0 %», «44,7 GiB») no se separan al partir la línea.
+  const esc = (v) => escCrudo(v).replace(/(\d) (%|GiB|MiB|MHz|Hz)(?![\wáéíóú])/g, '$1\u00a0$2');
   const dos = (n) => (n < 10 ? '0' : '') + n;
   const fecha = (d) => `${dos(d.getDate())}/${dos(d.getMonth() + 1)}/${d.getFullYear()}`;
   const hora = (d) => `${dos(d.getHours())}:${dos(d.getMinutes())}`;
@@ -584,7 +587,7 @@
       <div class="ap-plegable${visible ? ' abierto' : ''}" id="${id}"${visible ? '' : ' inert'}><div>
         <div class="ap-informe">
           <div class="ap-informe-barra"><span class="ap-pequeno" role="status" data-nota-informe>Es el mismo texto que se copia y se guarda.</span><div class="ap-botones">${botonesInforme(que)}</div></div>
-          <pre tabindex="0" aria-label="Informe completo">${esc(texto)}</pre>
+          <pre tabindex="0" aria-label="Informe completo">${escCrudo(texto)}</pre>
         </div>
       </div></div>
     </div>`;
@@ -1122,6 +1125,24 @@
       }
     }
 
+    /* Al abrir una fila se cierra la que estuviera abierta. Si esa queda por encima, todo lo de
+       abajo sube: mientras se mueve, lo pulsado se mantiene en su sitio, bajo el dedo o el ratón. */
+    function sujetar(boton) {
+      const antes = boton.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
+      const fin = performance.now() + 400;
+      let soltar = false;
+      const suelta = () => { soltar = true; };
+      ['wheel', 'touchmove', 'keydown'].forEach((t) => scroll.addEventListener(t, suelta, { once: true, passive: true }));
+      const paso = () => {
+        if (soltar || !boton.isConnected) return;
+        const ahora = boton.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
+        if (Math.abs(ahora - antes) > 0.5) scroll.scrollTop += ahora - antes;
+        if (performance.now() < fin) requestAnimationFrame(paso);
+        else ['wheel', 'touchmove', 'keydown'].forEach((t) => scroll.removeEventListener(t, suelta));
+      };
+      requestAnimationFrame(paso);
+    }
+
     /* Clics */
     ap.addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-accion], [data-pagina]');
@@ -1169,6 +1190,7 @@
           const i = Number(b.dataset.i);
           const clave = st.pagina;
           const abrir = b.getAttribute('aria-expanded') !== 'true';
+          if (abrir) sujetar(b);
           pagina.querySelectorAll('[data-accion="hallazgo"][aria-expanded="true"]').forEach((o) => { if (o !== b) desplegar(o, false); });
           desplegar(b, abrir);
           st.abiertos[clave] = abrir ? i : -1;
@@ -1177,6 +1199,7 @@
         case 'parte': {
           const i = Number(b.dataset.i);
           const abrir = b.getAttribute('aria-expanded') !== 'true';
+          if (abrir) sujetar(b);
           pagina.querySelectorAll('[data-accion="parte"][aria-expanded="true"]').forEach((o) => { if (o !== b) desplegar(o, false); });
           desplegar(b, abrir);
           st.parteAbierta = abrir ? i : -1;
@@ -1485,7 +1508,7 @@
     let activo = false;
     const idN = nuevoId('oc');
     raiz.innerHTML = `${htmlInterruptor('ocultar', false, 'Ocultar nombres de programas', 'Actívalo si vas a enviar el informe a alguien: no aparecerán los nombres de tus programas ni procesos.', idN)}
-      <div class="ap-informe" style="margin-top:12px"><div class="ap-informe-barra"><span class="ap-pequeno" data-leyenda aria-live="polite">Trozos del informe del equipo de ejemplo, con los nombres a la vista.</span></div><pre tabindex="0" aria-label="Trozos del informe" data-pre>${esc(visible)}</pre></div>`;
+      <div class="ap-informe" style="margin-top:12px"><div class="ap-informe-barra"><span class="ap-pequeno" data-leyenda aria-live="polite">Trozos del informe del equipo de ejemplo, con los nombres a la vista.</span></div><pre tabindex="0" aria-label="Trozos del informe" data-pre>${escCrudo(visible)}</pre></div>`;
     const pre = raiz.querySelector('[data-pre]');
     const ley = raiz.querySelector('[data-leyenda]');
     raiz.querySelector('[data-accion="ocultar"]').addEventListener('click', (ev) => {

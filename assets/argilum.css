@@ -292,7 +292,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   font-weight: 600;
   letter-spacing: -0.005em;
 }
-.marca svg { width: 30px; height: 30px; }
+.marca svg { flex: none; width: 30px; height: 30px; }
 .marca:hover { text-decoration: none; }
 
 .menu-principal { margin-left: auto; }
@@ -319,9 +319,11 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   transition: background-color var(--rapido) var(--curva), color var(--rapido) var(--curva);
 }
 .menu-principal a:hover { background: var(--nav-hover); color: var(--texto); }
-/* Entre 961 y 1120 px, con los siete apartados, un poco más juntos para que quepan en una línea. */
+/* Los anchos de la cabecera van en em (60em = 960 px): si en el navegador se elige una letra más
+   grande, el menú pasa antes a «Menú» en vez de salirse.
+   Entre 961 y 1120 px, con los siete apartados, un poco más juntos para que quepan en una línea. */
 .menu-principal a { white-space: nowrap; }
-@media (min-width: 961px) and (max-width: 1120px) {
+@media (min-width: 60.0625em) and (max-width: 70em) {
   .menu-principal a { padding: 0 8px; }
   .menu-principal a[aria-current]::after { left: 8px; right: 8px; }
 }
@@ -426,7 +428,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .menu-principal .menu-descarga a[aria-current] { color: var(--descarga-texto); }
 .menu-principal .menu-descarga a[aria-current]::after { left: 0; right: 0; bottom: -14px; }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .cabecera-fila { gap: 12px; }
   /* En pantallas estrechas, del menú solo queda Descarga a la vista; el resto, en «Menú». */
   .menu-principal li:not(.menu-descarga) { display: none; }
@@ -437,7 +439,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   .menu-movil.abierto { display: block; }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 25em) {
   .menu-principal .menu-descarga a { padding: 0 12px 0 10px; }
   .menu-boton { width: 40px; padding: 0; justify-content: center; }
   .menu-boton-texto {
@@ -450,15 +452,21 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   }
 }
 
-@media (max-width: 310px) {
-  .cabecera-fila { gap: 8px; }
+@media (max-width: 19.5em) {
+  .cabecera-fila { gap: 6px; }
   .marca { gap: 6px; font-size: 1.0625rem; }
+  .marca svg { width: 26px; height: 26px; }
+  .menu-principal .menu-descarga a { gap: 5px; padding: 0 9px 0 7px; }
+}
+/* Móvil con la letra del navegador al doble: del nombre queda el logo (el texto sigue para los lectores de pantalla). */
+@media (max-width: 16.5em) {
+  .cabecera .marca span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 /* Sin JavaScript: el menú del móvil, siempre abierto (su botón no podría abrirlo), y
    fuera lo que no funcionaría (el tema y las demostraciones). */
 html:not(.js) :is(.tema, .menu-movil-tema, .menu-boton, .demo) { display: none; }
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   html:not(.js) .cabecera { position: static; }
   html:not(.js) .menu-movil { display: block; }
   html:not(.js) .menu-principal { margin-right: 0; }
@@ -483,6 +491,7 @@ html:not(.js) :is(.tema, .menu-movil-tema, .menu-boton, .demo) { display: none; 
 .boton:hover { text-decoration: none; }
 .boton:active { transition-duration: 50ms; }
 .boton .icono { width: 18px; height: 18px; }
+.boton--apagado { max-width: 100%; overflow-wrap: anywhere; }
 
 .boton--principal { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
 .boton--principal:hover { background: var(--acento-hover); border-color: var(--acento-hover); }
@@ -927,6 +936,7 @@ html:not(.js) :is(.tema, .menu-movil-tema, .menu-boton, .demo) { display: none; 
   .respuestas { grid-template-columns: minmax(0, 1fr); }
   .respuestas li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
+@media (max-width: 16.5em) { .respuestas .etiqueta-boton { white-space: normal; } }
 
 .demo {
   border: 1px solid var(--borde);
@@ -1324,12 +1334,12 @@ html:not(.js) :is(.tema, .menu-movil-tema, .menu-boton, .demo) { display: none; 
 .pie nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
-  margin: 0;
+  gap: 0 24px;
+  margin: -8px 0;
   padding: 0;
   list-style: none;
 }
-.pie nav a { color: var(--texto); text-decoration: none; }
+.pie nav a { display: inline-block; padding-block: 8px; color: var(--texto); text-decoration: none; }
 .pie nav a:hover { text-decoration: underline; }
 .pie-legal {
   display: flex;
@@ -1784,7 +1794,9 @@ html:not(.js) :is(.tema, .menu-movil-tema, .menu-boton, .demo) { display: none; 
   background: transparent;
   color: var(--enlace);
 }
-.ap-cuando > .ap-boton--texto { margin-inline: -6px; } /* el texto, alineado con el borde */
+/* El texto del botón, alineado con el borde de lo demás. */
+.ap-cuando > .ap-boton--texto { margin-inline: -6px; }
+.ap-detalle > .ap-botones, .ap-entrada-historial > .ap-botones, .ap-seccion > div > .ap-boton--texto[data-accion="informe"] { margin-left: -6px; }
 .ap-boton--texto:hover { background: var(--nav-hover); }
 .ap-boton--texto:active { background: var(--nav-activo); }
 
@@ -2536,6 +2548,8 @@ html:not(.js) :is(.tema, .menu-movil-tema, .menu-boton, .demo) { display: none; 
 }
 
 @container pagina (max-width: 440px) {
+  .ap-comprobado { grid-template-columns: auto minmax(0, 1fr); row-gap: 2px; }
+  .ap-comprobado-estado { grid-column: 2; }
   .ap-bloques { grid-template-columns: minmax(0, 1fr); }
   .ap-fila-boton { flex-wrap: wrap; row-gap: 6px; }
   .ap-chip { min-width: 0; }

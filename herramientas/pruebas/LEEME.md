@@ -20,3 +20,4 @@ están pensados para el ordenador en la nube donde se prepararon, no para Window
 - `prueba_interaccion.js` (16/12/2026): tras volver atrás espera a que acabe la entrada de la cabecera antes de comprobarla; antes fallaba de vez en cuando por las prisas.
 - `prueba_clics_rapidos.js` (16/12/2026): clics y flechas seguidos en el tema y en los apartados del menú, sin esperar a que acaben las animaciones; tiene que llegar al último pulsado, sin colgarse la pestaña ni errores. Con `PUERTO=8124` prueba otra copia (la de antes del cambio colgaba la pestaña con las flechas).
 - `prueba_clics_movil.js`: lo mismo desde el menú del móvil.
+- `prueba_revision.js` (22/12/2026): los fallos encontrados en esa revisión (tema al cambiarlo en otra pestaña, menú con el móvil apaisado, impresión en oscuro, hallazgo que se escapaba al abrirlo en el móvil…), para que no vuelvan. Con `PUERTO=8124` prueba otra copia.

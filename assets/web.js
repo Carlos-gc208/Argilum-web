@@ -267,7 +267,7 @@
       }
     });
     if (window.matchMedia) {
-      const ancho = matchMedia('(min-width: 961px)');
+      const ancho = matchMedia('(min-width: 60.0625em)');
       const alCambiar = (e) => { if (e.matches) cerrar(false); };
       if (ancho.addEventListener) ancho.addEventListener('change', alCambiar);
     }

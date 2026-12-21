@@ -1,0 +1,123 @@
+// Los fallos encontrados en la revisión del 22/12/2026, para que no vuelvan.
+// Uso: web servida en 8123 (o PUERTO=…) y  node herramientas/pruebas/prueba_revision.js
+const { chromium } = require('playwright');
+const B = `http://127.0.0.1:${process.env.PUERTO || 8123}/`;
+let fallos = 0;
+const ok = (bien, que, dato) => { if (!bien) fallos++; console.log(`${bien ? 'OK   ' : 'MAL  '} ${que}${bien || dato === undefined ? '' : ': ' + JSON.stringify(dato)}`); };
+(async () => {
+  const b = await chromium.launch();
+  const caso = async (nombre, opciones, f) => {
+    const c = await b.newContext(opciones);
+    const p = await c.newPage();
+    p.setDefaultTimeout(10000);
+    const errores = [];
+    p.on('pageerror', (e) => errores.push(e.message));
+    try { await f(p, c); } catch (e) { ok(false, nombre, e.message.slice(0, 200)); }
+    ok(!errores.length, `${nombre}: sin errores en la consola`, errores);
+    await c.close();
+  };
+  const movil = { viewport: { width: 390, height: 844 } };
+  const grande = { viewport: { width: 1280, height: 900 } };
+  const pulsar = (p, sel, i = 0) => p.evaluate(([s, n]) => document.querySelectorAll(s)[n].click(), [sel, i]);
+
+  await Promise.all([
+    caso('dirección mal escrita (#%)', grande, async (p) => {
+      await p.goto(B + '#%');
+      ok(await p.evaluate(() => document.documentElement.classList.contains('js-listo')), 'con «#%» la página funciona');
+    }),
+    caso('tema en otra pestaña', grande, async (p, c) => {
+      await p.goto(B);
+      const q = await c.newPage();
+      await q.goto(B + 'guia.html');
+      await q.evaluate(() => window.ArgilumWeb.ponerTema('oscuro'));
+      await p.waitForTimeout(900);
+      ok(await p.evaluate(() => document.documentElement.dataset.tema === 'oscuro'), 'el tema elegido en una pestaña pasa a las demás');
+    }),
+    caso('menú en un móvil apaisado', { viewport: { width: 740, height: 360 } }, async (p) => {
+      await p.goto(B);
+      await p.click('.menu-boton');
+      await p.waitForTimeout(500);
+      await p.mouse.move(300, 200);
+      await p.mouse.wheel(0, 600);
+      await p.waitForTimeout(500);
+      const y = await p.evaluate(() => document.querySelector('.menu-movil-tema').getBoundingClientRect().bottom);
+      ok(y <= 360, 'se llega al final del menú', y);
+    }),
+    caso('pie en pantallas altas', { viewport: { width: 1920, height: 1400 } }, async (p) => {
+      for (const n of ['novedades.html', '404.html']) {
+        await p.goto(B + n);
+        const y = await p.evaluate(() => document.querySelector('.pie').getBoundingClientRect().bottom);
+        ok(Math.abs(y - 1400) < 1, `${n}: el pie llega abajo`, y);
+      }
+    }),
+    caso('piezas sueltas en el móvil', movil, async (p) => {
+      const columnas = (s) => p.evaluate((x) => getComputedStyle(document.querySelector(x)).gridTemplateColumns.split(' ').length, s);
+      await p.goto(B + 'que-hace.html');
+      ok(await columnas('.ap-detalle-columnas') === 1, 'Qué hace: el hallazgo, en una columna');
+      await p.goto(B + 'juegos.html');
+      ok(await columnas('.ap-campos') === 1, 'Juegos: las casillas, una debajo de otra');
+      await p.fill('[data-campo="antes"]', '1234567 1234568 1234570 1234571');
+      await p.fill('[data-campo="despues"]', '2234567 2234568 2234570 2234571');
+      await p.press('[data-campo="despues"]', 'Enter');
+      const pisan = await p.evaluate(() => {
+        const r = [...document.querySelectorAll('.ap-grafico svg text')].map((t) => t.getBoundingClientRect());
+        return r.filter((x, i) => i && x.left < r[i - 1].right).length;
+      });
+      ok(pisan === 0, 'Juegos: los números del gráfico no se pisan', pisan);
+    }),
+    caso('abrir otro hallazgo en el móvil', movil, async (p) => {
+      await p.goto(B);
+      await pulsar(p, '[data-que="diagnostico"]');
+      await p.waitForSelector('.ap-capa');
+      await pulsar(p, '[data-accion="p-ahora-no"]');
+      const y = (i) => p.evaluate((n) => document.querySelectorAll('[data-accion="hallazgo"]')[n].getBoundingClientRect().top, i);
+      await p.evaluate(() => {
+        const s = document.querySelector('.ap-scroll');
+        s.scrollTop += document.querySelectorAll('[data-accion="hallazgo"]')[1].getBoundingClientRect().top - s.getBoundingClientRect().top - 300;
+      });
+      const antes = await y(1);
+      await pulsar(p, '[data-accion="hallazgo"]', 1);
+      await p.waitForTimeout(700);
+      const despues = await y(1);
+      ok(Math.abs(antes - despues) < 3, 'el hallazgo pulsado no se escapa de la vista', [antes, despues]);
+    }),
+    caso('análisis cancelado', grande, async (p) => {
+      await p.goto(B + '#ventana-espacio');
+      await p.click('[data-accion="cancelar"]');
+      await p.waitForSelector('[data-accion="empezar"]');
+      const t = await p.textContent('[data-estado]');
+      ok(t === 'Análisis cancelado.', 'sin un resultado anterior, no dice que siga a la vista', t);
+    }),
+    caso('ventana de permiso', grande, async (p) => {
+      await p.goto(B);
+      await pulsar(p, '[data-que="diagnostico"]');
+      await p.focus('.pie nav a');
+      await p.waitForSelector('.ap-capa');
+      ok(await p.evaluate(() => !!document.activeElement.closest('.pie')), 'no quita el foco a otra parte de la página');
+    }),
+    caso('imprimir en oscuro', { ...grande, colorScheme: 'dark' }, async (p) => {
+      await p.goto(B + 'descarga.html');
+      await p.emulateMedia({ media: 'print', colorScheme: 'dark' });
+      await p.waitForTimeout(300);
+      const color = await p.evaluate(() => getComputedStyle(document.querySelector('.descarga-nombre')).color);
+      ok(color === 'rgb(19, 26, 38)', 'el texto sale oscuro sobre blanco', color);
+      await p.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+      ok(await p.evaluate(() => [...document.querySelectorAll('.pregunta')].every((d) => d.open)), 'las respuestas salen');
+      await p.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+      ok(await p.locator('.pregunta[open]').count() === 0, 'y después se vuelven a cerrar');
+    }),
+    caso('datos de ejemplo', grande, async (p) => {
+      await p.goto(B);
+      const r = await p.evaluate(() => { const s = window.ARGILUM_EJEMPLO.space; return [s.parts.reduce((t, x) => t + x.gib, 0), s.usedGib]; });
+      ok(Math.abs(r[0] - r[1]) < 0.1, 'las partes del disco suman lo usado', r);
+    }),
+  ]);
+  // Sin JavaScript, el menú del móvil está a la vista.
+  const c = await b.newContext({ ...movil, javaScriptEnabled: false });
+  const p = await c.newPage();
+  await p.goto(B);
+  ok(await p.locator('.menu-movil a').first().isVisible(), 'sin JavaScript, el menú del móvil se ve');
+  await b.close();
+  console.log(fallos ? `${fallos} fallos` : 'todo bien');
+  process.exit(fallos ? 1 : 0);
+})();
