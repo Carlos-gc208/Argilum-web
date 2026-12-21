@@ -326,7 +326,7 @@
     rechazado: 'Decidiste no tocarlo. Argilum no te lo volverá a proponer por su cuenta.',
     aplazado: 'Lo dejaste para más tarde (Ahora no). Vuelve a salir en el próximo análisis.',
     reconsiderado: 'Pediste que te lo vuelva a proponer.',
-    deshacerA1: 'Lo que Argilum mandó a la papelera sigue allí hasta que la vacíes. Ábrela, ordena por "Fecha de eliminación" y restaura lo que quieras con el botón derecho, "Restaurar".',
+    deshacerA1: 'Lo que Argilum mandó a la papelera sigue allí hasta que la vacíes. Ábrela, ordena por «Fecha de eliminación» y restaura lo que quieras con el botón derecho, «Restaurar».',
     sinDeshacerA2: 'Abrir no cambia nada, así que no hay nada que deshacer.'
   };
   const tituloArreglo = (clave) => (ARREGLOS[clave].a1 ? 'Temporales antiguos a la papelera' : `Abrir ${ARREGLOS[clave].destino}`);
@@ -951,7 +951,7 @@
         <div class="ap-botones"><button type="button" class="ap-boton" data-accion="guardar-historial">${ico('guardar')}<span>Guardar el historial</span></button></div>
         <p class="ap-estado" role="status" data-estado></p>
         <section class="ap-seccion"><h3 class="ap-h3">Lo que decidiste no tocar</h3>
-          ${rech.length ? `<p class="ap-pequeno">Argilum no te los propone por su cuenta. Si cambias de idea, pulsa "Proponérmelo otra vez".</p>
+          ${rech.length ? `<p class="ap-pequeno">Argilum no te los propone por su cuenta. Si cambias de idea, pulsa «Proponérmelo otra vez».</p>
             <div class="ap-lista">${rech.map((k) => `<div class="ap-fila ap-no-tocar"><span><span style="font-weight:600">${esc(tituloArreglo(k))}</span><br><span class="ap-pequeno">Por qué: ${esc(ARREGLOS[k].motivo)}</span></span><button type="button" class="ap-boton" data-accion="reconsiderar" data-clave="${esc(k)}">Proponérmelo otra vez</button></div>`).join('')}</div>`
             : '<p class="ap-suave">Nada: Argilum te propondrá todos los arreglos que encuentre.</p>'}
         </section>
@@ -972,7 +972,7 @@
           <p class="ap-pequeno">Se aplica al momento y se recuerda la próxima vez que abras Argilum. En esta web, cambia también la página y lo recuerda este navegador.</p>
         </section>
         <section class="ap-seccion"><h3 class="ap-h3">Solo mirar</h3>
-          ${htmlInterruptor('solo-mirar', st.soloMirar, 'Solo mirar', 'Actívalo si prefieres que Argilum no te proponga arreglos: después de cada análisis no saldrá la ventana de permiso y los hallazgos no tendrán el botón "Ver el arreglo". Revisar sigue igual.', P_ID)}
+          ${htmlInterruptor('solo-mirar', st.soloMirar, 'Solo mirar', 'Actívalo si prefieres que Argilum no te proponga arreglos: después de cada análisis no saldrá la ventana de permiso y los hallazgos no tendrán el botón «Ver el arreglo». Revisar sigue igual.', P_ID)}
         </section>
         <section class="ap-seccion"><h3 class="ap-h3">Acerca de Argilum</h3>
           <dl class="ap-acerca"><dt>Versión</dt><dd>0.1.0</dd><dt>Qué hace</dt><dd>Revisa tu equipo sin usar internet y solo arregla algo con tu permiso</dd><dt>Qué guarda</dt><dd>Tus ajustes (el tema y Solo mirar) y el historial de arreglos, en tu carpeta de datos locales</dd></dl>
@@ -1351,7 +1351,7 @@
       t.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') mostrarNombre(t); });
       t.addEventListener('focus', () => { if (t.matches(':focus-visible')) mostrarNombre(t); });
       t.addEventListener('pointerleave', () => { avisoNombre.hidden = true; });
-      t.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') avisoNombre.hidden = true; });
+      t.addEventListener('pointerdown', () => { avisoNombre.hidden = true; }); // al pulsar ya se ve la sección: el nombre no debe taparla
       t.addEventListener('blur', () => { avisoNombre.hidden = true; });
     });
 
@@ -1485,7 +1485,7 @@
     pintar();
   }
 
-  /* 11. Demostración de "Ocultar nombres de programas" -------------------- */
+  /* 11. Demostración de «Ocultar nombres de programas» -------------------- */
   function extracto(texto, desde, lineas) {
     const l = texto.split('\n');
     const i = l.findIndex((x) => x.startsWith(desde));
@@ -1503,18 +1503,20 @@
       'DETALLE DE LAS PARTES GRANDES',
       ...extracto(espacio, '  Datos de tus aplicaciones (99,9 GiB)', 5)
     ].join('\n');
+    // En el móvil, la lista de programas de inicio baja a otra línea; las columnas de cifras no se parten.
+    const pintado = (t) => escCrudo(t).replace(/^( +Para todos los usuarios.*(?:\n {4}.*)*)\n/m, (_, l) => `<span class="ap-informe-larga">${l.replace(/\n +/g, ' ')}</span>`);
     const visible = parte(R.diag, R.space);
     const oculto = parte(R.diagHidden, R.spaceHidden);
     let activo = false;
     const idN = nuevoId('oc');
     raiz.innerHTML = `${htmlInterruptor('ocultar', false, 'Ocultar nombres de programas', 'Actívalo si vas a enviar el informe a alguien: no aparecerán los nombres de tus programas ni procesos.', idN)}
-      <div class="ap-informe" style="margin-top:12px"><div class="ap-informe-barra"><span class="ap-pequeno" data-leyenda aria-live="polite">Trozos del informe del equipo de ejemplo, con los nombres a la vista.</span></div><pre tabindex="0" aria-label="Trozos del informe" data-pre>${escCrudo(visible)}</pre></div>`;
+      <div class="ap-informe" style="margin-top:12px"><div class="ap-informe-barra"><span class="ap-pequeno" data-leyenda aria-live="polite">Trozos del informe del equipo de ejemplo, con los nombres a la vista.</span></div><pre tabindex="0" aria-label="Trozos del informe" data-pre>${pintado(visible)}</pre></div>`;
     const pre = raiz.querySelector('[data-pre]');
     const ley = raiz.querySelector('[data-leyenda]');
     raiz.querySelector('[data-accion="ocultar"]').addEventListener('click', (ev) => {
       activo = !activo;
       ev.currentTarget.setAttribute('aria-checked', String(activo));
-      pre.textContent = activo ? oculto : visible;
+      pre.innerHTML = pintado(activo ? oculto : visible);
       ley.textContent = activo
         ? 'Los mismos trozos con el interruptor activado: los nombres se sustituyen y las cifras se mantienen.'
         : 'Trozos del informe del equipo de ejemplo, con los nombres a la vista.';

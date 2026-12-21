@@ -185,7 +185,10 @@ def pagina(nombre, titulo, descripcion, cuerpo, actual=None, absoluta=False, ind
     base = '/' if absoluta else ''
     actual = actual if actual is not None else nombre
     ruta = '' if nombre == 'index.html' else nombre
-    cuerpo = re.sub(r'<code>(--[\w-]+)</code>', r'<code class="junto">\1</code>', cuerpo)  # una opción no se parte por el guion
+    # Una opción no se parte por el guion: «--output», «--output RUTA» o la de dentro de una orden más larga.
+    cuerpo = re.sub(r'<code>(--[\w-]+(?: [A-Z]+)?)</code>', r'<code class="junto">\1</code>', cuerpo)
+    cuerpo = re.sub(r'<code>([^<]*?--[^<]*)</code>',
+                    lambda m: '<code>' + re.sub(r'(--[\w-]+)', r'<span class="junto">\1</span>', m[1]) + '</code>', cuerpo)
     cuerpo = unidades_juntas(cuerpo)
     html = (cabeza(titulo, descripcion, ruta, absoluta, indexar, scripts, og_titulo, og_descripcion, extra)
             + cabecera(actual, base)

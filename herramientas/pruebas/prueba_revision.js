@@ -111,6 +111,29 @@ const ok = (bien, que, dato) => { if (!bien) fallos++; console.log(`${bien ? 'OK
       const r = await p.evaluate(() => { const s = window.ARGILUM_EJEMPLO.space; return [s.parts.reduce((t, x) => t + x.gib, 0), s.usedGib]; });
       ok(Math.abs(r[0] - r[1]) < 0.1, 'las partes del disco suman lo usado', r);
     }),
+    caso('nada cortado en el móvil', movil, async (p) => {
+      for (const pag of ['guia.html', 'privacidad.html']) {
+        await p.goto(B + pag);
+        const m = await p.evaluate(() => [...document.querySelectorAll('pre, .tabla-desplazable')].map((x) => x.scrollWidth - x.clientWidth));
+        ok(m.length && m.every((x) => x <= 1), `${pag}: las órdenes y los informes caben sin deslizar`, m);
+      }
+    }),
+    caso('nombre de la sección', { viewport: { width: 700, height: 900 } }, async (p) => {
+      await p.goto(B);
+      await p.locator('#ventana').scrollIntoViewIfNeeded();
+      await p.hover('[data-pagina="juegos"]');
+      ok(await p.locator('.ap-aviso-nombre').isVisible(), 'con la barra plegada, sale al pasar el ratón');
+      await p.click('[data-pagina="juegos"]');
+      ok(!await p.locator('.ap-aviso-nombre').isVisible(), 'y se quita al pulsar, para no tapar la sección');
+    }),
+    caso('contraste alto', { ...grande, forcedColors: 'active' }, async (p) => {
+      await p.goto(B);
+      const r = await p.evaluate(() => {
+        const s = document.querySelector('.ap-interruptor');
+        return [getComputedStyle(s, '::after').backgroundColor, getComputedStyle(s).backgroundColor];
+      });
+      ok(r[0] !== r[1], 'el interruptor se distingue de su fondo', r);
+    }),
   ]);
   // Sin JavaScript, el menú del móvil está a la vista.
   const c = await b.newContext({ ...movil, javaScriptEnabled: false });

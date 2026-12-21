@@ -132,7 +132,7 @@ INDICE
         <section id="hallazgos" aria-labelledby="t-hallazgos">
           <h2 id="t-hallazgos">Cómo leer un hallazgo</h2>
           <p>Un hallazgo es algo que Argilum cree que merece tu atención. En el informe empieza así:</p>
-          <pre tabindex="0"><code>[AVISO | confianza alta] La tarjeta gráfica usa el controlador básico de Microsoft</code></pre>
+          <pre><code>[AVISO | confianza alta] La tarjeta gráfica usa el controlador básico de Microsoft</code></pre>
           <p><strong>La gravedad</strong> dice cuánto importa, si es cierto:</p>
           <table>
             <thead><tr><th scope="col">Gravedad</th><th scope="col">Significa</th></tr></thead>
@@ -244,7 +244,7 @@ INDICE
             <li>Dale los números a Argilum. En la ventana, ve a <strong>Comparar</strong>, pestaña <strong>Medidas</strong>, escribe las pasadas de antes y las de después separadas por espacios (ahí puedes usar coma o punto decimal) y pulsa <strong>Calcular</strong> (o Intro). El resultado dibuja las dos series como puntos sobre una misma escala. Si te faltan pasadas, pulsa <strong>Cambiar las pasadas</strong>: siguen escritas las que pusiste, y solo tienes que añadir las que falten.</li>
           </ol>
           <p>O, en la línea de comandos:</p>
-          <pre tabindex="0"><code>argilum.exe measure --before 58.9 61.2 60.8 61.5 --after 60.1 64.1 63.8 64.4 --discard-first</code></pre>
+          <pre><code>argilum.exe measure --before 58.9 61.2 60.8 61.5 --after 60.1 64.1 63.8 64.4 --discard-first</code></pre>
           <p>En la línea de comandos, <strong>escribe los decimales con punto</strong> (<code>61.05</code>, no <code>61,05</code>). Si pones una coma, Argilum lo rechaza y te lo dice: la terminal de Windows cambia los números con coma antes de entregárselos a cualquier programa.</p>
           <p><code>--discard-first</code> (en la ventana, la opción «Descartar la primera pasada de cada serie») deja fuera la primera pasada de cada serie, que suele salir distinta. Argilum te dirá una de tres cosas: que no hay pasadas suficientes, que <strong>no se distingue una diferencia</strong> (las pasadas varían entre sí tanto como el cambio) o cuál es la diferencia medida. Nunca te dirá por qué, ni si es para bien: no sabe qué has medido.</p>
           <p>Si además guardas un informe en JSON antes de cada serie y los añades con <code>--reports antes.json despues.json</code>, Argilum comprueba si en el equipo cambió algo más que lo que querías probar. En la ventana no se hace a la vez: compara esos dos informes aparte, en <strong>Comparar</strong>, pestaña <strong>Informes</strong>.</p>
@@ -257,12 +257,19 @@ INDICE
         <section id="comandos" aria-labelledby="t-comandos">
           <h2 id="t-comandos">Línea de comandos</h2>
           <p>Para quien la prefiera. Desde la carpeta de Argilum:</p>
-          <pre tabindex="0"><code>argilum.exe diagnose                    el diagnóstico
-argilum.exe space                       el análisis de espacio
-argilum.exe games                       la revisión para juegos
-argilum.exe compare ANTES DESPUES       compara dos informes guardados
-argilum.exe measure --before … --after …   hace las cuentas de dos series de medidas
-argilum.exe gui                         abre la ventana</code></pre>
+          <div class="tabla-desplazable">
+            <table class="tabla-ordenes">
+              <thead><tr><th scope="col">Orden</th><th scope="col">Qué hace</th></tr></thead>
+              <tbody>
+                <tr><td><code>argilum.exe diagnose</code></td><td>El diagnóstico</td></tr>
+                <tr><td><code>argilum.exe space</code></td><td>El análisis de espacio</td></tr>
+                <tr><td><code>argilum.exe games</code></td><td>La revisión para juegos</td></tr>
+                <tr><td><code>argilum.exe compare ANTES DESPUES</code></td><td>Compara dos informes guardados</td></tr>
+                <tr><td><code>argilum.exe measure --before … --after …</code></td><td>Hace las cuentas de dos series de medidas</td></tr>
+                <tr><td><code>argilum.exe gui</code></td><td>Abre la ventana</td></tr>
+              </tbody>
+            </table>
+          </div>
           <p>Opciones que valen para <code>diagnose</code> y <code>space</code> (y, salvo <code>--json</code>, para <code>games</code>):</p>
           <div class="tabla-desplazable">
             <table>
