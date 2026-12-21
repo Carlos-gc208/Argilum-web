@@ -324,7 +324,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
           <p>O, en la línea de comandos:</p>
           <pre tabindex="0"><code>argilum.exe measure --before 58.9 61.2 60.8 61.5 --after 60.1 64.1 63.8 64.4 --discard-first</code></pre>
           <p>En la línea de comandos, <strong>escribe los decimales con punto</strong> (<code>61.05</code>, no <code>61,05</code>). Si pones una coma, Argilum lo rechaza y te lo dice: la terminal de Windows cambia los números con coma antes de entregárselos a cualquier programa.</p>
-          <p><code>--discard-first</code> (en la ventana, la opción «Descartar la primera pasada de cada serie») deja fuera la primera pasada de cada serie, que suele salir distinta. Argilum te dirá una de tres cosas: que no hay pasadas suficientes, que <strong>no se distingue una diferencia</strong> (las pasadas varían entre sí tanto como el cambio) o cuál es la diferencia medida. Nunca te dirá por qué, ni si es para bien: no sabe qué has medido.</p>
+          <p><code class="junto">--discard-first</code> (en la ventana, la opción «Descartar la primera pasada de cada serie») deja fuera la primera pasada de cada serie, que suele salir distinta. Argilum te dirá una de tres cosas: que no hay pasadas suficientes, que <strong>no se distingue una diferencia</strong> (las pasadas varían entre sí tanto como el cambio) o cuál es la diferencia medida. Nunca te dirá por qué, ni si es para bien: no sabe qué has medido.</p>
           <p>Si además guardas un informe en JSON antes de cada serie y los añades con <code>--reports antes.json despues.json</code>, Argilum comprueba si en el equipo cambió algo más que lo que querías probar. En la ventana no se hace a la vez: compara esos dos informes aparte, en <strong>Comparar</strong>, pestaña <strong>Informes</strong>.</p>
           <div class="caja">
             <span class="caja-titulo">Haz las cuentas aquí</span>
@@ -341,16 +341,16 @@ argilum.exe games                       la revisión para juegos
 argilum.exe compare ANTES DESPUES       compara dos informes guardados
 argilum.exe measure --before … --after …   hace las cuentas de dos series de medidas
 argilum.exe gui                         abre la ventana</code></pre>
-          <p>Opciones que valen para <code>diagnose</code> y <code>space</code> (y, salvo <code>--json</code>, para <code>games</code>):</p>
+          <p>Opciones que valen para <code>diagnose</code> y <code>space</code> (y, salvo <code class="junto">--json</code>, para <code>games</code>):</p>
           <div class="tabla-desplazable">
             <table>
               <thead><tr><th scope="col">Opción</th><th scope="col">Qué hace</th></tr></thead>
               <tbody>
-                <tr><td><code>--redact</code></td><td>Oculta los nombres de procesos y programas</td></tr>
-                <tr><td><code>--json</code></td><td>Da el informe en formato para programas</td></tr>
+                <tr><td><code class="junto">--redact</code></td><td>Oculta los nombres de procesos y programas</td></tr>
+                <tr><td><code class="junto">--json</code></td><td>Da el informe en formato para programas</td></tr>
                 <tr><td><code>--output RUTA</code></td><td>Guarda el informe en ese archivo en lugar de mostrarlo</td></tr>
-                <tr><td><code>--overwrite</code></td><td>Con <code>--output</code>, permite sustituir un archivo que ya exista</td></tr>
-                <tr><td><code>--debug</code></td><td>Muestra en la consola el detalle de un error (puede contener rutas con tu nombre: revísalo antes de compartirlo)</td></tr>
+                <tr><td><code class="junto">--overwrite</code></td><td>Con <code class="junto">--output</code>, permite sustituir un archivo que ya exista</td></tr>
+                <tr><td><code class="junto">--debug</code></td><td>Muestra en la consola el detalle de un error (puede contener rutas con tu nombre: revísalo antes de compartirlo)</td></tr>
               </tbody>
             </table>
           </div>
@@ -359,7 +359,7 @@ argilum.exe gui                         abre la ventana</code></pre>
         <section id="preguntas" aria-labelledby="t-preguntas">
           <h2 id="t-preguntas">Preguntas frecuentes</h2>
           <h3>¿Argilum ha cambiado algo en mi equipo?</h3>
-          <p>Revisar, no. Solo cambia algo si aceptas un arreglo en la <a href="#arreglos">ventana de permiso</a>, y lo anota en su historial: lo ves en la sección <strong>Historial</strong>. Además escribe el informe, solo si pulsas «Guardar informe» o usas <code>--output</code>, en el sitio que tú elijas, y tus ajustes (la pregunta siguiente).</p>
+          <p>Revisar, no. Solo cambia algo si aceptas un arreglo en la <a href="#arreglos">ventana de permiso</a>, y lo anota en su historial: lo ves en la sección <strong>Historial</strong>. Además escribe el informe, solo si pulsas «Guardar informe» o usas <code class="junto">--output</code>, en el sitio que tú elijas, y tus ajustes (la pregunta siguiente).</p>
           <h3 id="guarda-algo">¿Guarda algo por su cuenta?</h3>
           <p>Dos cosas, en tu carpeta de datos locales, <code>%LOCALAPPDATA%\Argilum</code>:</p>
           <ul>
@@ -385,7 +385,7 @@ argilum.exe gui                         abre la ventana</code></pre>
           <ul>
             <li><strong>La ventana no se abre:</strong> prueba <code>argilum.exe diagnose</code> desde la línea de comandos.</li>
             <li><strong>Un apartado dice «No se pudo leer»:</strong> el resto del informe vale. Para ver el detalle del error, <code>argilum.exe diagnose --debug</code>.</li>
-            <li><strong>«Error inesperado»:</strong> Argilum no ha cambiado nada. Vuelve a intentarlo; si se repite, el detalle que da <code>--debug</code> es lo que hay que enseñar a quien te ayude, después de revisar que no lleve tu nombre de usuario.</li>
+            <li><strong>«Error inesperado»:</strong> Argilum no ha cambiado nada. Vuelve a intentarlo; si se repite, el detalle que da <code class="junto">--debug</code> es lo que hay que enseñar a quien te ayude, después de revisar que no lleve tu nombre de usuario.</li>
           </ul>
         </section>
       </article>

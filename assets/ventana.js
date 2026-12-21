@@ -125,7 +125,7 @@
     return v.toFixed(2 - exp).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
   }
   function numero(v) {
-    if (v !== 0 && Math.abs(v) < 0.01) return coma(tresCifras(v));
+    if (v !== 0 && (Math.abs(v) < 0.01 || Math.abs(v) >= 1e15)) return coma(tresCifras(v));
     let t = fijo(v, 3).replace(/0+$/, '').replace(/\.$/, '');
     if (t === '-0') t = '0';
     return coma(t);
@@ -265,11 +265,18 @@
     // Coordenadas horizontales en %: el gráfico se estira con la ventana y la letra no encoge.
     const filas = { antes: 26, despues: 66 }, ejeY = 96, H = 118;
     const x = (v) => `${(((v - lo) / (hi - lo)) * 100).toFixed(2)}%`;
-    const paso = pasoBonito(hi - lo);
+    const valoresEje = (paso) => {
+      const v = [];
+      for (let t = Math.ceil(lo / paso) * paso; t <= hi + 1e-9 && v.length < 20; t += paso) v.push(redondea(t, 6));
+      return v;
+    };
+    let eje = valoresEje(pasoBonito(hi - lo));
+    // Con números largos, menos marcas: si no, en el móvil se pisan.
+    if (eje.length > 3 && eje.some((t) => numero(t).length > 5)) eje = valoresEje(pasoBonito((hi - lo) * 2));
     let marcas = '';
-    for (let t = Math.ceil(lo / paso) * paso; t <= hi + 1e-9; t += paso) {
+    for (const t of eje) {
       const tx = x(t);
-      marcas += `<line class="eje" x1="${tx}" y1="${ejeY}" x2="${tx}" y2="${ejeY + 4}"/><text x="${tx}" y="${ejeY + 17}" text-anchor="middle">${esc(numero(redondea(t, 6)))}</text>`;
+      marcas += `<line class="eje" x1="${tx}" y1="${ejeY}" x2="${tx}" y2="${ejeY + 4}"/><text x="${tx}" y="${ejeY + 17}" text-anchor="middle">${esc(numero(t))}</text>`;
     }
     const fila = (s, y, cls) => {
       if (!s.n) return `<text x="0" y="${y + 4}">ninguna pasada</text>`;
@@ -340,6 +347,7 @@
       this.rechazados = this.rechazados.filter((c) => c !== clave);
       this.anotar({ clave, lineas: [TXT.reconsiderado] });
     },
+    vaciar() { this.entradas = []; this.rechazados = []; this.avisar(); },
     rechazado(clave) { return this.rechazados.includes(clave); },
     avisar() { this.escuchas.forEach((f) => f()); },
     texto() {
@@ -357,7 +365,7 @@
       l.push('LO QUE DECIDISTE NO TOCAR', '');
       if (!this.rechazados.length) l.push('  Nada: Argilum te propondrá todos los arreglos que encuentre.');
       this.rechazados.forEach((c) => l.push(`  - ${tituloArreglo(c)} (por qué: ${ARREGLOS[c].motivo})`));
-      return l.map((x) => (x.length > 88 && !x.startsWith(' ') ? x : x)).join('\n') + '\n';
+      return l.join('\n') + '\n';
     }
   };
 
@@ -605,7 +613,7 @@
         <span class="ap-error" id="${p}-error-${k}">${st.campo === k ? esc(st.error) : ''}</span></div>`;
       return `<p class="ap-sub">${esc(M.intro)}</p>
         <div class="ap-campos">${campo('antes', 'Antes', 'Pasadas antes del cambio')}${campo('despues', 'Después', 'Pasadas después del cambio')}</div>
-        <p class="ap-pequeno" id="${p}-ayuda">Sepáralas con espacios; los decimales pueden llevar coma o punto. Hacen falta al menos 3 en cada serie.</p>
+        <p class="ap-pequeno" id="${p}-ayuda">Sepáralas con espacios; los decimales pueden llevar coma o punto. Hacen falta al menos 3 en cada serie, sin contar la que se descarta.</p>
         ${htmlInterruptor('descartar', st.descartar, 'Descartar la primera pasada de cada serie', 'La primera suele salir distinta, porque aún se están cargando cosas.', p)}
         <div class="ap-botones"><button type="button" class="ap-boton ap-boton--principal" data-accion="calcular">Calcular</button></div>`;
     }
@@ -658,6 +666,7 @@
   const T = {
     ocupado: 'Hay otro análisis en marcha. Cuando termine, podrás lanzar este.',
     cancelado: 'Análisis cancelado: sigue a la vista el resultado anterior.',
+    canceladoPrimero: 'Análisis cancelado.',
     copiado: 'Informe copiado: puedes pegarlo donde quieras.',
     noCopiado: 'Desde esta página no se ha podido copiar: abre el informe completo y cópialo desde ahí.',
     guardado: 'Informe guardado.',
@@ -1003,9 +1012,10 @@
       if (st.cancelar) {
         st.ocupado = null;
         st.cancelar = false;
-        st.estadoPagina.espacio = T.cancelado;
+        const dicho = st.espacio ? T.cancelado : T.canceladoPrimero;
+        st.estadoPagina.espacio = dicho;
         if (st.pagina === 'espacio') pintar({ enfocar: pagina.contains(document.activeElement) || document.activeElement === document.body });
-        anunciar(T.cancelado);
+        anunciar(dicho);
         return;
       }
       const r = { cuando: new Date(), segundos: segundos(performance.now() - inicio), oculto };
@@ -1029,7 +1039,7 @@
       }
       const v = que === 'diag' ? E.diag.verdict.title : E.space.verdict.title;
       anunciar(`${que === 'diag' ? 'Diagnóstico terminado' : 'Análisis de espacio terminado'}: ${v}.`);
-      if (!st.soloMirar) setTimeout(() => proponer(que === 'diag' ? E.diag.findings : (oculto ? E.space.findingsHidden : E.space.findings)), 500);
+      if (!st.soloMirar) setTimeout(() => !st.soloMirar && proponer(que === 'diag' ? E.diag.findings : (oculto ? E.space.findingsHidden : E.space.findings)), 500);
     }
 
     /* La cadena de arreglos: uno detrás de otro, empezando por el más importante. */
@@ -1049,6 +1059,8 @@
     let focoAntes = null;
     function abrirDialogo(cola) {
       focoAntes = document.activeElement;
+      // Si se está usando otra parte de la página, la ventana de permiso sale sin quitarle el foco.
+      const enOtraParte = focoAntes && focoAntes !== document.body && !ap.contains(focoAntes);
       st.dialogo = { cola, i: 0, fase: 'pregunta', clave: cola[0].clave, porque: cola[0].porque };
       const capa = document.createElement('div');
       capa.className = 'ap-capa';
@@ -1056,7 +1068,7 @@
       ap.appendChild(capa);
       lateral.inert = true;
       contenido.inert = true;
-      pintarDialogo(true);
+      pintarDialogo(!enOtraParte);
     }
     function pintarDialogo(enfocar) {
       const capa = ap.querySelector('[data-capa]');
@@ -1431,7 +1443,7 @@
       }
     });
     const reiniciar = document.querySelector('[data-reiniciar-permiso]');
-    if (reiniciar) reiniciar.addEventListener('click', () => { if (d) d.cancelado = true; d = null; mensaje = ''; pintar(true); });
+    if (reiniciar) reiniciar.addEventListener('click', () => { if (d) d.cancelado = true; d = null; mensaje = ''; Historial.vaciar(); pintar(true); });
     pintar(false);
   }
 
@@ -1580,7 +1592,9 @@
     // Enlaces desde otras páginas (index.html#ventana-espacio): abren esa sección y la analizan.
     const DESDE_FUERA = { 'ventana-diagnostico': 'diagnostico', 'ventana-espacio': 'espacio', 'ventana-juegos': 'juegos' };
     const abrirDesdeEnlace = () => {
-      const pag = DESDE_FUERA[decodeURIComponent(location.hash.slice(1))];
+      let ancla = '';
+      try { ancla = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* dirección mal escrita, como «#%» */ }
+      const pag = DESDE_FUERA[ancla];
       if (!pag || !ventana || !v) return;
       v.closest('.ventana-figura').scrollIntoView({ block: 'start' });
       ventana.abrir(pag, true);

@@ -13,6 +13,9 @@
   const VALIDOS = ['auto', 'claro', 'oscuro'];
   const CURVA = 'cubic-bezier(0.25, 1, 0.5, 1)';
 
+  // Lo que va detrás de # en la dirección. Si está mal escrito (por ejemplo, «#%»), como si no hubiera nada.
+  const ancla = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+
   /* Dónde se tocó o se pulsó por última vez: de ahí sale el círculo del cambio de tema. */
   let toque = null;
   document.addEventListener('pointerdown', (ev) => {
@@ -73,6 +76,22 @@
     actualizarControles(true);
     document.dispatchEvent(new CustomEvent('argilum:tema', { detail: valor }));
   }
+
+  /* El tema se puede cambiar en otra página: en otra pestaña, o en una a la que se fue y de la
+     que se vuelve con Atrás (el navegador la enseña tal como estaba). Esta se pone al día. */
+  function ponerseAlDia() {
+    let t;
+    try { t = localStorage.getItem(CLAVE); } catch (e) { return; }
+    if (t !== 'claro' && t !== 'oscuro') t = 'auto';
+    if (t === tema()) return;
+    if (t === 'auto') delete raiz.dataset.tema;
+    else raiz.dataset.tema = t;
+    colorBarra();
+    actualizarControles();
+    document.dispatchEvent(new CustomEvent('argilum:tema', { detail: t }));
+  }
+  window.addEventListener('storage', (ev) => { if (ev.key === CLAVE || ev.key === null) ponerseAlDia(); });
+  window.addEventListener('pageshow', (ev) => { if (ev.persisted) ponerseAlDia(); });
 
   // Centro del círculo: el botón pulsado, o donde se acaba de tocar (por ejemplo, dentro de la ventana).
   function centro(origen) {
@@ -309,7 +328,7 @@
   };
   if (document.querySelector('[data-portada]')) {
     const ir = () => {
-      const destino = MUDADOS[decodeURIComponent(location.hash.slice(1))];
+      const destino = MUDADOS[ancla()];
       if (destino) location.replace(destino);
     };
     ir();
@@ -381,10 +400,19 @@
     });
     raiz.classList.add('js-listo');
     const antes = (a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+    const pie = document.querySelector('.pie');
     const io = new IntersectionObserver((entradas) => {
-      entradas
-        .filter((e) => e.isIntersecting)
-        .map((e) => e.target)
+      const llegan = entradas.filter((e) => e.isIntersecting && e.target !== pie).map((e) => e.target);
+      // Si se baja muy deprisa, lo que se pasó de largo se enseña ya, para no encontrarlo oculto al volver.
+      if (entradas.some((e) => e.isIntersecting)) {
+        aparecen.forEach((el) => {
+          if (!el.classList.contains('visible') && !llegan.includes(el) && el.getBoundingClientRect().bottom < 0) {
+            el.classList.add('visible');
+            io.unobserve(el);
+          }
+        });
+      }
+      llegan
         .sort(antes)
         .forEach((el, n) => {
           el.style.setProperty('--i', String(Math.min(n, 5)));
@@ -393,6 +421,7 @@
         });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
     aparecen.forEach((el) => { if (!el.classList.contains('visible')) io.observe(el); });
+    if (pie) io.observe(pie);
     // Si se salta a un enlace (#descarga), lo que hay encima no debe quedarse oculto.
     window.addEventListener('hashchange', () => {
       aparecen.forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible'); });
@@ -400,4 +429,15 @@
     // Al imprimir, todo a la vista.
     window.addEventListener('beforeprint', () => aparecen.forEach((el) => el.classList.add('visible')));
   }
+
+  /* Al imprimir, las preguntas frecuentes salen con su respuesta; después, se quedan como estaban. */
+  let abiertasParaImprimir = [];
+  window.addEventListener('beforeprint', () => {
+    abiertasParaImprimir = Array.from(document.querySelectorAll('.pregunta:not([open])'));
+    abiertasParaImprimir.forEach((p) => { p.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    abiertasParaImprimir.forEach((p) => { p.open = false; });
+    abiertasParaImprimir = [];
+  });
 })();

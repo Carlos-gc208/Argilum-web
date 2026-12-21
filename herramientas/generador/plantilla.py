@@ -1,7 +1,7 @@
 # Plantilla común de la web de Argilum: cabecera, menú, pie y <head> de cada página.
 # Cada página se genera con pagina(...). Para cambiar el menú o el pie, se cambia aquí
 # y se vuelven a generar todas (python3 todo.py).
-import pathlib
+import pathlib, re
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]  # la carpeta del repositorio
 
@@ -179,6 +179,7 @@ def pagina(nombre, titulo, descripcion, cuerpo, actual=None, absoluta=False, ind
     base = '/' if absoluta else ''
     actual = actual if actual is not None else nombre
     ruta = '' if nombre == 'index.html' else nombre
+    cuerpo = re.sub(r'<code>(--[\w-]+)</code>', r'<code class="junto">\1</code>', cuerpo)  # una opción no se parte por el guion
     html = (cabeza(titulo, descripcion, ruta, absoluta, indexar, scripts, og_titulo, og_descripcion, extra)
             + cabecera(actual, base)
             + '\n\n<main id="contenido">\n' + cuerpo.strip('\n') + '\n' + secuencia(actual, base) + '</main>\n\n'

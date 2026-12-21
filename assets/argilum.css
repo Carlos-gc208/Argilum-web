@@ -175,6 +175,9 @@ html {
 
 body {
   margin: 0;
+  /* El pie, siempre abajo: en pantallas altas, las páginas cortas no dejan hueco debajo. */
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   background: var(--fondo);
   color: var(--texto);
@@ -185,6 +188,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+main { flex: 1 0 auto; width: 100%; min-width: 0; }
 
 ::selection { background: var(--seleccion); color: var(--texto); }
 
@@ -216,6 +221,7 @@ button { cursor: pointer; }
 }
 
 code, kbd, pre, samp { font-family: var(--letra-fija); }
+.junto { white-space: nowrap; } /* «--output» o «SHA-256» no se parten por el guion */
 
 .oculto-visual {
   position: absolute !important;
@@ -376,6 +382,13 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   border-top: 1px solid var(--borde);
   background: var(--cabecera-fondo);
 }
+/* Si no cabe a lo alto (un móvil apaisado), el menú se desliza por dentro. */
+.menu-movil.abierto {
+  max-height: calc(100vh - var(--alto-cabecera) - 1px);
+  max-height: calc(100dvh - var(--alto-cabecera) - 1px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 .menu-movil ul { list-style: none; margin: 0; padding: 8px 0 16px; }
 .menu-movil a {
   display: block;
@@ -437,6 +450,20 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   }
 }
 
+@media (max-width: 310px) {
+  .cabecera-fila { gap: 8px; }
+  .marca { gap: 6px; font-size: 1.0625rem; }
+}
+
+/* Sin JavaScript: el menú del móvil, siempre abierto (su botón no podría abrirlo), y
+   fuera lo que no funcionaría (el tema y las demostraciones). */
+html:not(.js) :is(.tema, .menu-movil-tema, .menu-boton, .demo) { display: none; }
+@media (max-width: 960px) {
+  html:not(.js) .cabecera { position: static; }
+  html:not(.js) .menu-movil { display: block; }
+  html:not(.js) .menu-principal { margin-right: 0; }
+}
+
 /* 5. Botones de la web ----------------------------------------------------- */
 .boton {
   display: inline-flex;
@@ -476,7 +503,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .boton--apagado {
   background: var(--apagado-fondo);
   border-color: transparent;
-  color: var(--apagado);
+  color: var(--suave);
   text-align: start; /* es un <button disabled>: si el texto ocupa dos líneas, van a la izquierda */
   cursor: default;
 }
@@ -923,16 +950,9 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .demo-cuerpo { padding: clamp(16px, 2.5vw, 24px); background: var(--demo-cuerpo); }
 .demo-cabeza .boton--texto { min-height: 30px; padding: 0; font-size: 0.875rem; font-weight: 600; }
 /* Piezas de la ventana sueltas en la página (el hallazgo de muestra y el arreglo de ejemplo):
-   cuando son estrechas, el título del hallazgo baja a su propia línea. */
+   cuando son estrechas, el título del hallazgo baja a su propia línea (las reglas están
+   al final de la sección 20, detrás de las normales, para que ganen). */
 [data-muestra-hallazgo], [data-demo-permiso], [data-calculadora], [data-demo-ocultar] { container: suelta / inline-size; }
-@container suelta (max-width: 520px) {
-  .ap-fila-boton > .ap-fila-titulo { flex-basis: 100%; order: 3; }
-  .ap-chip { min-width: 0; }
-  .ap-detalle-columnas { grid-template-columns: minmax(0, 1fr); }
-  .ap-campos { grid-template-columns: minmax(0, 1fr); }
-  .ap-veredicto-botones { width: 100%; }
-  .ap-veredicto-botones .ap-boton { flex: 1 1 auto; justify-content: center; }
-}
 .demo-pie {
   padding: 12px 16px 14px;
   border-top: 1px solid var(--borde);
@@ -1764,6 +1784,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   background: transparent;
   color: var(--enlace);
 }
+.ap-cuando > .ap-boton--texto { margin-inline: -6px; } /* el texto, alineado con el borde */
 .ap-boton--texto:hover { background: var(--nav-hover); }
 .ap-boton--texto:active { background: var(--nav-activo); }
 
@@ -2524,7 +2545,15 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   .ap-veredicto-botones .ap-boton { flex: 1 1 auto; justify-content: center; }
 }
 
-/* 21. Impresión ------------------------------------------------------------ */
+/* Lo mismo para las piezas sueltas de las páginas (fuera de la ventana). */
+@container suelta (max-width: 520px) {
+  .ap-fila-boton > .ap-fila-titulo { flex-basis: 100%; order: 3; }
+  .ap-chip { min-width: 0; }
+  .ap-detalle-columnas { grid-template-columns: minmax(0, 1fr); }
+  .ap-campos { grid-template-columns: minmax(0, 1fr); }
+  .ap-veredicto-botones { width: 100%; }
+  .ap-veredicto-botones .ap-boton { flex: 1 1 auto; justify-content: center; }
+}
 
 /* ==========================================================================
    21. Movimiento e interacción
@@ -2686,6 +2715,12 @@ a { transition: text-decoration-thickness var(--rapido) var(--curva), text-decor
 .menu-movil.cerrando .menu-movil-tema { animation: none; }
 
 @media print {
+  /* En papel, siempre con los colores claros, aunque se esté viendo en oscuro. */
+  html, html[data-tema], html[data-theme] { color-scheme: light !important; background: #fff !important; }
+  .pie { --texto: #131A26; --suave: #435165; --borde: #B2C1D7; }
+  .pie nav, .secuencia, .boton--apagado { display: none !important; }
+  .accion, .ademas > div, .si-hace > div, .gravedades > div, .pregunta, .descarga-caja, .escribe, .caja { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
   .cabecera, .menu-movil, .tema, .ventana-figura, .demo, .portada-botones, .saltar, .indice { display: none !important; }
   body, .seccion--banda, .pie { background: #fff !important; color: #000 !important; }
   .seccion { padding-block: 24px; }
