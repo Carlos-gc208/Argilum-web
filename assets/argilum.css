@@ -367,6 +367,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 
 .menu-boton {
   display: none;
+  flex: none; /* si falta sitio, encoge otra cosa: hay que poder pulsarlo */
   align-items: center;
   gap: 8px;
   height: 36px;
@@ -452,14 +453,14 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   }
 }
 
-@media (max-width: 19.5em) {
+@media (max-width: 21em) {
   .cabecera-fila { gap: 6px; }
   .marca { gap: 6px; font-size: 1.0625rem; }
   .marca svg { width: 26px; height: 26px; }
   .menu-principal .menu-descarga a { gap: 5px; padding: 0 9px 0 7px; }
 }
-/* Móvil con la letra del navegador al doble: del nombre queda el logo (el texto sigue para los lectores de pantalla). */
-@media (max-width: 16.5em) {
+/* Móvil con la letra del navegador al doble, o diminuto: del nombre queda el logo (el texto sigue para los lectores de pantalla). */
+@media (max-width: 19em) {
   .cabecera .marca span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 

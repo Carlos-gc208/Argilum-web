@@ -153,6 +153,16 @@ const ok = (bien, que, dato) => { if (!bien) fallos++; console.log(`${bien ? 'OK
       const horas = (Date.parse(g.replace(' ', 'T') + 'Z') - Date.parse(a.replace(' ', 'T') + 'Z')) / 3600e3;
       ok(horas > 0 && horas < 24, 'el último arranque es de hace menos de 1 día, como dice', [g, a]);
     }),
+    caso('móvil pequeño', { ...movil, viewport: { width: 320, height: 568 } }, async (p) => {
+      await p.goto(B);
+      const a = await p.evaluate(() => document.querySelector('.menu-boton').getBoundingClientRect().width);
+      ok(a >= 36, 'el botón del menú no se encoge', a);
+    }),
+    caso('casillas en el ordenador', { viewport: { width: 1440, height: 900 } }, async (p) => {
+      await p.goto(B + 'juegos.html');
+      const n = await p.evaluate(() => getComputedStyle(document.querySelector('.ap-campos')).gridTemplateColumns.split(' ').length);
+      ok(n === 2, 'Juegos: una al lado de la otra', n);
+    }),
   ]);
   // Sin JavaScript, el menú del móvil está a la vista.
   const c = await b.newContext({ ...movil, javaScriptEnabled: false });
