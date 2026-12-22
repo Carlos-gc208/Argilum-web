@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
   await demo.scrollIntoViewIfNeeded();
   await demo.locator('[data-accion="ver"]').click();
   await p.waitForTimeout(1900);
-  ok(/Mandar 1,5 GiB a la papelera/.test(await demo.innerText()), 'Arreglos: la ventana de permiso nombra el cambio');
+  ok(/Mandar 1,5\sGiB a la papelera/.test(await demo.innerText()), 'Arreglos: la ventana de permiso nombra el cambio');
   await demo.locator('button', { hasText: 'Mandar' }).click();
   await p.waitForTimeout(700);
   await demo.locator('button', { hasText: 'Parar' }).click();
