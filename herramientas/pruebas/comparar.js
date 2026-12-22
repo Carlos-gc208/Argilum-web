@@ -2,7 +2,7 @@
 // deben verse idénticas píxel a píxel (mismos textos, disposición y colores).
 const { chromium } = require('playwright');
 const fs = require('fs');
-const PAGINAS = ['index.html', 'que-hace.html', 'arreglos.html', 'privacidad.html', 'juegos.html', 'guia.html', 'descarga.html', 'novedades.html', '404.html'];
+const PAGINAS = ['index.html', 'que-hace.html', 'arreglos.html', 'privacidad.html', 'juegos.html', 'guia.html', 'descarga.html', 'novedades.html', 'pc-lento.html', 'disco-lleno.html', 'programas-inicio.html', '404.html'];
 (async () => {
   const b = await chromium.launch();
   fs.mkdirSync('/tmp/mov/cmp', { recursive: true });

@@ -25,7 +25,7 @@ cuerpo = r'''
     <header class="pagina-cabeza">
       <p class="antetitulo">Guía de uso</p>
       <h1>Cómo se usa Argilum</h1>
-      <p>Todo lo que hace la ventana, explicado para quien usa el programa, no para quien lo programa. Es el manual de Argilum, adaptado a la web.</p>
+      <p>El manual del programa. No hace falta leerlo entero: ve a lo que te interese.</p>
       <p class="fecha">Para la versión 0.1.0, que todavía no se ha publicado.</p>
     </header>
 
@@ -37,7 +37,7 @@ INDICE
         </ol>
       </nav>
 
-      <article class="prosa">
+      <article class="prosa" data-plegable>
         <section id="que-es" aria-labelledby="t-que-es">
           <h2 id="t-que-es">Qué es y qué no hace</h2>
           <p>Argilum mira tu equipo y te explica lo que ve: cuánta memoria y espacio tienes, cómo están los discos, qué versión de Windows usas y si hay algo que merezca tu atención.</p>
@@ -63,8 +63,7 @@ INDICE
 
         <section id="la-ventana" aria-labelledby="t-la-ventana">
           <h2 id="t-la-ventana">La ventana</h2>
-          <p>A la izquierda están las secciones: <strong>Inicio</strong>, <strong>Diagnóstico</strong>, <strong>Espacio</strong>, <strong>Juegos</strong>, <strong>Comparar</strong>, <strong>Historial</strong> y, abajo, <strong>Ajustes</strong>. Se abre en Inicio, que tiene las tres acciones (con la ventana grande, van una al lado de otra). El botón de tres rayas, arriba a la izquierda, pliega la barra para dejar solo los iconos (al pasar el ratón por uno, sale su nombre); púlsalo otra vez para desplegarla. También funciona con el teclado (Tab hasta él y Espacio). Argilum se abre siempre con la barra desplegada.</p>
-          <p>En Windows 11 no hay barra de título de otro color: los botones de <strong>minimizar</strong>, <strong>maximizar</strong> y <strong>cerrar</strong> están arriba a la derecha, dentro de la propia ventana, y funcionan como los de cualquier ventana de Windows 11 (al dejar el ratón sobre el de maximizar salen los diseños para colocar la ventana en la pantalla). La franja de arriba, también el logo y el nombre, sirve para arrastrar la ventana, y con doble clic la maximiza o la devuelve a su tamaño. El clic derecho en esa franja, o Alt+Espacio, abre el menú de la ventana: <strong>Restaurar</strong>, <strong>Minimizar</strong>, <strong>Maximizar</strong> y <strong>Cerrar</strong>. En Windows 10, la ventana tiene la barra de título de siempre.</p>
+          <p>A la izquierda están las secciones: <strong>Inicio</strong>, <strong>Diagnóstico</strong>, <strong>Espacio</strong>, <strong>Juegos</strong>, <strong>Comparar</strong>, <strong>Historial</strong> y, abajo, <strong>Ajustes</strong>. Se abre en Inicio, que tiene las tres acciones. El botón de tres rayas, arriba a la izquierda, pliega la barra para dejar solo los iconos.</p>
           <p>Las acciones de Inicio son:</p>
           <div class="tabla-desplazable">
             <table>
@@ -91,8 +90,6 @@ INDICE
             <li>Para repetir un análisis, pulsa <strong>Analizar otra vez</strong>. Solo hay un análisis a la vez: si hay otro en marcha, la ventana te lo dice.</li>
             <li>El análisis de espacio tiene <strong>Cancelar</strong>. Si cancelas, sigue a la vista el resultado anterior. El diagnóstico es tan corto que no hace falta cancelarlo.</li>
             <li>Al guardar, elige el tipo <strong>JSON</strong> (o escribe un nombre que termine en <code>.json</code>) para guardar el informe en un formato para programas, el que sirve para comparar. Windows te pregunta antes de sustituir un archivo que ya exista.</li>
-            <li>El menú del botón derecho en los campos de texto (copiar, pegar…) está en español.</li>
-            <li>La ventana se mueve con suavidad, como Windows 11: los hallazgos se despliegan deslizando, las pantallas entran con un movimiento corto y la rueda del ratón desliza en lugar de saltar. Nada hace esperar: puedes pulsar otra cosa mientras algo se mueve. Si Windows tiene apagados los efectos de la interfaz, la ventana no se mueve.</li>
           </ul>
           <div class="caja">
             <span class="caja-titulo">Pruébala antes de descargarla</span>
@@ -322,6 +319,6 @@ INDICE
   </div>
 '''.replace('INDICE', indice)
 
-pagina('guia.html', 'Guía de uso · Argilum',
+pagina('guia.html', 'Guía de uso de Argilum, paso a paso',
        'Cómo se usa Argilum: la ventana, los arreglos con tu permiso, el historial, cómo leer un hallazgo, qué comprueba, comparar informes y medidas, y la línea de comandos.',
        cuerpo, actual='guia.html')

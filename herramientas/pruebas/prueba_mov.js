@@ -3,7 +3,7 @@
 // Uso: node prueba_mov.js [ancho] [alto] [claro|oscuro] [reduce]
 const { chromium } = require('playwright');
 const BASE = 'http://127.0.0.1:8123/';
-const PAGINAS = ['index.html', 'que-hace.html', 'arreglos.html', 'privacidad.html', 'juegos.html', 'guia.html', 'descarga.html', 'novedades.html', '404.html'];
+const PAGINAS = ['index.html', 'que-hace.html', 'arreglos.html', 'privacidad.html', 'juegos.html', 'guia.html', 'descarga.html', 'novedades.html', 'pc-lento.html', 'disco-lleno.html', 'programas-inicio.html', '404.html'];
 (async () => {
   const [ancho = '1440', alto = '900', tema = 'claro', mov = ''] = process.argv.slice(2);
   const b = await chromium.launch();
@@ -34,7 +34,7 @@ const PAGINAS = ['index.html', 'que-hace.html', 'arreglos.html', 'privacidad.htm
         const cs = getComputedStyle(el);
         if (cs.display === 'none' || cs.visibility === 'hidden') return;
         if (+cs.opacity < 0.999 && !el.matches('.boton[aria-disabled="true"], .boton[aria-disabled="true"] *')) ocultos.push(el.tagName + '.' + el.className + ' opacidad ' + cs.opacity);
-        if (cs.transform !== 'none' && !el.closest('.ventana')) {
+        if (cs.transform !== 'none' && !el.closest('.ventana, .plegar[aria-expanded="true"]')) {
           // Solo valen transformaciones que no muevan nada de sitio.
           const m = cs.transform.match(/matrix\(([^)]+)\)/);
           if (m) {

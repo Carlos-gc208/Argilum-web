@@ -1,5 +1,5 @@
 import sys; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
-from plantilla import pagina
+from plantilla import pagina, quien
 
 JSON_LD = '''
 <script type="application/ld+json">
@@ -56,7 +56,7 @@ cuerpo = r'''
       <div class="portada-texto">
         <p class="antetitulo">Diagnóstico para PC con Windows</p>
         <h1 id="titulo-portada">Entiende qué le pasa a tu PC, en palabras claras</h1>
-        <p class="portada-entradilla">Argilum revisa tu equipo con Windows y te explica lo que ve: memoria, discos, espacio, tarjeta gráfica y programas que arrancan con Windows. Te dice qué conviene mirar, por qué y cómo hacerlo tú. Y si te propone un arreglo, antes te pide permiso.</p>
+        <p class="portada-entradilla">Argilum revisa tu equipo con Windows y te explica lo que ve: memoria, discos, espacio, tarjeta gráfica y programas que arrancan con Windows. Te dice qué conviene mirar, por qué y cómo hacerlo tú.</p>
         <div class="portada-botones">
           <a class="boton boton--principal" href="#ventana">Probar la ventana de ejemplo</a>
           <a class="boton boton--secundario" href="descarga.html">Descarga: próximamente</a>
@@ -81,22 +81,71 @@ cuerpo = r'''
     </div>
   </section>
 
-  <!-- Una página para cada cosa -->
-  <section class="seccion seccion--banda" aria-labelledby="t-mirar">
+  <!-- Por lo que le pasa al PC: ayuda que sirve sin el programa -->
+  <section class="seccion sintomas" aria-labelledby="t-sintomas">
+    <div class="contenedor sintomas-fila">
+      <header>
+        <h2 id="t-sintomas">¿Qué le pasa a tu PC?</h2>
+        <p>Empieza hoy, con lo que ya trae Windows. Sin descargar nada.</p>
+      </header>
+      <ul class="sintomas-lista">
+        <li><a href="pc-lento.html"><strong>Va lento</strong><span>Siete cosas que mirar, de la más rápida a la más cara.</span>FLECHA</a></li>
+        <li><a href="disco-lleno.html"><strong>No le queda espacio</strong><span>Qué ocupa el disco, qué quitar y qué no tocar.</span>FLECHA</a></li>
+        <li><a href="programas-inicio.html"><strong>Tarda en encender</strong><span>Los programas que se abren solos y cómo pararlos.</span>FLECHA</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Del dato a la explicación -->
+  <section class="seccion" aria-labelledby="t-claro">
     <div class="contenedor">
       <header class="seccion-cabeza aparece">
-        <p class="antetitulo">Sigue por aquí</p>
-        <h2 id="t-mirar">Qué conviene mirar</h2>
-        <p>Cada apartado tiene su propia página. Empieza por el que más te interese.</p>
+        <h2 id="t-claro">Del dato a lo que significa</h2>
+        <p>Los números ya te los da Windows. Argilum añade lo que falta: si importa, qué puede pasar y qué hacer.</p>
+      </header>
+      <div class="traduce">
+        <div class="traduce-dato aparece">
+          <p class="traduce-rotulo">El dato</p>
+          <p class="traduce-cifra">10 %<span>libre en C:</span></p>
+          <div class="traduce-barra" aria-hidden="true"><i></i></div>
+          <p class="traduce-detalle">44,7 GiB libres de 446,1 GiB</p>
+        </div>
+        <div class="traduce-explica aparece">
+          <p class="traduce-rotulo">Lo que te dice Argilum</p>
+          <div class="ap ap--suelta" data-muestra-hallazgo></div>
+          <p class="traduce-pie">Es un aviso del equipo de ejemplo. <a href="que-hace.html#hallazgos">Cómo se lee, parte por parte</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- El compromiso -->
+  <section class="seccion seccion--banda" aria-labelledby="t-compromiso">
+    <div class="contenedor compromiso">
+      <h2 id="t-compromiso">Puede arreglar dos cosas. Las demás te las explica.</h2>
+      <div>
+        <p>Mandar a la papelera los temporales antiguos y abrirte la herramienta de Windows que toca. Nada más, y siempre después de preguntarte.</p>
+        <p>No limpia el registro, no toca los servicios de Windows y no promete que el PC vaya a ir más rápido.</p>
+        <p class="compromiso-enlaces"><a href="arreglos.html#nunca">Todo lo que nunca hace</a><a href="privacidad.html">Qué lee de tu equipo</a></p>QUIEN
+      </div>
+    </div>
+  </section>
+
+  <!-- Una página para cada cosa -->
+  <section class="seccion" aria-labelledby="t-mirar">
+    <div class="contenedor">
+      <header class="seccion-cabeza aparece">
+        <h2 id="t-mirar">Conoce Argilum a fondo</h2>
       </header>
       <ul class="paginas aparece">
 ITEMS
       </ul>
     </div>
   </section>
-'''.replace('ITEMS', items)
+'''.replace('ITEMS', items).replace('FLECHA', flecha().replace('paginas-flecha', 'sintomas-flecha'))
+cuerpo = cuerpo.replace('QUIEN', f'\n        <p class="compromiso-quien">{quien()}</p>' if quien() else '')
 
-pagina('index.html', 'Argilum · Entiende qué le pasa a tu PC, en palabras claras',
+pagina('index.html', 'Argilum: entiende qué le pasa a tu PC con Windows',
        'Argilum revisa tu PC con Windows y te explica lo que ve, en palabras claras: memoria, discos, espacio, tarjeta gráfica y programas de inicio. No usa internet y solo arregla algo con tu permiso.',
        cuerpo, scripts=('assets/ejemplo.js', 'assets/ventana.js'),
        og_descripcion='Revisa tu PC con Windows y te explica lo que ve. No usa internet y solo arregla algo con tu permiso.',

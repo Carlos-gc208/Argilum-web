@@ -84,6 +84,6 @@ NUNCA
   </section>
 '''.replace('NUNCA', nunca, 1)
 
-pagina('arreglos.html', 'Arreglos con tu permiso · Argilum',
+pagina('arreglos.html', 'Arreglos con tu permiso: qué toca en tu PC y qué no · Argilum',
        'Argilum solo arregla algo si tú le das permiso: dos arreglos de una lista cerrada, uno a uno, con lo que cambia y cómo deshacerlo. Y lo que no hace nunca.',
        cuerpo, scripts=('assets/ejemplo.js', 'assets/ventana.js'))

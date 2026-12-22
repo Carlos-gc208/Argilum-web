@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guía de uso · Argilum</title>
+<title>Guía de uso de Argilum, paso a paso</title>
 <meta name="description" content="Cómo se usa Argilum: la ventana, los arreglos con tu permiso, el historial, cómo leer un hallazgo, qué comprueba, comparar informes y medidas, y la línea de comandos.">
 <link rel="canonical" href="https://argilum.com/guia.html">
 <meta name="color-scheme" content="light dark">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Argilum">
-<meta property="og:title" content="Guía de uso · Argilum">
+<meta property="og:title" content="Guía de uso de Argilum, paso a paso">
 <meta property="og:description" content="Cómo se usa Argilum: la ventana, los arreglos con tu permiso, el historial, cómo leer un hallazgo, qué comprueba, comparar informes y medidas, y la línea de comandos.">
 <meta property="og:url" content="https://argilum.com/guia.html">
 <meta property="og:image" content="https://argilum.com/assets/og.png">
@@ -89,7 +89,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
     <header class="pagina-cabeza">
       <p class="antetitulo">Guía de uso</p>
       <h1>Cómo se usa Argilum</h1>
-      <p>Todo lo que hace la ventana, explicado para quien usa el programa, no para quien lo programa. Es el manual de Argilum, adaptado a la web.</p>
+      <p>El manual del programa. No hace falta leerlo entero: ve a lo que te interese.</p>
       <p class="fecha">Para la versión 0.1.0, que todavía no se ha publicado.</p>
     </header>
 
@@ -115,7 +115,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         </ol>
       </nav>
 
-      <article class="prosa">
+      <article class="prosa" data-plegable>
         <section id="que-es" aria-labelledby="t-que-es">
           <h2 id="t-que-es">Qué es y qué no hace</h2>
           <p>Argilum mira tu equipo y te explica lo que ve: cuánta memoria y espacio tienes, cómo están los discos, qué versión de Windows usas y si hay algo que merezca tu atención.</p>
@@ -141,8 +141,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
 
         <section id="la-ventana" aria-labelledby="t-la-ventana">
           <h2 id="t-la-ventana">La ventana</h2>
-          <p>A la izquierda están las secciones: <strong>Inicio</strong>, <strong>Diagnóstico</strong>, <strong>Espacio</strong>, <strong>Juegos</strong>, <strong>Comparar</strong>, <strong>Historial</strong> y, abajo, <strong>Ajustes</strong>. Se abre en Inicio, que tiene las tres acciones (con la ventana grande, van una al lado de otra). El botón de tres rayas, arriba a la izquierda, pliega la barra para dejar solo los iconos (al pasar el ratón por uno, sale su nombre); púlsalo otra vez para desplegarla. También funciona con el teclado (Tab hasta él y Espacio). Argilum se abre siempre con la barra desplegada.</p>
-          <p>En Windows 11 no hay barra de título de otro color: los botones de <strong>minimizar</strong>, <strong>maximizar</strong> y <strong>cerrar</strong> están arriba a la derecha, dentro de la propia ventana, y funcionan como los de cualquier ventana de Windows 11 (al dejar el ratón sobre el de maximizar salen los diseños para colocar la ventana en la pantalla). La franja de arriba, también el logo y el nombre, sirve para arrastrar la ventana, y con doble clic la maximiza o la devuelve a su tamaño. El clic derecho en esa franja, o Alt+Espacio, abre el menú de la ventana: <strong>Restaurar</strong>, <strong>Minimizar</strong>, <strong>Maximizar</strong> y <strong>Cerrar</strong>. En Windows 10, la ventana tiene la barra de título de siempre.</p>
+          <p>A la izquierda están las secciones: <strong>Inicio</strong>, <strong>Diagnóstico</strong>, <strong>Espacio</strong>, <strong>Juegos</strong>, <strong>Comparar</strong>, <strong>Historial</strong> y, abajo, <strong>Ajustes</strong>. Se abre en Inicio, que tiene las tres acciones. El botón de tres rayas, arriba a la izquierda, pliega la barra para dejar solo los iconos.</p>
           <p>Las acciones de Inicio son:</p>
           <div class="tabla-desplazable">
             <table>
@@ -169,8 +168,6 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
             <li>Para repetir un análisis, pulsa <strong>Analizar otra vez</strong>. Solo hay un análisis a la vez: si hay otro en marcha, la ventana te lo dice.</li>
             <li>El análisis de espacio tiene <strong>Cancelar</strong>. Si cancelas, sigue a la vista el resultado anterior. El diagnóstico es tan corto que no hace falta cancelarlo.</li>
             <li>Al guardar, elige el tipo <strong>JSON</strong> (o escribe un nombre que termine en <code>.json</code>) para guardar el informe en un formato para programas, el que sirve para comparar. Windows te pregunta antes de sustituir un archivo que ya exista.</li>
-            <li>El menú del botón derecho en los campos de texto (copiar, pegar…) está en español.</li>
-            <li>La ventana se mueve con suavidad, como Windows 11: los hallazgos se despliegan deslizando, las pantallas entran con un movimiento corto y la rueda del ratón desliza en lugar de saltar. Nada hace esperar: puedes pulsar otra cosa mientras algo se mueve. Si Windows tiene apagados los efectos de la interfaz, la ventana no se mueve.</li>
           </ul>
           <div class="caja">
             <span class="caja-titulo">Pruébala antes de descargarla</span>
@@ -411,9 +408,12 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
       <div>
         <a class="marca" href="./"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="logo-pie" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1B2D54"/><stop offset="1" stop-color="#0D172E"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#logo-pie)"/><polyline points="27,80 50,20 73,80" fill="none" stroke="#FFC44D" stroke-width="11.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="60" r="8.5" fill="#F6F2E2"/></svg><span>Argilum</span></a>
         <p class="pie-descripcion">Diagnóstico para PC con Windows. Te explica lo que ve, sin usar internet, y solo arregla algo con tu permiso.</p>
+        <p class="pie-descripcion">Argilum lo hace Carlos. ¿Una duda o un fallo? Escribe a <a href="mailto:hola@argilum.com">hola@argilum.com</a>.</p>
       </div>
-      <nav aria-label="Pie de página">
-        <ul>
+      <nav class="pie-enlaces" aria-label="Pie de página">
+        <div>
+          <p class="pie-titulo">Argilum</p>
+          <ul>
           <li><a href="que-hace.html">Qué hace</a></li>
           <li><a href="arreglos.html">Arreglos</a></li>
           <li><a href="privacidad.html">Privacidad</a></li>
@@ -421,7 +421,16 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
           <li><a href="guia.html" aria-current="page">Guía de uso</a></li>
           <li><a href="novedades.html">Novedades</a></li>
           <li><a href="descarga.html">Descarga</a></li>
-        </ul>
+          </ul>
+        </div>
+        <div>
+          <p class="pie-titulo">Ayuda con tu PC</p>
+          <ul>
+          <li><a href="pc-lento.html">Mi PC va lento</a></li>
+          <li><a href="disco-lleno.html">El disco está lleno</a></li>
+          <li><a href="programas-inicio.html">Tarda en encender</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
     <div class="pie-legal">

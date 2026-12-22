@@ -96,6 +96,6 @@ cuerpo = r'''
   </section>
 '''
 
-pagina('que-hace.html', 'Qué hace · Argilum',
+pagina('que-hace.html', 'Qué hace Argilum: revisar tu PC, el disco y los juegos',
        'Los tres botones de Argilum: revisar el PC, ver qué ocupa el disco y la revisión para juegos. Y cómo explica cada aviso: qué significa, qué hacer y cómo comprobarlo.',
        cuerpo, scripts=('assets/ejemplo.js', 'assets/ventana.js'))

@@ -38,6 +38,6 @@ cuerpo = '''
   </div>
 '''
 
-pagina('novedades.html', 'Novedades · Argilum',
+pagina('novedades.html', 'Novedades: las versiones de Argilum',
        'Las nuevas versiones de Argilum y lo que trae cada una. La primera llegará pronto.',
        cuerpo, actual='novedades.html')

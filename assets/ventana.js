@@ -707,7 +707,8 @@
       estadoPagina: {},
       comparar: { pestana: 'informes', antes: false, despues: false, hecho: false, informe: false },
       medidas: nuevasMedidas(),
-      dialogo: null
+      dialogo: null,
+      nota: null
     };
     const P_ID = nuevoId('ap');
 
@@ -790,6 +791,7 @@
       moverMarca(true);
       pintar({ entra: cambia, enfocar: opciones.enfocar });
       if (cambia) scroll.scrollTop = 0;
+      colocarNota();
     }
 
     function pintar(op = {}) {
@@ -1013,6 +1015,7 @@
         decirEnPagina(T.ocupado);
         return;
       }
+      quitarNota();
       st.ocupado = que;
       st.cancelar = false;
       st.progreso = '';
@@ -1064,28 +1067,51 @@
       }
       const v = que === 'diag' ? E.diag.verdict.title : E.space.verdict.title;
       anunciar(`${que === 'diag' ? 'Diagnóstico terminado' : 'Análisis de espacio terminado'}: ${v}.`);
-      if (!st.soloMirar) setTimeout(() => !st.soloMirar && proponer(que === 'diag' ? E.diag.findings : (oculto ? E.space.findingsHidden : E.space.findings)), 500);
+      if (!st.soloMirar) avisarArreglos(que, que === 'diag' ? E.diag.findings : (oculto ? E.space.findingsHidden : E.space.findings));
     }
 
     /* La cadena de arreglos: uno detrás de otro, empezando por el más importante. */
-    function proponer(hallazgos, todos) {
-      if (st.dialogo) return;
+    function pendientes(hallazgos) {
       const vistos = new Set();
       const cola = [];
       hallazgos.forEach((f) => {
         if (!f.fix || vistos.has(f.fix) || !ARREGLOS[f.fix]) return;
         vistos.add(f.fix);
-        if (!todos && Historial.rechazado(f.fix)) return;
+        if (Historial.rechazado(f.fix)) return;
         cola.push({ clave: f.fix, porque: f.title });
       });
+      return cola;
+    }
+    /* En el programa, la ventana de permiso sale sola al acabar el análisis. En la web, tapaba el
+       resultado antes de poder leerlo: aquí lo dice una nota al pie y se abre al pulsarla. */
+    function avisarArreglos(que, hallazgos) {
+      quitarNota();
+      const cola = pendientes(hallazgos);
       if (!cola.length) return;
-      abrirDialogo(cola);
+      st.nota = { que, cola };
+      const nota = document.createElement('div');
+      nota.className = 'ap-nota-web';
+      nota.dataset.nota = '';
+      nota.innerHTML = `<p>En tu equipo, ahora Argilum te propondría ${cola.length === 1 ? 'un arreglo' : `${cola.length} arreglos, uno a uno`}, y no haría nada sin tu permiso.</p>
+        <button type="button" class="ap-boton" data-accion="ver-permiso">Ver cómo te lo pide</button>`;
+      contenido.appendChild(nota);
+      colocarNota();
+    }
+    // Solo acompaña al resultado del que habla.
+    function colocarNota() {
+      const nota = ap.querySelector('[data-nota]');
+      if (nota) nota.hidden = !(st.nota.que === 'espacio' ? st.pagina === 'espacio' : st.pagina === 'diagnostico' || st.pagina === 'juegos');
+    }
+    function quitarNota() {
+      const nota = ap.querySelector('[data-nota]');
+      if (nota) nota.remove();
+      st.nota = null;
     }
     let focoAntes = null;
-    function abrirDialogo(cola) {
+    function abrirDialogo(cola, pulsado) {
       focoAntes = document.activeElement;
       // Si se está usando otra parte de la página, la ventana de permiso sale sin quitarle el foco.
-      const enOtraParte = focoAntes && focoAntes !== document.body && !ap.contains(focoAntes);
+      const enOtraParte = !pulsado && focoAntes && focoAntes !== document.body && !ap.contains(focoAntes);
       st.dialogo = { cola, i: 0, fase: 'pregunta', clave: cola[0].clave, porque: cola[0].porque };
       const capa = document.createElement('div');
       capa.className = 'ap-capa';
@@ -1206,6 +1232,7 @@
           break;
         case 'solo-mirar':
           st.soloMirar = !st.soloMirar;
+          if (st.soloMirar) quitarNota();
           b.setAttribute('aria-checked', String(st.soloMirar));
           break;
         case 'hallazgo': {
@@ -1256,8 +1283,14 @@
           if (!st.ocupado) analizar('espacio');
           else if (st.ocupado !== 'espacio') decirEnPagina(T.ocupado, 'espacio');
           break;
+        case 'ver-permiso': {
+          const cola = st.nota.cola.filter((x) => !Historial.rechazado(x.clave));
+          quitarNota();
+          if (cola.length) abrirDialogo(cola, true);
+          break;
+        }
         case 'ver-arreglo':
-          abrirDialogo([{ clave: b.dataset.clave, porque: b.dataset.porque }]);
+          abrirDialogo([{ clave: b.dataset.clave, porque: b.dataset.porque }], true);
           break;
         case 'pestana':
           if (st.comparar.pestana !== b.dataset.pestana) {

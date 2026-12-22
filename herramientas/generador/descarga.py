@@ -1,5 +1,5 @@
 import sys, pathlib; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
-from plantilla import pagina, ICONO_DESCARGA, logo
+from plantilla import pagina, ICONO_DESCARGA, logo, quien
 
 # Las preguntas frecuentes (antes en la portada).
 PREGUNTAS = (pathlib.Path(__file__).resolve().parent / 'preguntas.html').read_text(encoding='utf-8')
@@ -25,9 +25,9 @@ cuerpo = r'''
                 <p class="descarga-estado">Próximamente · versión 0.1</p>
               </div>
             </div>
-            <p>Todavía no se puede descargar. Cuando esté lista, este botón te dará el archivo, y aquí mismo tendrás su huella <span class="junto">SHA-256</span> para que puedas comprobar que es el original.</p>
+            <p>Todavía no se puede descargar. Cuando esté lista, este botón te dará el archivo, y aquí mismo tendrás un código para comprobar que es el original (su huella <span class="junto">SHA-256</span>).</p>
             <button type="button" class="boton boton--grande boton--apagado" disabled>ICONO_DESCARGADescargar Argilum · próximamente</button>
-            <p class="descarga-detalle">Para Windows 10 y 11 de 64&nbsp;bits&nbsp;· unos 27&nbsp;MiB&nbsp;· sin&nbsp;instalación</p>
+            <p class="descarga-detalle">Para Windows 10 y 11 de 64&nbsp;bits&nbsp;· unos 27&nbsp;MB&nbsp;· sin&nbsp;instalación</p>
           </div>
 
           <h2 class="subtitulo descarga-titulo">Cómo se abre</h2>
@@ -54,10 +54,17 @@ cuerpo = r'''
             <dt>Instalación</dt><dd>No hace falta<small>Es una carpeta: la descomprimes y abres ArgilumApp.exe con doble clic.</small></dd>
             <dt>Permisos</dt><dd>Tu usuario normal<small>No pide permisos de administrador.</small></dd>
             <dt>Internet</dt><dd>No lo usa</dd>
-            <dt>Tamaño</dt><dd>Unos 27 MiB comprimido<small>Unos 64 MiB una vez descomprimido.</small></dd>
-            <dt>Para quitarlo</dt><dd>Borra su carpeta<small>Y, si existe, la carpeta %LOCALAPPDATA%\Argilum, donde guarda tus ajustes y el historial de arreglos.</small></dd>
+            <dt>Tamaño</dt><dd>Unos 27 MB el archivo .zip<small>Unos 64 MB una vez descomprimido.</small></dd>
+            <dt>Para quitarlo</dt><dd>Borra su carpeta<small>Quedan tus ajustes y el historial: abajo, en «¿Cómo lo desinstalo?», tienes dónde están.</small></dd>
           </dl>
-          <p class="texto-suave requisitos-nota">¿Quieres verlo antes de descargarlo? <a href="./#ventana">Prueba la ventana de ejemplo</a> en la página de inicio.</p>
+          <div class="mientras">
+            <h2 class="subtitulo">Mientras tanto</h2>
+            <ul>
+              <li><a href="./#ventana">Prueba la ventana de ejemplo</a><span>Se usa aquí mismo, sin descargar nada.</span></li>
+              <li><a href="pc-lento.html">Mi PC va lento: qué mirar</a><span>Los pasos, con lo que ya trae Windows.</span></li>
+              <li><a href="disco-lleno.html">El disco está lleno: qué quitar</a><span>Y qué no conviene borrar a mano.</span></li>
+            </ul>
+          </div>QUIEN
         </div>
       </div>
     </div>
@@ -74,8 +81,8 @@ cuerpo = r'''
       <p class="texto-suave" style="margin-top:28px">¿Más dudas? La <a href="guia.html">guía de uso</a> lo explica todo, paso a paso.</p>
     </div>
   </section>
-'''.replace('ICONO_DESCARGA', ICONO_DESCARGA).replace('LOGO_DESCARGA', logo('logo-descarga')).replace('PREGUNTAS', PREGUNTAS)
+'''.replace('ICONO_DESCARGA', ICONO_DESCARGA).replace('LOGO_DESCARGA', logo('logo-descarga')).replace('PREGUNTAS', PREGUNTAS).replace('QUIEN', f'\n          <div class="quien"><h2 class="subtitulo">Quién lo hace</h2><p>{quien()}</p></div>' if quien() else '')
 
-pagina('descarga.html', 'Descarga · Argilum',
+pagina('descarga.html', 'Descargar Argilum para Windows 10 y 11: próximamente',
        'Descargar Argilum para Windows 10 y 11. La primera versión pública llegará pronto: sin instalación, sin permisos de administrador y sin usar internet.',
        cuerpo)

@@ -13,11 +13,13 @@ const [,, ancho, alto, tema, prefijo] = process.argv;
   await p.waitForTimeout(300);
   const tab = async (k) => { 
     const estrecha = await p.evaluate(() => document.querySelector('.ap').dataset.plegada === 'si');
+    if (!await p.locator('.ap-nav').isVisible()) { await p.click('.ap-plegar'); await p.waitForTimeout(300); } // en el móvil, la barra está recogida
     await p.click(`.ap-nav-boton[data-pagina="${k}"]`); await p.waitForTimeout(450); };
   // Diagnóstico
   await tab('diagnostico');
   await p.click('.ap [data-accion="empezar"]');
   await p.waitForTimeout(3400);
+  await p.click('[data-accion="ver-permiso"]'); await p.waitForTimeout(400);
   await v.screenshot({ path: `/tmp/capturas/${prefijo}-a-dialogo.png` });
   await p.click('.ap-capa [data-accion="p-confirmar"]'); await p.waitForTimeout(400);
   await v.screenshot({ path: `/tmp/capturas/${prefijo}-b-abierto.png` });
@@ -37,6 +39,7 @@ const [,, ancho, alto, tema, prefijo] = process.argv;
   await v.screenshot({ path: `/tmp/capturas/${prefijo}-f-espacio-midiendo.png` });
   await p.waitForTimeout(5500);
   // cerrar cadena con Ahora no
+  if (await p.locator('[data-accion="ver-permiso"]').count()) { await p.click('[data-accion="ver-permiso"]'); await p.waitForTimeout(400); }
   if (await p.locator('.ap-capa').count()) { await v.screenshot({ path: `/tmp/capturas/${prefijo}-g-espacio-dialogo.png` }); await p.click('.ap-capa [data-accion="p-ahora-no"]'); await p.waitForTimeout(300); }
   await p.click('.ap [data-accion="parte"][data-i="0"]'); await p.waitForTimeout(400);
   await v.screenshot({ path: `/tmp/capturas/${prefijo}-h-espacio.png` });

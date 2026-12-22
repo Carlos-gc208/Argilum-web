@@ -15,6 +15,25 @@ MENU = [
 ]
 DESCARGA = 'descarga.html'
 
+# Páginas que ayudan aunque no se tenga el programa: (archivo, texto del enlace).
+AYUDA = [
+    ('pc-lento.html', 'Mi PC va lento'),
+    ('disco-lleno.html', 'El disco está lleno'),
+    ('programas-inicio.html', 'Tarda en encender'),
+]
+
+# Quién hace Argilum y cómo escribirle. Con None, la web no dice nada.
+AUTOR = 'Carlos'
+CONTACTO = ('mailto:hola@argilum.com', 'hola@argilum.com')  # (dirección del enlace, texto)
+
+
+def quien():
+    """«Argilum lo hace …» y el contacto, para el pie, la portada y la Descarga; vacío si no se ha puesto."""
+    if not AUTOR:
+        return ''
+    escribir = f' ¿Una duda o un fallo? Escribe a <a href="{CONTACTO[0]}">{CONTACTO[1]}</a>.' if CONTACTO else ''
+    return f'Argilum lo hace {AUTOR}.{escribir}'
+
 # Orden de lectura, para los enlaces «Anterior» y «Siguiente» al final de cada página.
 SECUENCIA = [('index.html', 'Inicio')] + [(a, largo) for a, _, largo in MENU] + [(DESCARGA, 'Descarga')]
 
@@ -93,17 +112,28 @@ def cabecera(actual, base):
 def pie(actual, base):
     enlaces = [(a, largo if a == 'guia.html' else corto) for a, corto, largo in MENU] + [('novedades.html', 'Novedades'), (DESCARGA, 'Descarga')]
     items = '\n'.join(f'          <li><a href="{enlace(a, base)}"{actual_attr(a, actual)}>{t}</a></li>' for a, t in enlaces)
+    ayuda = '\n'.join(f'          <li><a href="{enlace(a, base)}"{actual_attr(a, actual)}>{t}</a></li>' for a, t in AYUDA)
+    autor = f'\n        <p class="pie-descripcion">{quien()}</p>' if quien() else ''
     return f'''<footer class="pie">
   <div class="contenedor">
     <div class="pie-fila">
       <div>
         <a class="marca" href="{enlace('index.html', base)}">{logo('logo-pie')}<span>Argilum</span></a>
-        <p class="pie-descripcion">Diagnóstico para PC con Windows. Te explica lo que ve, sin usar internet, y solo arregla algo con tu permiso.</p>
+        <p class="pie-descripcion">Diagnóstico para PC con Windows. Te explica lo que ve, sin usar internet, y solo arregla algo con tu permiso.</p>{autor}
       </div>
-      <nav aria-label="Pie de página">
-        <ul>
+      <nav class="pie-enlaces" aria-label="Pie de página">
+        <div>
+          <p class="pie-titulo">Argilum</p>
+          <ul>
 {items}
-        </ul>
+          </ul>
+        </div>
+        <div>
+          <p class="pie-titulo">Ayuda con tu PC</p>
+          <ul>
+{ayuda}
+          </ul>
+        </div>
       </nav>
     </div>
     <div class="pie-legal">

@@ -3,7 +3,7 @@
 Scripts de Python que escriben las páginas HTML de la web (repositorio Carlos-gc208/Argilum-web)
 con la misma cabecera, menú y pie en todas. `plantilla.py` tiene el menú, la cabecera, el pie y el
 `<head>`; cada otro script es el contenido de una página. `preguntas.html` son las preguntas
-frecuentes que usa `descarga.py`.
+frecuentes que usa `descarga.py`, y `ayuda.py` escribe las tres páginas de ayuda (PC lento, disco lleno, programas de inicio).
 
 Uso, desde la carpeta del repositorio: `python3 herramientas/generador/todo.py`. Escribe los `.html` en
 la raíz del repositorio (las rutas salen de dónde está el script, así que funciona en cualquier carpeta).
