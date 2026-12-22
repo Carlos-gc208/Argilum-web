@@ -2568,9 +2568,11 @@ html:not(.js) :is(.tema, .menu-movil-tema, .menu-boton, .demo) { display: none; 
   .ap-fila-boton > .ap-fila-titulo { flex-basis: 100%; order: 3; }
   .ap-chip { min-width: 0; }
   .ap-detalle-columnas { grid-template-columns: minmax(0, 1fr); }
-  .ap-campos { grid-template-columns: minmax(0, 1fr); }
   .ap-veredicto-botones { width: 100%; }
   .ap-veredicto-botones .ap-boton { flex: 1 1 auto; justify-content: center; }
+}
+@container suelta (max-width: 420px) {
+  .ap-campos { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ==========================================================================
