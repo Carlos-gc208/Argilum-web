@@ -8,9 +8,23 @@
   const E = window.ARGILUM_EJEMPLO;
   if (!E) return;
 
+  /* El informe de ejemplo es del 15/11/2026, pero la ventana lo enseña como hecho ahora. Lo que
+     cuenta desde hoy (los meses del controlador y el último arranque) se pone al día con él. */
+  const CONTROLADOR = new Date(2024, 11, 6);
+  const mesesControlador = (d) => (d.getFullYear() - CONTROLADOR.getFullYear()) * 12 + d.getMonth() - CONTROLADOR.getMonth()
+    - (d.getDate() < CONTROLADOR.getDate() ? 1 : 0);
+  const conMeses = (t, d) => t.replace(/hace 23(\s+meses)/g, `hace ${Math.max(23, mesesControlador(d))}$1`);
+  E.diag.findings.forEach((f) => {
+    f.title = conMeses(f.title, new Date());
+    f.evidence = f.evidence.map((x) => conMeses(x, new Date()));
+  });
+
   /* 1. Utilidades ------------------------------------------------------------ */
   const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ESC[c]);
+  // Para los informes, tal cual: es el texto que se copia y se guarda.
+  const escCrudo = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ESC[c]);
+  // Para el resto: además, una cifra y su unidad («10,0 %», «44,7 GiB») no se separan al partir la línea.
+  const esc = (v) => escCrudo(v).replace(/(\d) (%|GiB|MiB|MHz|Hz)(?![\wáéíóú])/g, '$1\u00a0$2');
   const dos = (n) => (n < 10 ? '0' : '') + n;
   const fecha = (d) => `${dos(d.getDate())}/${dos(d.getMonth() + 1)}/${d.getFullYear()}`;
   const hora = (d) => `${dos(d.getHours())}:${dos(d.getMinutes())}`;
@@ -125,7 +139,7 @@
     return v.toFixed(2 - exp).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
   }
   function numero(v) {
-    if (v !== 0 && Math.abs(v) < 0.01) return coma(tresCifras(v));
+    if (v !== 0 && (Math.abs(v) < 0.01 || Math.abs(v) >= 1e15)) return coma(tresCifras(v));
     let t = fijo(v, 3).replace(/0+$/, '').replace(/\.$/, '');
     if (t === '-0') t = '0';
     return coma(t);
@@ -265,11 +279,18 @@
     // Coordenadas horizontales en %: el gráfico se estira con la ventana y la letra no encoge.
     const filas = { antes: 26, despues: 66 }, ejeY = 96, H = 118;
     const x = (v) => `${(((v - lo) / (hi - lo)) * 100).toFixed(2)}%`;
-    const paso = pasoBonito(hi - lo);
+    const valoresEje = (paso) => {
+      const v = [];
+      for (let t = Math.ceil(lo / paso) * paso; t <= hi + 1e-9 && v.length < 20; t += paso) v.push(redondea(t, 6));
+      return v;
+    };
+    let eje = valoresEje(pasoBonito(hi - lo));
+    // Con números largos, menos marcas: si no, en el móvil se pisan.
+    if (eje.length > 3 && eje.some((t) => numero(t).length > 5)) eje = valoresEje(pasoBonito((hi - lo) * 2));
     let marcas = '';
-    for (let t = Math.ceil(lo / paso) * paso; t <= hi + 1e-9; t += paso) {
+    for (const t of eje) {
       const tx = x(t);
-      marcas += `<line class="eje" x1="${tx}" y1="${ejeY}" x2="${tx}" y2="${ejeY + 4}"/><text x="${tx}" y="${ejeY + 17}" text-anchor="middle">${esc(numero(redondea(t, 6)))}</text>`;
+      marcas += `<line class="eje" x1="${tx}" y1="${ejeY}" x2="${tx}" y2="${ejeY + 4}"/><text x="${tx}" y="${ejeY + 17}" text-anchor="middle">${esc(numero(t))}</text>`;
     }
     const fila = (s, y, cls) => {
       if (!s.n) return `<text x="0" y="${y + 4}">ninguna pasada</text>`;
@@ -316,7 +337,7 @@
     rechazado: 'Decidiste no tocarlo. Argilum no te lo volverá a proponer por su cuenta.',
     aplazado: 'Lo dejaste para más tarde (Ahora no). Vuelve a salir en el próximo análisis.',
     reconsiderado: 'Pediste que te lo vuelva a proponer.',
-    deshacerA1: 'Lo que Argilum mandó a la papelera sigue allí hasta que la vacíes. Ábrela, ordena por "Fecha de eliminación" y restaura lo que quieras con el botón derecho, "Restaurar".',
+    deshacerA1: 'Lo que Argilum mandó a la papelera sigue allí hasta que la vacíes. Ábrela, ordena por «Fecha de eliminación» y restaura lo que quieras con el botón derecho, «Restaurar».',
     sinDeshacerA2: 'Abrir no cambia nada, así que no hay nada que deshacer.'
   };
   const tituloArreglo = (clave) => (ARREGLOS[clave].a1 ? 'Temporales antiguos a la papelera' : `Abrir ${ARREGLOS[clave].destino}`);
@@ -340,6 +361,7 @@
       this.rechazados = this.rechazados.filter((c) => c !== clave);
       this.anotar({ clave, lineas: [TXT.reconsiderado] });
     },
+    vaciar() { this.entradas = []; this.rechazados = []; this.avisar(); },
     rechazado(clave) { return this.rechazados.includes(clave); },
     avisar() { this.escuchas.forEach((f) => f()); },
     texto() {
@@ -357,7 +379,7 @@
       l.push('LO QUE DECIDISTE NO TOCAR', '');
       if (!this.rechazados.length) l.push('  Nada: Argilum te propondrá todos los arreglos que encuentre.');
       this.rechazados.forEach((c) => l.push(`  - ${tituloArreglo(c)} (por qué: ${ARREGLOS[c].motivo})`));
-      return l.map((x) => (x.length > 88 && !x.startsWith(' ') ? x : x)).join('\n') + '\n';
+      return l.join('\n') + '\n';
     }
   };
 
@@ -461,7 +483,6 @@
         <div class="ap-dialogo-botones"><button type="button" class="ap-boton" data-accion="p-parar"${d.fase === 'parando' ? ' disabled' : ''}>Parar</button></div></div>`;
     }
     if (d.fase === 'hecho' || d.fase === 'parado') {
-      const movido = d.hechos * A1.porArchivo;
       const resto = (A1.archivos - d.hechos) * A1.porArchivo;
       const total = A1.archivos * A1.porArchivo;
       const parado = d.fase === 'parado';
@@ -474,7 +495,6 @@
         </div>
         ${web}
         <div class="ap-dialogo-botones"><button type="button" class="ap-boton" data-accion="p-papelera">Abrir la papelera</button><button type="button" class="ap-boton ap-boton--principal" data-accion="p-seguir">Seguir</button></div></div>`;
-      // movido se usa en el historial
     }
     return '';
   }
@@ -576,7 +596,7 @@
       <div class="ap-plegable${visible ? ' abierto' : ''}" id="${id}"${visible ? '' : ' inert'}><div>
         <div class="ap-informe">
           <div class="ap-informe-barra"><span class="ap-pequeno" role="status" data-nota-informe>Es el mismo texto que se copia y se guarda.</span><div class="ap-botones">${botonesInforme(que)}</div></div>
-          <pre tabindex="0" aria-label="Informe completo">${esc(texto)}</pre>
+          <pre tabindex="0" aria-label="Informe completo">${escCrudo(texto)}</pre>
         </div>
       </div></div>
     </div>`;
@@ -605,7 +625,7 @@
         <span class="ap-error" id="${p}-error-${k}">${st.campo === k ? esc(st.error) : ''}</span></div>`;
       return `<p class="ap-sub">${esc(M.intro)}</p>
         <div class="ap-campos">${campo('antes', 'Antes', 'Pasadas antes del cambio')}${campo('despues', 'Después', 'Pasadas después del cambio')}</div>
-        <p class="ap-pequeno" id="${p}-ayuda">Sepáralas con espacios; los decimales pueden llevar coma o punto. Hacen falta al menos 3 en cada serie.</p>
+        <p class="ap-pequeno" id="${p}-ayuda">Sepáralas con espacios; los decimales pueden llevar coma o punto. Hacen falta al menos 3 en cada serie, sin contar la que se descarta.</p>
         ${htmlInterruptor('descartar', st.descartar, 'Descartar la primera pasada de cada serie', 'La primera suele salir distinta, porque aún se están cargando cosas.', p)}
         <div class="ap-botones"><button type="button" class="ap-boton ap-boton--principal" data-accion="calcular">Calcular</button></div>`;
     }
@@ -634,7 +654,7 @@
       if (malo) {
         const valor = malo[1].length > 20 ? malo[1].slice(0, 19) + '…' : malo[1];
         st.campo = malo[0];
-        st.error = `En las pasadas de ${malo[0] === 'antes' ? 'antes' : 'después'}, "${valor}" no es un número mayor que cero. Sepáralas con espacios.`;
+        st.error = `En las pasadas de ${malo[0] === 'antes' ? 'antes' : 'después'}, «${valor}» no es un número mayor que cero. Sepáralas con espacios.`;
         return 'error';
       }
       st.campo = '';
@@ -658,6 +678,7 @@
   const T = {
     ocupado: 'Hay otro análisis en marcha. Cuando termine, podrás lanzar este.',
     cancelado: 'Análisis cancelado: sigue a la vista el resultado anterior.',
+    canceladoPrimero: 'Análisis cancelado.',
     copiado: 'Informe copiado: puedes pegarlo donde quieras.',
     noCopiado: 'Desde esta página no se ha podido copiar: abre el informe completo y cópialo desde ahí.',
     guardado: 'Informe guardado.',
@@ -757,6 +778,7 @@
 
     function ir(nueva, opciones = {}) {
       const cambia = nueva !== st.pagina;
+      if (cambia) delete st.estadoPagina[st.pagina]; // lo que se dijo en una pantalla no espera a la vuelta
       st.pagina = nueva;
       tabs.forEach((t) => {
         const sel = t.dataset.pagina === nueva;
@@ -814,7 +836,10 @@
       </div>`;
     }
     function informeConHora(texto, r) {
-      return texto.replace(/^Generado: .*$/m, `Generado: ${utc(r.cuando)} | duración: ${r.segundos} s`);
+      const arranque = new Date(r.cuando.getTime() - 14 * 3600e3 - 50 * 60e3); // encendido unas horas antes, como en el informe original
+      return conMeses(texto, r.cuando)
+        .replace(/^Generado: .*$/m, `Generado: ${utc(r.cuando)} | duración: ${r.segundos} s`)
+        .replace(/^(  Último arranque completo: )\S+ \S+ UTC/m, `$1${utc(arranque)}`);
     }
 
     function pagInicio() {
@@ -939,7 +964,7 @@
         <div class="ap-botones"><button type="button" class="ap-boton" data-accion="guardar-historial">${ico('guardar')}<span>Guardar el historial</span></button></div>
         <p class="ap-estado" role="status" data-estado></p>
         <section class="ap-seccion"><h3 class="ap-h3">Lo que decidiste no tocar</h3>
-          ${rech.length ? `<p class="ap-pequeno">Argilum no te los propone por su cuenta. Si cambias de idea, pulsa "Proponérmelo otra vez".</p>
+          ${rech.length ? `<p class="ap-pequeno">Argilum no te los propone por su cuenta. Si cambias de idea, pulsa «Proponérmelo otra vez».</p>
             <div class="ap-lista">${rech.map((k) => `<div class="ap-fila ap-no-tocar"><span><span style="font-weight:600">${esc(tituloArreglo(k))}</span><br><span class="ap-pequeno">Por qué: ${esc(ARREGLOS[k].motivo)}</span></span><button type="button" class="ap-boton" data-accion="reconsiderar" data-clave="${esc(k)}">Proponérmelo otra vez</button></div>`).join('')}</div>`
             : '<p class="ap-suave">Nada: Argilum te propondrá todos los arreglos que encuentre.</p>'}
         </section>
@@ -960,7 +985,7 @@
           <p class="ap-pequeno">Se aplica al momento y se recuerda la próxima vez que abras Argilum. En esta web, cambia también la página y lo recuerda este navegador.</p>
         </section>
         <section class="ap-seccion"><h3 class="ap-h3">Solo mirar</h3>
-          ${htmlInterruptor('solo-mirar', st.soloMirar, 'Solo mirar', 'Actívalo si prefieres que Argilum no te proponga arreglos: después de cada análisis no saldrá la ventana de permiso y los hallazgos no tendrán el botón "Ver el arreglo". Revisar sigue igual.', P_ID)}
+          ${htmlInterruptor('solo-mirar', st.soloMirar, 'Solo mirar', 'Actívalo si prefieres que Argilum no te proponga arreglos: después de cada análisis no saldrá la ventana de permiso y los hallazgos no tendrán el botón «Ver el arreglo». Revisar sigue igual.', P_ID)}
         </section>
         <section class="ap-seccion"><h3 class="ap-h3">Acerca de Argilum</h3>
           <dl class="ap-acerca"><dt>Versión</dt><dd>0.1.0</dd><dt>Qué hace</dt><dd>Revisa tu equipo sin usar internet y solo arregla algo con tu permiso</dd><dt>Qué guarda</dt><dd>Tus ajustes (el tema y Solo mirar) y el historial de arreglos, en tu carpeta de datos locales</dd></dl>
@@ -973,6 +998,13 @@
       if (!raya || !sel) return;
       raya.style.width = `${sel.offsetWidth - 24}px`;
       raya.style.transform = `translateX(${sel.offsetLeft + 12}px)`;
+    }
+
+    // «Hay otro análisis en marcha» deja de ser verdad en cuanto ese análisis acaba.
+    function quitarOcupado() {
+      Object.keys(st.estadoPagina).forEach((k) => { if (st.estadoPagina[k] === T.ocupado) delete st.estadoPagina[k]; });
+      const lugar = pagina.querySelector('[data-estado]');
+      if (lugar && lugar.textContent === T.ocupado) lugar.textContent = '';
     }
 
     /* Análisis de mentira, con los tiempos de verdad aproximados */
@@ -1003,9 +1035,11 @@
       if (st.cancelar) {
         st.ocupado = null;
         st.cancelar = false;
-        st.estadoPagina.espacio = T.cancelado;
+        quitarOcupado();
+        const dicho = st.espacio ? T.cancelado : T.canceladoPrimero;
+        st.estadoPagina.espacio = dicho;
         if (st.pagina === 'espacio') pintar({ enfocar: pagina.contains(document.activeElement) || document.activeElement === document.body });
-        anunciar(T.cancelado);
+        anunciar(dicho);
         return;
       }
       const r = { cuando: new Date(), segundos: segundos(performance.now() - inicio), oculto };
@@ -1022,6 +1056,7 @@
         st.informes.espacio = false;
       }
       st.ocupado = null;
+      quitarOcupado();
       const visible = (que === 'diag' && (st.pagina === 'diagnostico' || st.pagina === 'juegos')) || (que === 'espacio' && st.pagina === 'espacio');
       if (visible) {
         const foco = document.activeElement;
@@ -1029,7 +1064,7 @@
       }
       const v = que === 'diag' ? E.diag.verdict.title : E.space.verdict.title;
       anunciar(`${que === 'diag' ? 'Diagnóstico terminado' : 'Análisis de espacio terminado'}: ${v}.`);
-      if (!st.soloMirar) setTimeout(() => proponer(que === 'diag' ? E.diag.findings : (oculto ? E.space.findingsHidden : E.space.findings)), 500);
+      if (!st.soloMirar) setTimeout(() => !st.soloMirar && proponer(que === 'diag' ? E.diag.findings : (oculto ? E.space.findingsHidden : E.space.findings)), 500);
     }
 
     /* La cadena de arreglos: uno detrás de otro, empezando por el más importante. */
@@ -1049,6 +1084,8 @@
     let focoAntes = null;
     function abrirDialogo(cola) {
       focoAntes = document.activeElement;
+      // Si se está usando otra parte de la página, la ventana de permiso sale sin quitarle el foco.
+      const enOtraParte = focoAntes && focoAntes !== document.body && !ap.contains(focoAntes);
       st.dialogo = { cola, i: 0, fase: 'pregunta', clave: cola[0].clave, porque: cola[0].porque };
       const capa = document.createElement('div');
       capa.className = 'ap-capa';
@@ -1056,7 +1093,7 @@
       ap.appendChild(capa);
       lateral.inert = true;
       contenido.inert = true;
-      pintarDialogo(true);
+      pintarDialogo(!enOtraParte);
     }
     function pintarDialogo(enfocar) {
       const capa = ap.querySelector('[data-capa]');
@@ -1110,6 +1147,24 @@
       }
     }
 
+    /* Al abrir una fila se cierra la que estuviera abierta. Si esa queda por encima, todo lo de
+       abajo sube: mientras se mueve, lo pulsado se mantiene en su sitio, bajo el dedo o el ratón. */
+    function sujetar(boton) {
+      const antes = boton.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
+      const fin = performance.now() + 400;
+      let soltar = false;
+      const suelta = () => { soltar = true; };
+      ['wheel', 'touchmove', 'keydown'].forEach((t) => scroll.addEventListener(t, suelta, { once: true, passive: true }));
+      const paso = () => {
+        if (soltar || !boton.isConnected) return;
+        const ahora = boton.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
+        if (Math.abs(ahora - antes) > 0.5) scroll.scrollTop += ahora - antes;
+        if (performance.now() < fin) requestAnimationFrame(paso);
+        else ['wheel', 'touchmove', 'keydown'].forEach((t) => scroll.removeEventListener(t, suelta));
+      };
+      requestAnimationFrame(paso);
+    }
+
     /* Clics */
     ap.addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-accion], [data-pagina]');
@@ -1157,6 +1212,7 @@
           const i = Number(b.dataset.i);
           const clave = st.pagina;
           const abrir = b.getAttribute('aria-expanded') !== 'true';
+          if (abrir) sujetar(b);
           pagina.querySelectorAll('[data-accion="hallazgo"][aria-expanded="true"]').forEach((o) => { if (o !== b) desplegar(o, false); });
           desplegar(b, abrir);
           st.abiertos[clave] = abrir ? i : -1;
@@ -1165,6 +1221,7 @@
         case 'parte': {
           const i = Number(b.dataset.i);
           const abrir = b.getAttribute('aria-expanded') !== 'true';
+          if (abrir) sujetar(b);
           pagina.querySelectorAll('[data-accion="parte"][aria-expanded="true"]').forEach((o) => { if (o !== b) desplegar(o, false); });
           desplegar(b, abrir);
           st.parteAbierta = abrir ? i : -1;
@@ -1316,7 +1373,7 @@
       t.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') mostrarNombre(t); });
       t.addEventListener('focus', () => { if (t.matches(':focus-visible')) mostrarNombre(t); });
       t.addEventListener('pointerleave', () => { avisoNombre.hidden = true; });
-      t.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') avisoNombre.hidden = true; });
+      t.addEventListener('pointerdown', () => { avisoNombre.hidden = true; }); // al pulsar ya se ve la sección: el nombre no debe taparla
       t.addEventListener('blur', () => { avisoNombre.hidden = true; });
     });
 
@@ -1355,6 +1412,8 @@
     const idT = nuevoId('a1');
     let d = null;
     let mensaje = '';
+    // Lo que termina solo no se lleva el foco si ya se está en otra parte de la página.
+    const aqui = () => { const f = document.activeElement; return !f || f === document.body || raiz.contains(f); };
     function pintar(enfocar) {
       if (!d) {
         raiz.innerHTML = `<div class="ap-lista"><div class="ap-fila ap-hallazgo ap-hallazgo--info"><div class="ap-fila-boton" style="cursor:default;flex-wrap:wrap">
@@ -1392,18 +1451,18 @@
         await espera(1400);
         if (d !== actual || actual.cancelado) return;
         d.fase = 'pregunta';
-        pintar(true);
+        pintar(aqui());
       } else if (a === 'p-confirmar') {
         d.fase = 'trabajando';
         pintar(false);
         raiz.querySelector('[data-accion="p-parar"]').focus({ preventScroll: true });
         const actual = d;
-        trabajarA1(actual, pintarCuenta, () => { if (d === actual) { anotarA1(actual); pintar(true); } });
+        trabajarA1(actual, pintarCuenta, () => { if (d === actual) { anotarA1(actual); pintar(aqui()); } });
       } else if (a === 'p-parar') {
         const actual = d;
         pararA1(actual, (fin) => {
           if (d !== actual) return;
-          if (fin) { anotarA1(actual); pintar(true); } else { pintar(false); }
+          if (fin) { anotarA1(actual); pintar(aqui()); } else { pintar(false); }
         });
       } else if (a === 'p-no-tocar') {
         Historial.rechazar('a1:temporales');
@@ -1431,7 +1490,7 @@
       }
     });
     const reiniciar = document.querySelector('[data-reiniciar-permiso]');
-    if (reiniciar) reiniciar.addEventListener('click', () => { if (d) d.cancelado = true; d = null; mensaje = ''; pintar(true); });
+    if (reiniciar) reiniciar.addEventListener('click', () => { if (d) d.cancelado = true; d = null; mensaje = ''; Historial.vaciar(); pintar(true); });
     pintar(false);
   }
 
@@ -1450,7 +1509,7 @@
     pintar();
   }
 
-  /* 11. Demostración de "Ocultar nombres de programas" -------------------- */
+  /* 11. Demostración de «Ocultar nombres de programas» -------------------- */
   function extracto(texto, desde, lineas) {
     const l = texto.split('\n');
     const i = l.findIndex((x) => x.startsWith(desde));
@@ -1468,18 +1527,20 @@
       'DETALLE DE LAS PARTES GRANDES',
       ...extracto(espacio, '  Datos de tus aplicaciones (99,9 GiB)', 5)
     ].join('\n');
+    // En el móvil, la lista de programas de inicio baja a otra línea; las columnas de cifras no se parten.
+    const pintado = (t) => escCrudo(t).replace(/^( +Para todos los usuarios.*(?:\n {4}.*)*)\n/m, (_, l) => `<span class="ap-informe-larga">${l.replace(/\n +/g, ' ')}</span>`);
     const visible = parte(R.diag, R.space);
     const oculto = parte(R.diagHidden, R.spaceHidden);
     let activo = false;
     const idN = nuevoId('oc');
     raiz.innerHTML = `${htmlInterruptor('ocultar', false, 'Ocultar nombres de programas', 'Actívalo si vas a enviar el informe a alguien: no aparecerán los nombres de tus programas ni procesos.', idN)}
-      <div class="ap-informe" style="margin-top:12px"><div class="ap-informe-barra"><span class="ap-pequeno" data-leyenda aria-live="polite">Trozos del informe del equipo de ejemplo, con los nombres a la vista.</span></div><pre tabindex="0" aria-label="Trozos del informe" data-pre>${esc(visible)}</pre></div>`;
+      <div class="ap-informe" style="margin-top:12px"><div class="ap-informe-barra"><span class="ap-pequeno" data-leyenda aria-live="polite">Trozos del informe del equipo de ejemplo, con los nombres a la vista.</span></div><pre tabindex="0" aria-label="Trozos del informe" data-pre>${pintado(visible)}</pre></div>`;
     const pre = raiz.querySelector('[data-pre]');
     const ley = raiz.querySelector('[data-leyenda]');
     raiz.querySelector('[data-accion="ocultar"]').addEventListener('click', (ev) => {
       activo = !activo;
       ev.currentTarget.setAttribute('aria-checked', String(activo));
-      pre.textContent = activo ? oculto : visible;
+      pre.innerHTML = pintado(activo ? oculto : visible);
       ley.textContent = activo
         ? 'Los mismos trozos con el interruptor activado: los nombres se sustituyen y las cifras se mantienen.'
         : 'Trozos del informe del equipo de ejemplo, con los nombres a la vista.';
@@ -1580,7 +1641,9 @@
     // Enlaces desde otras páginas (index.html#ventana-espacio): abren esa sección y la analizan.
     const DESDE_FUERA = { 'ventana-diagnostico': 'diagnostico', 'ventana-espacio': 'espacio', 'ventana-juegos': 'juegos' };
     const abrirDesdeEnlace = () => {
-      const pag = DESDE_FUERA[decodeURIComponent(location.hash.slice(1))];
+      let ancla = '';
+      try { ancla = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* dirección mal escrita, como «#%» */ }
+      const pag = DESDE_FUERA[ancla];
       if (!pag || !ventana || !v) return;
       v.closest('.ventana-figura').scrollIntoView({ block: 'start' });
       ventana.abrir(pag, true);

@@ -175,6 +175,9 @@ html {
 
 body {
   margin: 0;
+  /* El pie, siempre abajo: en pantallas altas, las páginas cortas no dejan hueco debajo. */
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   background: var(--fondo);
   color: var(--texto);
@@ -185,6 +188,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+main { flex: 1 0 auto; width: 100%; min-width: 0; }
 
 ::selection { background: var(--seleccion); color: var(--texto); }
 
@@ -216,6 +221,7 @@ button { cursor: pointer; }
 }
 
 code, kbd, pre, samp { font-family: var(--letra-fija); }
+.junto { white-space: nowrap; } /* «--output» o «SHA-256» no se parten por el guion */
 
 .oculto-visual {
   position: absolute !important;
@@ -286,7 +292,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   font-weight: 600;
   letter-spacing: -0.005em;
 }
-.marca svg { width: 30px; height: 30px; }
+.marca svg { flex: none; width: 30px; height: 30px; }
 .marca:hover { text-decoration: none; }
 
 .menu-principal { margin-left: auto; }
@@ -313,9 +319,11 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   transition: background-color var(--rapido) var(--curva), color var(--rapido) var(--curva);
 }
 .menu-principal a:hover { background: var(--nav-hover); color: var(--texto); }
-/* Entre 961 y 1120 px, con los siete apartados, un poco más juntos para que quepan en una línea. */
+/* Los anchos de la cabecera van en em (60em = 960 px): si en el navegador se elige una letra más
+   grande, el menú pasa antes a «Menú» en vez de salirse.
+   Entre 961 y 1120 px, con los siete apartados, un poco más juntos para que quepan en una línea. */
 .menu-principal a { white-space: nowrap; }
-@media (min-width: 961px) and (max-width: 1120px) {
+@media (min-width: 60.0625em) and (max-width: 70em) {
   .menu-principal a { padding: 0 8px; }
   .menu-principal a[aria-current]::after { left: 8px; right: 8px; }
 }
@@ -359,6 +367,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 
 .menu-boton {
   display: none;
+  flex: none; /* si falta sitio, encoge otra cosa: hay que poder pulsarlo */
   align-items: center;
   gap: 8px;
   height: 36px;
@@ -375,6 +384,13 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   display: none;
   border-top: 1px solid var(--borde);
   background: var(--cabecera-fondo);
+}
+/* Si no cabe a lo alto (un móvil apaisado), el menú se desliza por dentro. */
+.menu-movil.abierto {
+  max-height: calc(100vh - var(--alto-cabecera) - 1px);
+  max-height: calc(100dvh - var(--alto-cabecera) - 1px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .menu-movil ul { list-style: none; margin: 0; padding: 8px 0 16px; }
 .menu-movil a {
@@ -413,7 +429,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .menu-principal .menu-descarga a[aria-current] { color: var(--descarga-texto); }
 .menu-principal .menu-descarga a[aria-current]::after { left: 0; right: 0; bottom: -14px; }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .cabecera-fila { gap: 12px; }
   /* En pantallas estrechas, del menú solo queda Descarga a la vista; el resto, en «Menú». */
   .menu-principal li:not(.menu-descarga) { display: none; }
@@ -424,7 +440,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   .menu-movil.abierto { display: block; }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 25em) {
   .menu-principal .menu-descarga a { padding: 0 12px 0 10px; }
   .menu-boton { width: 40px; padding: 0; justify-content: center; }
   .menu-boton-texto {
@@ -435,6 +451,26 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
     clip-path: inset(50%);
     white-space: nowrap;
   }
+}
+
+@media (max-width: 21em) {
+  .cabecera-fila { gap: 6px; }
+  .marca { gap: 6px; font-size: 1.0625rem; }
+  .marca svg { width: 26px; height: 26px; }
+  .menu-principal .menu-descarga a { gap: 5px; padding: 0 9px 0 7px; }
+}
+/* Móvil con la letra del navegador al doble, o diminuto: del nombre queda el logo (el texto sigue para los lectores de pantalla). */
+@media (max-width: 19em) {
+  .cabecera .marca span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* Sin JavaScript: el menú del móvil, siempre abierto (su botón no podría abrirlo), y
+   fuera lo que no funcionaría (el tema y las demostraciones). */
+html:not(.js) :is(.tema, .menu-movil-tema, .menu-boton, .demo) { display: none; }
+@media (max-width: 60em) {
+  html:not(.js) .cabecera { position: static; }
+  html:not(.js) .menu-movil { display: block; }
+  html:not(.js) .menu-principal { margin-right: 0; }
 }
 
 /* 5. Botones de la web ----------------------------------------------------- */
@@ -456,6 +492,8 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .boton:hover { text-decoration: none; }
 .boton:active { transition-duration: 50ms; }
 .boton .icono { width: 18px; height: 18px; }
+.boton--apagado { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 440px) { .boton--apagado.boton--grande { gap: 8px; padding: 0 12px; font-size: 0.9375rem; } }
 
 .boton--principal { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
 .boton--principal:hover { background: var(--acento-hover); border-color: var(--acento-hover); }
@@ -476,7 +514,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .boton--apagado {
   background: var(--apagado-fondo);
   border-color: transparent;
-  color: var(--apagado);
+  color: var(--suave);
   text-align: start; /* es un <button disabled>: si el texto ocupa dos líneas, van a la izquierda */
   cursor: default;
 }
@@ -900,6 +938,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   .respuestas { grid-template-columns: minmax(0, 1fr); }
   .respuestas li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
+@media (max-width: 16.5em) { .respuestas .etiqueta-boton { white-space: normal; } }
 
 .demo {
   border: 1px solid var(--borde);
@@ -923,16 +962,9 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .demo-cuerpo { padding: clamp(16px, 2.5vw, 24px); background: var(--demo-cuerpo); }
 .demo-cabeza .boton--texto { min-height: 30px; padding: 0; font-size: 0.875rem; font-weight: 600; }
 /* Piezas de la ventana sueltas en la página (el hallazgo de muestra y el arreglo de ejemplo):
-   cuando son estrechas, el título del hallazgo baja a su propia línea. */
+   cuando son estrechas, el título del hallazgo baja a su propia línea (las reglas están
+   al final de la sección 20, detrás de las normales, para que ganen). */
 [data-muestra-hallazgo], [data-demo-permiso], [data-calculadora], [data-demo-ocultar] { container: suelta / inline-size; }
-@container suelta (max-width: 520px) {
-  .ap-fila-boton > .ap-fila-titulo { flex-basis: 100%; order: 3; }
-  .ap-chip { min-width: 0; }
-  .ap-detalle-columnas { grid-template-columns: minmax(0, 1fr); }
-  .ap-campos { grid-template-columns: minmax(0, 1fr); }
-  .ap-veredicto-botones { width: 100%; }
-  .ap-veredicto-botones .ap-boton { flex: 1 1 auto; justify-content: center; }
-}
 .demo-pie {
   padding: 12px 16px 14px;
   border-top: 1px solid var(--borde);
@@ -1100,14 +1132,12 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 }
 .paginas-icono .icono { width: 21px; height: 21px; stroke-width: 1.7; }
 .paginas-titulo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   padding-top: 8px;
   font-size: 1.125rem;
   line-height: 1.3;
 }
-.paginas-flecha { width: 16px; height: 16px; color: var(--suave); stroke-width: 2; }
+/* La flecha va pegada a la última palabra, también si el título ocupa dos líneas. */
+.paginas-flecha { display: inline-block; width: 16px; height: 16px; margin-left: 8px; vertical-align: -2px; color: var(--suave); stroke-width: 2; }
 .paginas-texto { color: var(--suave); font-size: 0.9375rem; line-height: 1.5; }
 .paginas-descarga .paginas-icono { background: var(--descarga-fondo); color: var(--descarga-texto); }
 .paginas-descarga a { border-color: var(--borde-fuerte); }
@@ -1304,12 +1334,12 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .pie nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
-  margin: 0;
+  gap: 0 24px;
+  margin: -8px 0;
   padding: 0;
   list-style: none;
 }
-.pie nav a { color: var(--texto); text-decoration: none; }
+.pie nav a { display: inline-block; padding-block: 8px; color: var(--texto); text-decoration: none; }
 .pie nav a:hover { text-decoration: underline; }
 .pie-legal {
   display: flex;
@@ -1421,9 +1451,10 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   background: var(--hundido);
   font-size: 0.875rem;
   line-height: 1.55;
-  overflow-x: auto;
+  white-space: pre-wrap; /* son líneas sueltas: en el móvil bajan a la siguiente, no se cortan */
+  overflow-wrap: anywhere;
 }
-.prosa pre code { padding: 0; border: 0; background: none; font-size: inherit; overflow-wrap: normal; }
+.prosa pre code { padding: 0; border: 0; background: none; font-size: inherit; }
 .prosa table {
   width: 100%;
   border-collapse: collapse;
@@ -1438,6 +1469,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 .prosa th { color: var(--suave); font-weight: 600; font-size: 0.875rem; }
 .tabla-desplazable { overflow-x: auto; margin: 0 0 16px; }
 .tabla-desplazable table { margin: 0; min-width: 32rem; }
+.tabla-ordenes code { white-space: nowrap; }
 /* Si no cabe (el móvil), cada fila es una ficha: nada se corta ni hay que deslizar. */
 @supports (container-type: inline-size) {
   .tabla-desplazable { container-type: inline-size; }
@@ -1451,6 +1483,7 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
     .tabla-desplazable tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--borde); }
     .tabla-desplazable td { display: block; padding: 0; border: 0; }
     .tabla-desplazable td + td { margin-top: 4px; }
+    .tabla-ordenes code { white-space: normal; }
     .tabla-desplazable td[data-col]::before { content: attr(data-col) ": "; color: var(--suave); }
   }
 }
@@ -1764,6 +1797,9 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   background: transparent;
   color: var(--enlace);
 }
+/* El texto del botón, alineado con el borde de lo demás. */
+.ap-cuando > .ap-boton--texto { margin-inline: -6px; }
+.ap-detalle > .ap-botones, .ap-entrada-historial > .ap-botones, .ap-seccion > div > .ap-boton--texto[data-accion="informe"] { margin-left: -6px; }
 .ap-boton--texto:hover { background: var(--nav-hover); }
 .ap-boton--texto:active { background: var(--nav-activo); }
 
@@ -2210,6 +2246,8 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   scrollbar-color: var(--borde-fuerte) transparent;
 }
 
+.ap-informe-larga { display: block; padding-left: 4ch; text-indent: -4ch; white-space: pre-wrap; }
+
 /* Comparar: pestañas */
 .ap-pestanas {
   position: relative;
@@ -2515,6 +2553,8 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
 }
 
 @container pagina (max-width: 440px) {
+  .ap-comprobado { grid-template-columns: auto minmax(0, 1fr); row-gap: 2px; }
+  .ap-comprobado-estado { grid-column: 2; }
   .ap-bloques { grid-template-columns: minmax(0, 1fr); }
   .ap-fila-boton { flex-wrap: wrap; row-gap: 6px; }
   .ap-chip { min-width: 0; }
@@ -2524,7 +2564,17 @@ code, kbd, pre, samp { font-family: var(--letra-fija); }
   .ap-veredicto-botones .ap-boton { flex: 1 1 auto; justify-content: center; }
 }
 
-/* 21. Impresión ------------------------------------------------------------ */
+/* Lo mismo para las piezas sueltas de las páginas (fuera de la ventana). */
+@container suelta (max-width: 520px) {
+  .ap-fila-boton > .ap-fila-titulo { flex-basis: 100%; order: 3; }
+  .ap-chip { min-width: 0; }
+  .ap-detalle-columnas { grid-template-columns: minmax(0, 1fr); }
+  .ap-veredicto-botones { width: 100%; }
+  .ap-veredicto-botones .ap-boton { flex: 1 1 auto; justify-content: center; }
+}
+@container suelta (max-width: 420px) {
+  .ap-campos { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ==========================================================================
    21. Movimiento e interacción
@@ -2685,7 +2735,29 @@ a { transition: text-decoration-thickness var(--rapido) var(--curva), text-decor
 .menu-movil.cerrando li,
 .menu-movil.cerrando .menu-movil-tema { animation: none; }
 
+/* Contraste alto de Windows: el sistema quita los fondos, y lo que solo es un fondo
+   (barras, interruptores, el apartado marcado) desaparecía. Aquí se pinta con sus colores. */
+@media (forced-colors: active) {
+  .ap-barra, .ap-progreso, .ap-interruptor, .ap-interruptor::after, .ap-radio-punto, .ap-radio-punto::after,
+  .ap-barra > span, .ap-progreso::before, .ap-progreso > span, .ap-marca,
+  .menu-principal a[aria-current]::after { forced-color-adjust: none; }
+  .ap-barra, .ap-progreso { background: Canvas; outline: 1px solid CanvasText; }
+  .ap-barra > span, .ap-progreso::before, .ap-progreso > span,
+  .ap-marca, .menu-principal a[aria-current]::after { background: Highlight; }
+  .ap-interruptor, .ap-radio-punto { border-color: ButtonText; background: Canvas; }
+  .ap-interruptor::after { background: ButtonText; }
+  [aria-checked="true"] > .ap-interruptor, .ap-radio[aria-checked="true"] .ap-radio-punto { border-color: Highlight; background: Highlight; }
+  [aria-checked="true"] > .ap-interruptor::after, .ap-radio-punto::after { background: HighlightText; }
+  .tema button[aria-checked="true"], .ap-nav-boton[aria-selected="true"], .ap-pestana[aria-selected="true"] { outline: 1px solid Highlight; outline-offset: -2px; }
+}
+
 @media print {
+  /* En papel, siempre con los colores claros, aunque se esté viendo en oscuro. */
+  html, html[data-tema], html[data-theme] { color-scheme: light !important; background: #fff !important; }
+  .pie { --texto: #131A26; --suave: #435165; --borde: #B2C1D7; }
+  .pie nav, .secuencia, .boton--apagado { display: none !important; }
+  .accion, .ademas > div, .si-hace > div, .gravedades > div, .pregunta, .descarga-caja, .escribe, .caja { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
   .cabecera, .menu-movil, .tema, .ventana-figura, .demo, .portada-botones, .saltar, .indice { display: none !important; }
   body, .seccion--banda, .pie { background: #fff !important; color: #000 !important; }
   .seccion { padding-block: 24px; }

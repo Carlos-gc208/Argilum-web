@@ -25,14 +25,14 @@ cuerpo = r'''
                 <p class="descarga-estado">Próximamente · versión 0.1</p>
               </div>
             </div>
-            <p>Todavía no se puede descargar. Cuando esté lista, este botón te dará el archivo, y aquí mismo tendrás su huella SHA-256 para que puedas comprobar que es el original.</p>
+            <p>Todavía no se puede descargar. Cuando esté lista, este botón te dará el archivo, y aquí mismo tendrás su huella <span class="junto">SHA-256</span> para que puedas comprobar que es el original.</p>
             <button type="button" class="boton boton--grande boton--apagado" disabled>ICONO_DESCARGADescargar Argilum · próximamente</button>
-            <p class="descarga-detalle">Para Windows 10 y 11 de 64 bits · unos 27 MiB · sin instalación</p>
+            <p class="descarga-detalle">Para Windows 10 y 11 de 64&nbsp;bits&nbsp;· unos 27&nbsp;MiB&nbsp;· sin&nbsp;instalación</p>
           </div>
 
           <h2 class="subtitulo descarga-titulo">Cómo se abre</h2>
           <ol class="pasos">
-            <li><span>Descomprime el archivo .zip en cualquier carpeta, por ejemplo en tu Escritorio: clic derecho en el .zip y «Extraer todo...».</span></li>
+            <li><span>Descomprime el archivo .zip en cualquier carpeta, por ejemplo en tu Escritorio: clic derecho en el .zip y «Extraer todo…».</span></li>
             <li><span>Entra en la carpeta «argilum» y abre <strong>ArgilumApp.exe</strong> con doble clic.</span></li>
             <li><span>Pulsa «Revisar mi PC». Tarda unos segundos.</span></li>
           </ol>

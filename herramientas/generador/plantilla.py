@@ -1,7 +1,7 @@
 # Plantilla común de la web de Argilum: cabecera, menú, pie y <head> de cada página.
 # Cada página se genera con pagina(...). Para cambiar el menú o el pie, se cambia aquí
 # y se vuelven a generar todas (python3 todo.py).
-import pathlib
+import pathlib, re
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]  # la carpeta del repositorio
 
@@ -175,10 +175,21 @@ addEventListener('unhandledrejection',function(e){{var r=e.reason;if(r&&r.name==
 '''
 
 
+def unidades_juntas(html):
+    """Una cifra y su unidad («1,5 GiB», «64 bits») no se separan al partir la línea. No toca etiquetas, <pre> ni <code>."""
+    trozos = re.split(r'(<pre.*?</pre>|<code.*?</code>|<!--.*?-->|<[^>]+>)', html, flags=re.S)
+    return ''.join(t if t.startswith('<') else re.sub(r'(\d) (%|GiB|MiB|GB|MHz|Hz|bits)\b', r'\1&nbsp;\2', t) for t in trozos)
+
+
 def pagina(nombre, titulo, descripcion, cuerpo, actual=None, absoluta=False, indexar=True, scripts=(), og_titulo=None, og_descripcion=None, extra=''):
     base = '/' if absoluta else ''
     actual = actual if actual is not None else nombre
     ruta = '' if nombre == 'index.html' else nombre
+    # Una opción no se parte por el guion: «--output», «--output RUTA» o la de dentro de una orden más larga.
+    cuerpo = re.sub(r'<code>(--[\w-]+(?: [A-Z]+)?)</code>', r'<code class="junto">\1</code>', cuerpo)
+    cuerpo = re.sub(r'<code>([^<]*?--[^<]*)</code>',
+                    lambda m: '<code>' + re.sub(r'(--[\w-]+)', r'<span class="junto">\1</span>', m[1]) + '</code>', cuerpo)
+    cuerpo = unidades_juntas(cuerpo)
     html = (cabeza(titulo, descripcion, ruta, absoluta, indexar, scripts, og_titulo, og_descripcion, extra)
             + cabecera(actual, base)
             + '\n\n<main id="contenido">\n' + cuerpo.strip('\n') + '\n' + secuencia(actual, base) + '</main>\n\n'

@@ -20,6 +20,12 @@ JSON_LD = '''
 def flecha():
     return '<svg class="icono paginas-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
+
+def con_flecha(titulo):
+    """La flecha y la última palabra van juntas: si el título ocupa dos líneas, la flecha no se queda sola."""
+    resto, _, ultima = titulo.rpartition(' ')
+    return f'{resto} <span class="junto">{ultima}{flecha()}</span>'.strip()
+
 PAGINAS = [
     ('que-hace.html', 'Qué hace', 'Los tres botones de Argilum y cómo te explica cada aviso que encuentra.',
      '<path d="M3 12h4l2-5 4 10 2-5h6"/>', ''),
@@ -38,7 +44,7 @@ PAGINAS = [
 items = '\n'.join(f'''        <li{clase}>
           <a href="{archivo}">
             <span class="paginas-icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true">{icono}</svg></span>
-            <h3 class="paginas-titulo">{titulo}{flecha()}</h3>
+            <h3 class="paginas-titulo">{con_flecha(titulo)}</h3>
             <p class="paginas-texto">{texto}</p>
           </a>
         </li>''' for archivo, titulo, texto, icono, clase in PAGINAS)

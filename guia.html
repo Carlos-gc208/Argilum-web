@@ -182,7 +182,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
           <h2 id="t-arreglos">Arreglos con tu permiso</h2>
           <p>Al terminar un análisis, si algún hallazgo tiene arreglo, Argilum te lo propone en una <strong>ventana de permiso</strong>, uno detrás de otro, empezando por el más importante. Esa ventana dice siempre por qué (el hallazgo), qué va a cambiar exactamente, qué se gana, si se puede deshacer, si hacen falta permisos de administrador y si hace falta un punto de restauración. Tiene tres respuestas:</p>
           <ul>
-            <li><strong>El botón que nombra el cambio</strong> (por ejemplo, «Mandar 1,2 GiB a la papelera» o «Abrir Almacenamiento»): se hace, y antes de pasar al siguiente ves el resultado, con números.</li>
+            <li><strong>El botón que nombra el cambio</strong> (por ejemplo, «Mandar 1,2&nbsp;GiB a la papelera» o «Abrir Almacenamiento»): se hace, y antes de pasar al siguiente ves el resultado, con números.</li>
             <li><strong>No tocar nada</strong>: no se toca, y Argilum no te lo vuelve a proponer por su cuenta.</li>
             <li><strong>Ahora no</strong>: se para, y lo que quedaba de ese análisis espera. La próxima vez que analices, te vuelve a proponer lo que siga pendiente. Cerrar la ventana de permiso con la X o con Esc es lo mismo.</li>
           </ul>
@@ -210,7 +210,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <section id="hallazgos" aria-labelledby="t-hallazgos">
           <h2 id="t-hallazgos">Cómo leer un hallazgo</h2>
           <p>Un hallazgo es algo que Argilum cree que merece tu atención. En el informe empieza así:</p>
-          <pre tabindex="0"><code>[AVISO | confianza alta] La tarjeta gráfica usa el controlador básico de Microsoft</code></pre>
+          <pre><code>[AVISO | confianza alta] La tarjeta gráfica usa el controlador básico de Microsoft</code></pre>
           <p><strong>La gravedad</strong> dice cuánto importa, si es cierto:</p>
           <table>
             <thead><tr><th scope="col">Gravedad</th><th scope="col">Significa</th></tr></thead>
@@ -266,9 +266,9 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
             <li><strong>«sin permiso para leerla».</strong> Windows solo deja ver esa carpeta con permisos de administrador, y Argilum no los pide.</li>
             <li><strong>«Protegido por Windows»</strong> (en el análisis de espacio). Es lo que ocupa sitio pero Windows no deja leer sin permisos de administrador, que Argilum no pide: los puntos de restauración, la recuperación de Windows, las carpetas protegidas y los archivos con los que el propio disco se organiza. Si alguna parte se quedó sin tiempo, lo que faltó también se cuenta ahí, y la pantalla lo dice.</li>
             <li><strong>GiB en lugar de GB.</strong> Es la misma cantidad que Windows llama «GB». Argilum usa el nombre exacto para que los números coincidan con los del Explorador de archivos.</li>
-            <li><strong>«Memoria dedicada: al menos 4 GiB».</strong> Windows no informa bien de la memoria de las tarjetas gráficas grandes. Argilum prefiere decir «al menos» que inventar una cifra.</li>
+            <li><strong>«Memoria dedicada: al menos 4&nbsp;GiB».</strong> Windows no informa bien de la memoria de las tarjetas gráficas grandes. Argilum prefiere decir «al menos» que inventar una cifra.</li>
             <li><strong>Los módulos de memoria suman más que la memoria total.</strong> Es normal: Windows no puede usar toda la memoria instalada, porque una parte queda reservada para el propio equipo. Si de un módulo sale solo la capacidad, es que Windows no dice más de él.</li>
-            <li><strong>«Pantalla: 1920 × 1080 a 143 Hz» en un monitor de 144 Hz.</strong> Windows da la frecuencia sin decimales: en el equipo de pruebas, un monitor de 144 Hz aparece como 143. Es la resolución y la frecuencia que usa la pantalla ahora, no la máxima que admite: si tu monitor anuncia más hercios de los que ves ahí, se cambia en la configuración de pantalla de Windows. Si la línea no aparece, es que Windows no dio ese dato.</li>
+            <li><strong>«Pantalla: 1920 × 1080 a 143&nbsp;Hz» en un monitor de 144&nbsp;Hz.</strong> Windows da la frecuencia sin decimales: en el equipo de pruebas, un monitor de 144&nbsp;Hz aparece como 143. Es la resolución y la frecuencia que usa la pantalla ahora, no la máxima que admite: si tu monitor anuncia más hercios de los que ves ahí, se cambia en la configuración de pantalla de Windows. Si la línea no aparece, es que Windows no dio ese dato.</li>
             <li><strong>Programas de inicio.</strong> Argilum lee la marca que Windows pone al desactivar uno, así que solo cuenta los activados y en la lista pone «(desactivado)» detrás de los demás. Esa marca no la documenta Microsoft, y Argilum no ve lo que arranca por otras vías (servicios, tareas programadas, aplicaciones de la Tienda): la lista de Windows puede tener alguno más o alguno menos. Si de alguno no puede saberlo, lo cuenta como que puede arrancar y lo dice.</li>
             <li><strong>La hora está en UTC</strong>, no en tu hora local.</li>
             <li><strong>El uso del procesador es orientativo:</strong> sale de una muestra de un segundo.</li>
@@ -297,7 +297,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
           <h2 id="t-comparar">Comparar dos informes</h2>
           <p>Sirve para ver qué ha cambiado en el equipo entre dos momentos: antes y después de actualizar un controlador, de liberar espacio o, simplemente, de unos meses.</p>
           <ol>
-            <li>Guarda un informe en JSON: en la ventana, haz un diagnóstico, pulsa «Guardar informe» y elige el tipo JSON; o con <code>argilum.exe diagnose --json --output antes.json</code>.</li>
+            <li>Guarda un informe en JSON: en la ventana, haz un diagnóstico, pulsa «Guardar informe» y elige el tipo JSON; o con <code>argilum.exe diagnose <span class="junto">--json</span> <span class="junto">--output</span> antes.json</code>.</li>
             <li>Más adelante, guarda otro igual (<code>despues.json</code>).</li>
             <li>En la ventana, ve a <strong>Comparar</strong>, pestaña <strong>Informes</strong>. Con «Elegir archivo…» elige en <strong>Antes</strong> el más antiguo y en <strong>Después</strong> el más reciente, y pulsa <strong>Comparar</strong>. O ejecuta <code>argilum.exe compare antes.json despues.json</code>.</li>
           </ol>
@@ -322,10 +322,10 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
             <li>Dale los números a Argilum. En la ventana, ve a <strong>Comparar</strong>, pestaña <strong>Medidas</strong>, escribe las pasadas de antes y las de después separadas por espacios (ahí puedes usar coma o punto decimal) y pulsa <strong>Calcular</strong> (o Intro). El resultado dibuja las dos series como puntos sobre una misma escala. Si te faltan pasadas, pulsa <strong>Cambiar las pasadas</strong>: siguen escritas las que pusiste, y solo tienes que añadir las que falten.</li>
           </ol>
           <p>O, en la línea de comandos:</p>
-          <pre tabindex="0"><code>argilum.exe measure --before 58.9 61.2 60.8 61.5 --after 60.1 64.1 63.8 64.4 --discard-first</code></pre>
+          <pre><code>argilum.exe measure <span class="junto">--before</span> 58.9 61.2 60.8 61.5 <span class="junto">--after</span> 60.1 64.1 63.8 64.4 <span class="junto">--discard-first</span></code></pre>
           <p>En la línea de comandos, <strong>escribe los decimales con punto</strong> (<code>61.05</code>, no <code>61,05</code>). Si pones una coma, Argilum lo rechaza y te lo dice: la terminal de Windows cambia los números con coma antes de entregárselos a cualquier programa.</p>
-          <p><code>--discard-first</code> (en la ventana, la opción «Descartar la primera pasada de cada serie») deja fuera la primera pasada de cada serie, que suele salir distinta. Argilum te dirá una de tres cosas: que no hay pasadas suficientes, que <strong>no se distingue una diferencia</strong> (las pasadas varían entre sí tanto como el cambio) o cuál es la diferencia medida. Nunca te dirá por qué, ni si es para bien: no sabe qué has medido.</p>
-          <p>Si además guardas un informe en JSON antes de cada serie y los añades con <code>--reports antes.json despues.json</code>, Argilum comprueba si en el equipo cambió algo más que lo que querías probar. En la ventana no se hace a la vez: compara esos dos informes aparte, en <strong>Comparar</strong>, pestaña <strong>Informes</strong>.</p>
+          <p><code class="junto">--discard-first</code> (en la ventana, la opción «Descartar la primera pasada de cada serie») deja fuera la primera pasada de cada serie, que suele salir distinta. Argilum te dirá una de tres cosas: que no hay pasadas suficientes, que <strong>no se distingue una diferencia</strong> (las pasadas varían entre sí tanto como el cambio) o cuál es la diferencia medida. Nunca te dirá por qué, ni si es para bien: no sabe qué has medido.</p>
+          <p>Si además guardas un informe en JSON antes de cada serie y los añades con <code><span class="junto">--reports</span> antes.json despues.json</code>, Argilum comprueba si en el equipo cambió algo más que lo que querías probar. En la ventana no se hace a la vez: compara esos dos informes aparte, en <strong>Comparar</strong>, pestaña <strong>Informes</strong>.</p>
           <div class="caja">
             <span class="caja-titulo">Haz las cuentas aquí</span>
             <p>En la página <a href="juegos.html">Para quien juega</a> puedes probar las mismas cuentas con tus números, en una pestaña Medidas de ejemplo.</p>
@@ -335,22 +335,29 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <section id="comandos" aria-labelledby="t-comandos">
           <h2 id="t-comandos">Línea de comandos</h2>
           <p>Para quien la prefiera. Desde la carpeta de Argilum:</p>
-          <pre tabindex="0"><code>argilum.exe diagnose                    el diagnóstico
-argilum.exe space                       el análisis de espacio
-argilum.exe games                       la revisión para juegos
-argilum.exe compare ANTES DESPUES       compara dos informes guardados
-argilum.exe measure --before … --after …   hace las cuentas de dos series de medidas
-argilum.exe gui                         abre la ventana</code></pre>
-          <p>Opciones que valen para <code>diagnose</code> y <code>space</code> (y, salvo <code>--json</code>, para <code>games</code>):</p>
+          <div class="tabla-desplazable">
+            <table class="tabla-ordenes">
+              <thead><tr><th scope="col">Orden</th><th scope="col">Qué hace</th></tr></thead>
+              <tbody>
+                <tr><td><code>argilum.exe diagnose</code></td><td>El diagnóstico</td></tr>
+                <tr><td><code>argilum.exe space</code></td><td>El análisis de espacio</td></tr>
+                <tr><td><code>argilum.exe games</code></td><td>La revisión para juegos</td></tr>
+                <tr><td><code>argilum.exe compare ANTES DESPUES</code></td><td>Compara dos informes guardados</td></tr>
+                <tr><td><code>argilum.exe measure <span class="junto">--before</span> … <span class="junto">--after</span> …</code></td><td>Hace las cuentas de dos series de medidas</td></tr>
+                <tr><td><code>argilum.exe gui</code></td><td>Abre la ventana</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Opciones que valen para <code>diagnose</code> y <code>space</code> (y, salvo <code class="junto">--json</code>, para <code>games</code>):</p>
           <div class="tabla-desplazable">
             <table>
               <thead><tr><th scope="col">Opción</th><th scope="col">Qué hace</th></tr></thead>
               <tbody>
-                <tr><td><code>--redact</code></td><td>Oculta los nombres de procesos y programas</td></tr>
-                <tr><td><code>--json</code></td><td>Da el informe en formato para programas</td></tr>
-                <tr><td><code>--output RUTA</code></td><td>Guarda el informe en ese archivo en lugar de mostrarlo</td></tr>
-                <tr><td><code>--overwrite</code></td><td>Con <code>--output</code>, permite sustituir un archivo que ya exista</td></tr>
-                <tr><td><code>--debug</code></td><td>Muestra en la consola el detalle de un error (puede contener rutas con tu nombre: revísalo antes de compartirlo)</td></tr>
+                <tr><td><code class="junto">--redact</code></td><td>Oculta los nombres de procesos y programas</td></tr>
+                <tr><td><code class="junto">--json</code></td><td>Da el informe en formato para programas</td></tr>
+                <tr><td><code class="junto">--output RUTA</code></td><td>Guarda el informe en ese archivo en lugar de mostrarlo</td></tr>
+                <tr><td><code class="junto">--overwrite</code></td><td>Con <code class="junto">--output</code>, permite sustituir un archivo que ya exista</td></tr>
+                <tr><td><code class="junto">--debug</code></td><td>Muestra en la consola el detalle de un error (puede contener rutas con tu nombre: revísalo antes de compartirlo)</td></tr>
               </tbody>
             </table>
           </div>
@@ -359,7 +366,7 @@ argilum.exe gui                         abre la ventana</code></pre>
         <section id="preguntas" aria-labelledby="t-preguntas">
           <h2 id="t-preguntas">Preguntas frecuentes</h2>
           <h3>¿Argilum ha cambiado algo en mi equipo?</h3>
-          <p>Revisar, no. Solo cambia algo si aceptas un arreglo en la <a href="#arreglos">ventana de permiso</a>, y lo anota en su historial: lo ves en la sección <strong>Historial</strong>. Además escribe el informe, solo si pulsas «Guardar informe» o usas <code>--output</code>, en el sitio que tú elijas, y tus ajustes (la pregunta siguiente).</p>
+          <p>Revisar, no. Solo cambia algo si aceptas un arreglo en la <a href="#arreglos">ventana de permiso</a>, y lo anota en su historial: lo ves en la sección <strong>Historial</strong>. Además escribe el informe, solo si pulsas «Guardar informe» o usas <code class="junto">--output</code>, en el sitio que tú elijas, y tus ajustes (la pregunta siguiente).</p>
           <h3 id="guarda-algo">¿Guarda algo por su cuenta?</h3>
           <p>Dos cosas, en tu carpeta de datos locales, <code>%LOCALAPPDATA%\Argilum</code>:</p>
           <ul>
@@ -384,8 +391,8 @@ argilum.exe gui                         abre la ventana</code></pre>
           <h2 id="t-si-falla">Si algo falla</h2>
           <ul>
             <li><strong>La ventana no se abre:</strong> prueba <code>argilum.exe diagnose</code> desde la línea de comandos.</li>
-            <li><strong>Un apartado dice «No se pudo leer»:</strong> el resto del informe vale. Para ver el detalle del error, <code>argilum.exe diagnose --debug</code>.</li>
-            <li><strong>«Error inesperado»:</strong> Argilum no ha cambiado nada. Vuelve a intentarlo; si se repite, el detalle que da <code>--debug</code> es lo que hay que enseñar a quien te ayude, después de revisar que no lleve tu nombre de usuario.</li>
+            <li><strong>Un apartado dice «No se pudo leer»:</strong> el resto del informe vale. Para ver el detalle del error, <code>argilum.exe diagnose <span class="junto">--debug</span></code>.</li>
+            <li><strong>«Error inesperado»:</strong> Argilum no ha cambiado nada. Vuelve a intentarlo; si se repite, el detalle que da <code class="junto">--debug</code> es lo que hay que enseñar a quien te ayude, después de revisar que no lleve tu nombre de usuario.</li>
           </ul>
         </section>
       </article>
