@@ -153,6 +153,17 @@ const ok = (bien, que, dato) => { if (!bien) fallos++; console.log(`${bien ? 'OK
       const horas = (Date.parse(g.replace(' ', 'T') + 'Z') - Date.parse(a.replace(' ', 'T') + 'Z')) / 3600e3;
       ok(horas > 0 && horas < 24, 'el último arranque es de hace menos de 1 día, como dice', [g, a]);
     }),
+    caso('cuentas del espacio', grande, async (p) => {
+      await p.goto(B);
+      const mal = await p.evaluate(() => {
+        const S = window.ARGILUM_EJEMPLO.space;
+        const suma = (l) => l.reduce((a, x) => a + x.gib, 0);
+        const r = S.parts.filter((x) => x.folders.length).flatMap((x) => [[x.label, x.gib, suma(x.folders)], [x.label, x.gib, suma(x.foldersHidden)]]);
+        r.push(['las partes', S.usedGib, suma(S.parts)]);
+        return r.filter(([, a, z]) => Math.abs(a - z) > 0.2);
+      });
+      ok(!mal.length, 'el detalle suma lo que dice cada parte', mal);
+    }),
     caso('móvil pequeño', { ...movil, viewport: { width: 320, height: 568 } }, async (p) => {
       await p.goto(B);
       const a = await p.evaluate(() => document.querySelector('.menu-boton').getBoundingClientRect().width);
