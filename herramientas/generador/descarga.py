@@ -52,7 +52,7 @@ cuerpo = r'''
             <dt>Instalación</dt><dd>No hace falta<small>Es una carpeta: la descomprimes y abres ArgilumApp.exe con doble clic.</small></dd>
             <dt>Permisos</dt><dd>Tu usuario normal<small>No pide permisos de administrador.</small></dd>
             <dt>Internet</dt><dd>No lo usa</dd>
-            <dt>Tamaño</dt><dd>Unos 27 MB el archivo .zip<small>Unos 64 MB una vez descomprimido.</small></dd>
+            <dt>Tamaño</dt><dd>Unos 27 MB el archivo .zip<small>Unos 62 MB una vez descomprimido.</small></dd>
             <dt>Para quitarlo</dt><dd>Borra su carpeta<small>Quedan tus ajustes y el historial: abajo, en «¿Cómo lo desinstalo?», tienes dónde están.</small></dd>
           </dl>
           <div class="mientras">

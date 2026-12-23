@@ -438,9 +438,9 @@
       return `<div class="${clase}" ${rol}>${titulo('Temporales antiguos a la papelera')}
         <p class="ap-dialogo-porque">Por qué: ${esc(d.porque)}</p>
         ${htmlFilasPermiso([
-          ['Qué va a cambiar', `${archivos(A1.archivos)} de tu carpeta de temporales sin modificar desde hace más de 7 días pasan a la papelera de Windows. Los que estén en uso se saltan. No cambia nada más.`],
+          ['Qué va a cambiar', `${archivos(A1.archivos)} de tu carpeta de temporales que llevan más de 7 días en el equipo sin modificarse pasan a la papelera de Windows. Los que estén en uso se saltan. Cuentan también los antiguos que hayas llevado allí hace poco. Argilum no cambia nada más. Si la papelera se llena, Windows puede quitar de ella lo más antiguo: restaura antes lo que quieras conservar.`],
           ['Qué se gana', `Los temporales antiguos bajan ${total}. El espacio libre del disco no cambia hasta que vacíes la papelera.`],
-          ['Si se puede deshacer', 'Sí. Hasta que vacíes la papelera, puedes restaurar cualquiera desde ella.'],
+          ['Si se puede deshacer', 'Sí, mientras sigan en la papelera. Con el Sensor de almacenamiento encendido, Windows quita por su cuenta lo que lleva tiempo en ella (por defecto, 30 días).'],
           ['Permisos de administrador', 'No hacen falta.'],
           ['Punto de restauración', 'No hace falta: no toca Windows, solo tu carpeta de temporales.']
         ])}
