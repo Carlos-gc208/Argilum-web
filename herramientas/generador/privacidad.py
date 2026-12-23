@@ -1,5 +1,9 @@
 import sys; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
-from plantilla import pagina
+from plantilla import pagina, CONTACTO
+
+# Solo si la web da una dirección a la que escribir (CONTACTO en plantilla.py).
+escribes = f'''            <li><strong>Si escribes a {CONTACTO[1]},</strong> tu dirección y tu mensaje se usan solo para contestarte. Puedes pedir que se borren cuando quieras.</li>
+''' if CONTACTO else ''
 
 SECCIONES = [
     ('en-una-frase', 'En una frase'),
@@ -173,15 +177,14 @@ INDICE
             <li><strong>No carga nada de otros sitios:</strong> ni letras, ni vídeos, ni programas de terceros. Todo sale de argilum.com.</li>
             <li><strong>Solo recuerda una cosa en tu navegador</strong>, si eliges el tema claro o el oscuro: esa palabra, con el nombre <code>argilum-tema</code>. Si vuelves a Automático, se borra.</li>
             <li><strong>La ventana de ejemplo funciona dentro de la página.</strong> No lee nada de tu ordenador, y lo que hagas en ella (el historial de ejemplo, las pasadas que escribas) se olvida al recargar o cerrar la página.</li>
-            <li><strong>Si escribes a hola@argilum.com,</strong> tu dirección y tu mensaje se usan solo para contestarte. Puedes pedir que se borren cuando quieras.</li>
-            <li><strong>Dónde está alojada:</strong> en GitHub Pages, un servicio de GitHub. Como hace cualquier servidor web, GitHub registra la dirección IP de quien visita la web, por seguridad, aunque no tenga cuenta en GitHub. Lo explican <a href="https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages">su página sobre GitHub Pages</a> y su <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>.</li>
+ESCRIBES            <li><strong>Dónde está alojada:</strong> en GitHub Pages, un servicio de GitHub. Como hace cualquier servidor web, GitHub registra la dirección IP de quien visita la web, por seguridad, aunque no tenga cuenta en GitHub. Lo explican <a href="https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages">su página sobre GitHub Pages</a> y su <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>.</li>
           </ul>
         </section>
       </article>
     </div>
   </div>
   </section>
-'''.replace('INDICE', indice)
+'''.replace('INDICE', indice).replace('ESCRIBES', escribes)
 
 pagina('privacidad.html', 'Privacidad: qué lee Argilum de tu PC y qué no · Argilum',
        'Qué lee Argilum de tu equipo, qué no lee nunca y a dónde va la información: a ninguna parte. No usa internet ni tiene estadísticas de uso.',

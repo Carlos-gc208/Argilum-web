@@ -27,7 +27,7 @@ AYUDA = [
 # Quién hace Argilum y cómo escribirle. Con None, la web no dice nada.
 AUTOR = 'Carlos González'
 MOTIVO = 'Quiero ayudar a que tu PC vaya mejor sin vender humo, tanto si sabes de ordenadores como si no.'
-CONTACTO = ('mailto:hola@argilum.com', 'hola@argilum.com')  # (dirección del enlace, texto)
+CONTACTO = None  # o (dirección del enlace, texto): ('mailto:NOMBRE@argilum.com', 'NOMBRE@argilum.com')
 
 
 def muestra_hallazgo(corta=False):
