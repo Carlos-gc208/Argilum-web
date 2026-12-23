@@ -109,7 +109,7 @@ cuerpo = r'''
           <p class="traduce-rotulo">El dato</p>
           <p class="traduce-cifra">10 %<span>libre en C:</span></p>
           <div class="traduce-barra" aria-hidden="true"><i></i></div>
-          <p class="traduce-detalle">Ocupados 401,4 de 446,1 GB. Quedan 44,7.</p>
+          <p class="traduce-detalle">Ocupados 401,4 de 446,1 GiB, que es lo que Windows llama GB.</p>
         </div>
         <div class="traduce-explica aparece">
           <p class="traduce-rotulo">Lo que te dice Argilum</p>

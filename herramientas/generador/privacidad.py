@@ -157,7 +157,7 @@ INDICE
           <h2 id="t-comprobarlo">Cómo comprobarlo tú</h2>
           <p>No hace falta que te fíes de esta página. Con el programa delante, y con lo que trae Windows, puedes mirarlo:</p>
           <ol class="comprueba">
-            <li><strong>Que no usa internet</strong>Abre el Monitor de recursos (búscalo en el menú Inicio) y entra en Red. Pulsa «Revisar mi PC» en Argilum: ArgilumApp.exe no aparece en la lista. O más fácil: desconecta internet y pruébalo. Funciona igual.</li>
+            <li><strong>Que no usa internet</strong>Abre el Monitor de recursos (búscalo en el menú Inicio) y entra en Red. Pulsa «Revisar mi PC» en Argilum: ArgilumApp.exe no aparece en la lista. Con internet desconectado, además, funciona igual.</li>
             <li><strong>Que el informe no lleva tu nombre</strong>Guárdalo, ábrelo con el Bloc de notas, pulsa <span class="junto">Ctrl + F</span> y busca tu nombre de usuario. Es texto normal: lo que ves es todo lo que hay.</li>
             <li><strong>Que solo guarda lo que dice</strong>Entra en <code>%LOCALAPPDATA%\Argilum</code>. Ahí están tus ajustes y el historial, y los dos se leen con el Bloc de notas.</li>
             <li><strong>Que el archivo es el original</strong>El día que se publique, la <a href="descarga.html">página de descarga</a> llevará su huella y cómo compararla.</li>

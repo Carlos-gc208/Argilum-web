@@ -119,7 +119,7 @@ ayuda('pc-lento.html', 'Mi PC con Windows va lento: qué mirar, paso a paso · A
       'ventana-diagnostico', [MS_LENTO])
 
 ayuda('disco-lleno.html', 'Disco C: lleno en Windows: qué ocupa espacio y qué quitar · Argilum',
-      'Cómo ver qué ocupa espacio en el disco C: de Windows y qué puedes quitar sin riesgo: papelera, descargas, temporales y programas. Y lo que no conviene borrar.',
+      'Cómo ver qué ocupa espacio en el disco C: de Windows y qué quitar primero: papelera, descargas, temporales y programas. Y lo que no conviene borrar.',
       'El disco está lleno: qué quitar y qué no',
       'Primero mira qué ocupa. Después quita lo que seguro que sobra. Todo se puede hacer con lo que ya trae Windows.',
       'Vacía la papelera, revisa Descargas y usa las Recomendaciones de limpieza de Windows. No borres a mano nada de la carpeta Windows.',
@@ -170,7 +170,7 @@ ayuda('programas-inicio.html', 'El PC tarda en encender: quitar programas del in
 # La entrada a la ayuda: ¿qué te pasa?
 puertas = [
     ('pc-lento.html', 'Va lento', 'Siete cosas que mirar, de la más rápida a la más cara.', 'Qué mirar primero'),
-    ('disco-lleno.html', 'No le queda espacio', 'Qué ocupa el disco, qué quitar sin riesgo y qué no tocar.', 'Qué quitar y qué no'),
+    ('disco-lleno.html', 'No le queda espacio', 'Qué ocupa el disco, qué quitar primero y qué no tocar.', 'Qué quitar y qué no'),
     ('programas-inicio.html', 'Tarda en encender', 'Los programas que se abren solos con Windows y cómo pararlos.', 'Quitar programas del inicio'),
 ]
 tarjetas = '\n'.join(f'      <li><h2>{t}</h2><p>{d}</p><a href="{a}">{e}</a></li>' for a, t, d, e in puertas)

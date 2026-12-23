@@ -31,14 +31,13 @@ CONTACTO = ('mailto:hola@argilum.com', 'hola@argilum.com')  # (dirección del en
 
 def muestra_hallazgo(corta=False):
     """El primer hallazgo del equipo de ejemplo, como sale en la ventana. «corta», para la portada: sin
-    la línea de comandos y con las unidades como las escribe Windows (GB)."""
+    la línea de comandos."""
     texto = (RAIZ / 'assets/ejemplo.js').read_text(encoding='utf-8')
     f = json.loads(texto[texto.index('window.ARGILUM_EJEMPLO = ') + 25:].rstrip().rstrip(';'))['diag']['findings'][0]
     e = lambda t: _html.escape(t, quote=False)
     hacer, comprobar = f['todo'], f'<p>{e(f["check"])}</p><p class="ap-datos">Datos: {e("; ".join(f["evidence"]))}</p>'
     if corta:
         hacer = hacer.replace(' (la sección Espacio de la ventana, o el comando argilum space)', '')
-        comprobar = comprobar.replace('GiB', 'GB')
     return f'''<div class="ap ap--suelta" data-muestra-hallazgo><div class="ap-lista"><div class="ap-fila ap-hallazgo ap-hallazgo--aviso">
             <div class="ap-fila-boton" style="cursor:default;flex-wrap:wrap;row-gap:8px"><span class="ap-chip tono-aviso">{e(f["label"])}</span><span class="ap-fila-titulo">{e(f["title"])}</span><span class="ap-confianza">{e(f["confidence"])}</span></div>
             <div class="ap-detalle" style="padding-left:16px">
@@ -155,7 +154,7 @@ def pie(actual, base):
           </ul>
         </div>
         <div>
-          <p class="pie-titulo">Ayuda con tu PC</p>
+          <p class="pie-titulo"><a href="{enlace(AYUDA_INICIO, base)}"{actual_attr(AYUDA_INICIO, actual) if actual == AYUDA_INICIO else ""}>Ayuda con tu PC</a></p>
           <ul>
 {ayuda}
           </ul>
