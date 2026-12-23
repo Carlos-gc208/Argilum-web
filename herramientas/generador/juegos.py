@@ -10,7 +10,7 @@ cuerpo = r'''
         <p>La revisión para juegos reúne lo que ya ve el diagnóstico y te dice qué puede influir al jugar. No promete más rendimiento ni cambia ningún ajuste. Y para saber si un cambio se nota de verdad, te ayuda a no engañarte.</p>
       </header>
       <div class="dos-columnas">
-        <div class="aparece">
+        <div class="aparece columna-fija">
           <div class="bloque-juegos">
             <h2 class="subtitulo">Lo que comprueba</h2>
             <ul class="lista">
@@ -54,6 +54,6 @@ cuerpo = r'''
   </section>
 '''
 
-pagina('juegos.html', 'Para quien juega · Argilum',
+pagina('juegos.html', 'Revisar el PC para juegos, sin promesas de más FPS · Argilum',
        'La revisión para juegos de Argilum: qué comprueba, qué no puede saber y cómo comprobar con tus propias medidas si un cambio se nota de verdad.',
        cuerpo, scripts=('assets/ejemplo.js', 'assets/ventana.js'))

@@ -4,7 +4,7 @@ const axe = fs.readFileSync('/tmp/axe/node_modules/axe-core/axe.min.js', 'utf8')
 const [,, tema = 'claro'] = process.argv;
 (async () => {
   const b = await chromium.launch();
-  for (const pagina of ['index.html', 'que-hace.html', 'arreglos.html', 'privacidad.html', 'juegos.html', 'guia.html', 'descarga.html', 'novedades.html', '404.html']) {
+  for (const pagina of ['index.html', 'que-hace.html', 'arreglos.html', 'privacidad.html', 'juegos.html', 'guia.html', 'descarga.html', 'novedades.html', 'ayuda.html', 'pc-lento.html', 'disco-lleno.html', 'programas-inicio.html', '404.html']) {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: tema === 'oscuro' ? 'dark' : 'light' });
     const p = await ctx.newPage();
     await p.goto('http://127.0.0.1:8123/' + pagina, { waitUntil: 'networkidle' });

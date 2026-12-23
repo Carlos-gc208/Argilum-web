@@ -438,9 +438,9 @@
       return `<div class="${clase}" ${rol}>${titulo('Temporales antiguos a la papelera')}
         <p class="ap-dialogo-porque">Por qué: ${esc(d.porque)}</p>
         ${htmlFilasPermiso([
-          ['Qué va a cambiar', `${archivos(A1.archivos)} de tu carpeta de temporales sin modificar desde hace más de 7 días pasan a la papelera de Windows. Los que estén en uso se saltan. No cambia nada más.`],
+          ['Qué va a cambiar', `${archivos(A1.archivos)} de tu carpeta de temporales que llevan más de 7 días en el equipo sin modificarse pasan a la papelera de Windows. Los que estén en uso se saltan. Cuentan también los antiguos que hayas llevado allí hace poco. Argilum no cambia nada más. Si la papelera se llena, Windows puede quitar de ella lo más antiguo: restaura antes lo que quieras conservar.`],
           ['Qué se gana', `Los temporales antiguos bajan ${total}. El espacio libre del disco no cambia hasta que vacíes la papelera.`],
-          ['Si se puede deshacer', 'Sí. Hasta que vacíes la papelera, puedes restaurar cualquiera desde ella.'],
+          ['Si se puede deshacer', 'Sí, mientras sigan en la papelera. Con el Sensor de almacenamiento encendido, Windows quita por su cuenta lo que lleva tiempo en ella (por defecto, 30 días).'],
           ['Permisos de administrador', 'No hacen falta.'],
           ['Punto de restauración', 'No hace falta: no toca Windows, solo tu carpeta de temporales.']
         ])}
@@ -707,7 +707,8 @@
       estadoPagina: {},
       comparar: { pestana: 'informes', antes: false, despues: false, hecho: false, informe: false },
       medidas: nuevasMedidas(),
-      dialogo: null
+      dialogo: null,
+      nota: null
     };
     const P_ID = nuevoId('ap');
 
@@ -790,6 +791,7 @@
       moverMarca(true);
       pintar({ entra: cambia, enfocar: opciones.enfocar });
       if (cambia) scroll.scrollTop = 0;
+      colocarNota();
     }
 
     function pintar(op = {}) {
@@ -1013,13 +1015,15 @@
         decirEnPagina(T.ocupado);
         return;
       }
+      quitarNota();
       st.ocupado = que;
       st.cancelar = false;
       st.progreso = '';
       delete st.estadoPagina[st.pagina];
       const oculto = st.ocultar;
       const inicio = performance.now();
-      pintar();
+      // El botón pulsado desaparece al pintar: el foco pasa al título, para que el teclado siga dentro de la ventana.
+      pintar({ enfocar: pagina.contains(document.activeElement) });
       anunciar(que === 'espacio' ? 'Midiendo qué ocupa la unidad de Windows.' : 'Analizando tu equipo.');
       if (que === 'diag') {
         await espera(2600);
@@ -1064,28 +1068,51 @@
       }
       const v = que === 'diag' ? E.diag.verdict.title : E.space.verdict.title;
       anunciar(`${que === 'diag' ? 'Diagnóstico terminado' : 'Análisis de espacio terminado'}: ${v}.`);
-      if (!st.soloMirar) setTimeout(() => !st.soloMirar && proponer(que === 'diag' ? E.diag.findings : (oculto ? E.space.findingsHidden : E.space.findings)), 500);
+      if (!st.soloMirar) avisarArreglos(que, que === 'diag' ? E.diag.findings : (oculto ? E.space.findingsHidden : E.space.findings));
     }
 
     /* La cadena de arreglos: uno detrás de otro, empezando por el más importante. */
-    function proponer(hallazgos, todos) {
-      if (st.dialogo) return;
+    function pendientes(hallazgos) {
       const vistos = new Set();
       const cola = [];
       hallazgos.forEach((f) => {
         if (!f.fix || vistos.has(f.fix) || !ARREGLOS[f.fix]) return;
         vistos.add(f.fix);
-        if (!todos && Historial.rechazado(f.fix)) return;
+        if (Historial.rechazado(f.fix)) return;
         cola.push({ clave: f.fix, porque: f.title });
       });
+      return cola;
+    }
+    /* En el programa, la ventana de permiso sale sola al acabar el análisis. En la web, tapaba el
+       resultado antes de poder leerlo: aquí lo dice una nota al pie y se abre al pulsarla. */
+    function avisarArreglos(que, hallazgos) {
+      quitarNota();
+      const cola = pendientes(hallazgos);
       if (!cola.length) return;
-      abrirDialogo(cola);
+      st.nota = { que, cola };
+      const nota = document.createElement('div');
+      nota.className = 'ap-nota-web';
+      nota.dataset.nota = '';
+      nota.innerHTML = `<p>En tu equipo, ahora Argilum te propondría ${cola.length === 1 ? 'un arreglo' : `${cola.length} arreglos, uno a uno`}, y no haría nada sin tu permiso.</p>
+        <button type="button" class="ap-boton" data-accion="ver-permiso">Ver cómo te lo pide</button>`;
+      contenido.appendChild(nota);
+      colocarNota();
+    }
+    // Solo acompaña al resultado del que habla.
+    function colocarNota() {
+      const nota = ap.querySelector('[data-nota]');
+      if (nota) nota.hidden = !(st.nota.que === 'espacio' ? st.pagina === 'espacio' : st.pagina === 'diagnostico' || st.pagina === 'juegos');
+    }
+    function quitarNota() {
+      const nota = ap.querySelector('[data-nota]');
+      if (nota) nota.remove();
+      st.nota = null;
     }
     let focoAntes = null;
-    function abrirDialogo(cola) {
+    function abrirDialogo(cola, pulsado) {
       focoAntes = document.activeElement;
       // Si se está usando otra parte de la página, la ventana de permiso sale sin quitarle el foco.
-      const enOtraParte = focoAntes && focoAntes !== document.body && !ap.contains(focoAntes);
+      const enOtraParte = !pulsado && focoAntes && focoAntes !== document.body && !ap.contains(focoAntes);
       st.dialogo = { cola, i: 0, fase: 'pregunta', clave: cola[0].clave, porque: cola[0].porque };
       const capa = document.createElement('div');
       capa.className = 'ap-capa';
@@ -1206,6 +1233,7 @@
           break;
         case 'solo-mirar':
           st.soloMirar = !st.soloMirar;
+          if (st.soloMirar) quitarNota();
           b.setAttribute('aria-checked', String(st.soloMirar));
           break;
         case 'hallazgo': {
@@ -1256,8 +1284,14 @@
           if (!st.ocupado) analizar('espacio');
           else if (st.ocupado !== 'espacio') decirEnPagina(T.ocupado, 'espacio');
           break;
+        case 'ver-permiso': {
+          const cola = st.nota.cola.filter((x) => !Historial.rechazado(x.clave));
+          quitarNota();
+          if (cola.length) abrirDialogo(cola, true);
+          break;
+        }
         case 'ver-arreglo':
-          abrirDialogo([{ clave: b.dataset.clave, porque: b.dataset.porque }]);
+          abrirDialogo([{ clave: b.dataset.clave, porque: b.dataset.porque }], true);
           break;
         case 'pestana':
           if (st.comparar.pestana !== b.dataset.pestana) {
@@ -1328,11 +1362,25 @@
     });
 
     /* Teclado */
+    function cerrarConEscape(ev) {
+      ev.preventDefault();
+      if (st.dialogo.fase === 'pregunta') accionDialogo('p-ahora-no');
+      else if (st.dialogo.fase === 'abierto') siguiente();
+    }
+    // Con el permiso abierto y el foco en ningún sitio (tras pulsar en el fondo), Escape también lo cierra.
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && st.dialogo && document.activeElement === document.body) cerrarConEscape(ev);
+    });
     ap.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape' && st.dialogo) {
-        ev.preventDefault();
-        if (['pregunta'].includes(st.dialogo.fase)) accionDialogo('p-ahora-no');
-        else if (st.dialogo.fase === 'abierto') siguiente();
+      if (ev.key === 'Escape' && st.dialogo) { cerrarConEscape(ev); return; }
+      if (ev.key === 'Tab' && st.dialogo) {
+        // Mientras se pide permiso, el tabulador da la vuelta dentro de la ventana de permiso.
+        const botones = Array.from(ap.querySelectorAll('[data-capa] button:not([disabled])'));
+        const i = botones.indexOf(document.activeElement);
+        if (botones.length && (ev.shiftKey ? i <= 0 : i === botones.length - 1)) {
+          ev.preventDefault();
+          botones[ev.shiftKey ? botones.length - 1 : 0].focus();
+        }
         return;
       }
       if (ev.key === 'Escape' && estrecha() && !plegada()) { st.plegadaElegida = null; aplicarPlegado(); ap.querySelector('.ap-plegar').focus(); return; }
@@ -1597,26 +1645,6 @@
     pintar(false);
   }
 
-  /* 13. Muestra de un hallazgo, abierta, igual que en la ventana -------- */
-  function crearMuestra(raiz) {
-    const f = E.diag.findings[0];
-    raiz.innerHTML = `<div class="ap-lista"><div class="ap-fila ap-hallazgo ap-hallazgo--${TONO[f.chip]}">
-      <div class="ap-fila-boton" style="cursor:default;flex-wrap:wrap;row-gap:8px">
-        <span class="ap-chip tono-${TONO[f.chip]}">${esc(f.label)}</span>
-        <span class="ap-fila-titulo">${esc(f.title)}</span>
-        <span class="ap-confianza">${esc(f.confidence)}</span>
-      </div>
-      <div class="ap-detalle" style="padding-left:16px">
-        <div class="ap-que-hacer"><span class="ap-etiqueta">Qué hacer</span><p>${esc(f.todo)}</p></div>
-        <div class="ap-detalle-columnas">
-          <div><span class="ap-etiqueta">Qué significa</span><p>${esc(f.meaning)}</p></div>
-          <div><span class="ap-etiqueta">Por qué importa</span><p>${esc(f.impact)}</p></div>
-        </div>
-        <div class="ap-secundario"><span class="ap-etiqueta">Cómo comprobarlo</span><p>${esc(f.check)}</p><p class="ap-datos">Datos: ${esc(f.evidence.join('; '))}</p></div>
-      </div>
-    </div></div>`;
-  }
-
   /* 14. Arranque ----------------------------------------------------------- */
   function arrancar() {
     let ventana = null;
@@ -1626,7 +1654,6 @@
     document.querySelectorAll('[data-mini-historial]').forEach(crearMiniHistorial);
     document.querySelectorAll('[data-demo-ocultar]').forEach(crearDemoOcultar);
     document.querySelectorAll('[data-calculadora]').forEach(crearCalculadora);
-    document.querySelectorAll('[data-muestra-hallazgo]').forEach(crearMuestra);
     // Enlaces "Verlo en la ventana": abren esa sección y suben hasta la ventana.
     document.addEventListener('click', (ev) => {
       const a = ev.target.closest('[data-abrir-ventana]');

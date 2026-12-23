@@ -25,7 +25,7 @@ cuerpo = r'''
     <header class="pagina-cabeza">
       <p class="antetitulo">Guía de uso</p>
       <h1>Cómo se usa Argilum</h1>
-      <p>Todo lo que hace la ventana, explicado para quien usa el programa, no para quien lo programa. Es el manual de Argilum, adaptado a la web.</p>
+      <p>El manual del programa. No hace falta leerlo entero: ve a lo que te interese.</p>
       <p class="fecha">Para la versión 0.1.0, que todavía no se ha publicado.</p>
     </header>
 
@@ -37,7 +37,7 @@ INDICE
         </ol>
       </nav>
 
-      <article class="prosa">
+      <article class="prosa" data-plegable>
         <section id="que-es" aria-labelledby="t-que-es">
           <h2 id="t-que-es">Qué es y qué no hace</h2>
           <p>Argilum mira tu equipo y te explica lo que ve: cuánta memoria y espacio tienes, cómo están los discos, qué versión de Windows usas y si hay algo que merezca tu atención.</p>
@@ -57,14 +57,13 @@ INDICE
             <li><strong>ArgilumApp.exe</strong>: la ventana. Es el que usarás normalmente.</li>
             <li><strong>argilum.exe</strong>: lo mismo desde la <a href="#comandos">línea de comandos</a>.</li>
           </ul>
-          <p>No hace falta instalar nada: se abre con doble clic. Los programas todavía no están firmados, así que es posible que Windows o tu antivirus te pidan confirmación la primera vez. En la <a href="descarga.html">página de descarga</a> se explica qué pulsar.</p>
+          <p>No hace falta instalar nada: se abre con doble clic. La versión de pruebas todavía no lleva firma digital, así que Windows o tu antivirus pueden avisar la primera vez. El día que se publique, la <a href="descarga.html">página de descarga</a> dirá qué verás.</p>
           <p>Para quitarlo, borra la carpeta de Argilum. Borra también la carpeta <code>%LOCALAPPDATA%\Argilum</code>, si existe: ahí guarda tus ajustes y el historial de los arreglos (lo explica la pregunta <a href="#guarda-algo">¿Guarda algo por su cuenta?</a>).</p>
         </section>
 
         <section id="la-ventana" aria-labelledby="t-la-ventana">
           <h2 id="t-la-ventana">La ventana</h2>
-          <p>A la izquierda están las secciones: <strong>Inicio</strong>, <strong>Diagnóstico</strong>, <strong>Espacio</strong>, <strong>Juegos</strong>, <strong>Comparar</strong>, <strong>Historial</strong> y, abajo, <strong>Ajustes</strong>. Se abre en Inicio, que tiene las tres acciones (con la ventana grande, van una al lado de otra). El botón de tres rayas, arriba a la izquierda, pliega la barra para dejar solo los iconos (al pasar el ratón por uno, sale su nombre); púlsalo otra vez para desplegarla. También funciona con el teclado (Tab hasta él y Espacio). Argilum se abre siempre con la barra desplegada.</p>
-          <p>En Windows 11 no hay barra de título de otro color: los botones de <strong>minimizar</strong>, <strong>maximizar</strong> y <strong>cerrar</strong> están arriba a la derecha, dentro de la propia ventana, y funcionan como los de cualquier ventana de Windows 11 (al dejar el ratón sobre el de maximizar salen los diseños para colocar la ventana en la pantalla). La franja de arriba, también el logo y el nombre, sirve para arrastrar la ventana, y con doble clic la maximiza o la devuelve a su tamaño. El clic derecho en esa franja, o Alt+Espacio, abre el menú de la ventana: <strong>Restaurar</strong>, <strong>Minimizar</strong>, <strong>Maximizar</strong> y <strong>Cerrar</strong>. En Windows 10, la ventana tiene la barra de título de siempre.</p>
+          <p>A la izquierda están las secciones: <strong>Inicio</strong>, <strong>Diagnóstico</strong>, <strong>Espacio</strong>, <strong>Juegos</strong>, <strong>Comparar</strong>, <strong>Historial</strong> y, abajo, <strong>Ajustes</strong>. Se abre en Inicio, que tiene las tres acciones. El botón de tres rayas, arriba a la izquierda, pliega la barra para dejar solo los iconos.</p>
           <p>Las acciones de Inicio son:</p>
           <div class="tabla-desplazable">
             <table>
@@ -91,8 +90,6 @@ INDICE
             <li>Para repetir un análisis, pulsa <strong>Analizar otra vez</strong>. Solo hay un análisis a la vez: si hay otro en marcha, la ventana te lo dice.</li>
             <li>El análisis de espacio tiene <strong>Cancelar</strong>. Si cancelas, sigue a la vista el resultado anterior. El diagnóstico es tan corto que no hace falta cancelarlo.</li>
             <li>Al guardar, elige el tipo <strong>JSON</strong> (o escribe un nombre que termine en <code>.json</code>) para guardar el informe en un formato para programas, el que sirve para comparar. Windows te pregunta antes de sustituir un archivo que ya exista.</li>
-            <li>El menú del botón derecho en los campos de texto (copiar, pegar…) está en español.</li>
-            <li>La ventana se mueve con suavidad, como Windows 11: los hallazgos se despliegan deslizando, las pantallas entran con un movimiento corto y la rueda del ratón desliza en lugar de saltar. Nada hace esperar: puedes pulsar otra cosa mientras algo se mueve. Si Windows tiene apagados los efectos de la interfaz, la ventana no se mueve.</li>
           </ul>
           <div class="caja">
             <span class="caja-titulo">Pruébala antes de descargarla</span>
@@ -110,7 +107,7 @@ INDICE
           </ul>
           <p>Ningún botón es el de por defecto: pulsar Intro no hace el arreglo. Lo que hay en la lista, de momento:</p>
           <ul>
-            <li><strong>Temporales antiguos a la papelera.</strong> Los archivos de tu carpeta de temporales que llevan más de 7 días sin cambiar pasan a la papelera de Windows; los que estén en uso se saltan. Primero Argilum mide cuántos son (unos segundos, sin cambiar nada) y luego te pregunta. Mientras trabaja ves cuántos lleva y puedes pulsar <strong>Parar</strong>: lo movido se queda en la papelera y el resto, sin tocar. <strong>El espacio libre no cambia hasta que vacías la papelera</strong>, y Argilum no la vacía nunca: eso lo decides tú. Para deshacerlo, abre la papelera (el resultado tiene un botón) y restaura lo que quieras.</li>
+            <li><strong>Temporales antiguos a la papelera.</strong> Los archivos de tu carpeta de temporales que llevan más de 7 días sin cambiar pasan a la papelera de Windows; los que estén en uso se saltan. También cuentan los archivos antiguos que hayas llevado tú a esa carpeta hace poco: Argilum no puede distinguirlos, así que saca antes lo que quieras conservar. Primero Argilum mide cuántos son (unos segundos, sin cambiar nada) y luego te pregunta. Mientras trabaja ves cuántos lleva y puedes pulsar <strong>Parar</strong>: lo movido se queda en la papelera y el resto, sin tocar. <strong>El espacio libre no cambia hasta que vacías la papelera</strong>, y Argilum no la vacía nunca: eso lo decides tú. Windows sí puede quitar de ella lo más antiguo: si se llena o, con el Sensor de almacenamiento encendido, lo que lleva tiempo (por defecto, 30 días). Restaura antes lo que quieras conservar. Para deshacerlo, abre la papelera (el resultado tiene un botón) y restaura lo que quieras.</li>
             <li><strong>Abrir la herramienta de Windows adecuada.</strong> Recomendaciones de limpieza, Almacenamiento, Aplicaciones instaladas o Aplicaciones de inicio de la Configuración de Windows, o la carpeta Descargas. Abrirla no cambia nada: lo que hagas allí lo decides tú, con Windows. Con poco espacio en la unidad de Windows (normalmente C:) se abre <strong>Recomendaciones de limpieza</strong>, que solo enseña lo que puedes liberar en esa unidad; si el poco espacio es en otra unidad, Almacenamiento, que enseña todas. Para ver qué ocupa C:, usa también <strong>Ver qué ocupa el disco</strong>.</li>
           </ul>
           <p>Cada hallazgo con arreglo tiene además el botón <strong>Ver el arreglo</strong>, que abre la misma ventana de permiso cuando quieras (también después de «Ahora no»). Si prefieres que Argilum no te proponga nada, activa <strong>Solo mirar</strong> en Ajustes: no sale ninguna ventana de permiso, los hallazgos no tienen ese botón y revisar sigue igual. Viene apagado.</p>
@@ -206,7 +203,7 @@ INDICE
             <li>Haz el análisis (o, si ya lo tenías, pulsa <strong>Analizar otra vez</strong>): el interruptor se aplica al empezar cada análisis, no al que ya está hecho.</li>
             <li>Guarda o copia ese informe.</li>
           </ol>
-          <p>Los nombres se sustituyen por «Programa 1», «Programa 2»… y las cifras se mantienen. No se ocultan el modelo del procesador, de la tarjeta gráfica ni de los discos. El detalle completo está en la página de <a href="privacidad.html">privacidad</a>.</p>
+          <p>Los programas salen como «Programa 1», «Programa 2»…; los procesos, como «proceso oculto». Las cifras se mantienen. No se ocultan el modelo del procesador, de la tarjeta gráfica ni de los discos. El detalle completo está en la página de <a href="privacidad.html">privacidad</a>.</p>
         </section>
 
         <section id="juegos" aria-labelledby="t-juegos">
@@ -322,6 +319,6 @@ INDICE
   </div>
 '''.replace('INDICE', indice)
 
-pagina('guia.html', 'Guía de uso · Argilum',
+pagina('guia.html', 'Guía de uso de Argilum, paso a paso',
        'Cómo se usa Argilum: la ventana, los arreglos con tu permiso, el historial, cómo leer un hallazgo, qué comprueba, comparar informes y medidas, y la línea de comandos.',
        cuerpo, actual='guia.html')

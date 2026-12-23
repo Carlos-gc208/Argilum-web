@@ -314,6 +314,52 @@
   }
   vigilar(Array.from(document.querySelectorAll('.indice a[href^="#"]')));
 
+  /* Guía y Privacidad en el móvil: cada apartado se pliega bajo su título, menos el primero. Un enlace,
+     la búsqueda del navegador («hidden=until-found») o la impresión lo abren solos. */
+  const plegable = document.querySelector('[data-plegable]');
+  if (plegable && window.matchMedia('(max-width: 900px)').matches) {
+    const abrir = (s, si) => {
+      const cuerpo = s.querySelector('.plegado');
+      if (si) cuerpo.removeAttribute('hidden');
+      else cuerpo.setAttribute('hidden', 'until-found');
+      s.querySelector('.plegar').setAttribute('aria-expanded', String(si));
+    };
+    const secciones = Array.from(plegable.children).filter((s) => s.matches('section[id]'));
+    secciones.forEach((s, i) => {
+      const h = s.querySelector('h2');
+      const cuerpo = document.createElement('div');
+      cuerpo.className = 'plegado';
+      cuerpo.id = `${s.id}-texto`;
+      while (h.nextSibling) cuerpo.appendChild(h.nextSibling);
+      s.appendChild(cuerpo);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'plegar';
+      b.setAttribute('aria-controls', cuerpo.id);
+      b.append(...h.childNodes);
+      b.insertAdjacentHTML('beforeend', '<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+      h.appendChild(b);
+      b.addEventListener('click', () => abrir(s, b.getAttribute('aria-expanded') !== 'true'));
+      cuerpo.addEventListener('beforematch', () => abrir(s, true));
+      abrir(s, i === 0);
+    });
+    plegable.classList.add('plegable');
+    const abrirDestino = (id) => {
+      const el = id && document.getElementById(id);
+      const s = el && secciones.find((x) => x.contains(el));
+      if (s) abrir(s, true);
+      return s ? el : null;
+    };
+    document.addEventListener('click', (ev) => {
+      const a = ev.target.closest('a[href^="#"]');
+      if (a) abrirDestino(decodeURIComponent(a.hash.slice(1)));
+    }, true);
+    const llegar = () => { const el = abrirDestino(ancla()); if (el) el.scrollIntoView(); };
+    llegar();
+    window.addEventListener('hashchange', llegar);
+    window.addEventListener('beforeprint', () => secciones.forEach((s) => abrir(s, true)));
+  }
+
   /* Enlaces antiguos a apartados de la portada (#descarga…): ahora cada uno tiene su página. */
   const MUDADOS = {
     'que-hace': 'que-hace.html',

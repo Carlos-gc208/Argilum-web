@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Argilum · Entiende qué le pasa a tu PC, en palabras claras</title>
+<title>Argilum: entiende qué le pasa a tu PC con Windows</title>
 <meta name="description" content="Argilum revisa tu PC con Windows y te explica lo que ve, en palabras claras: memoria, discos, espacio, tarjeta gráfica y programas de inicio. No usa internet y solo arregla algo con tu permiso.">
 <link rel="canonical" href="https://argilum.com/">
 <meta name="color-scheme" content="light dark">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Argilum">
-<meta property="og:title" content="Argilum · Entiende qué le pasa a tu PC, en palabras claras">
+<meta property="og:title" content="Argilum: entiende qué le pasa a tu PC con Windows">
 <meta property="og:description" content="Revisa tu PC con Windows y te explica lo que ve. No usa internet y solo arregla algo con tu permiso.">
 <meta property="og:url" content="https://argilum.com/">
 <meta property="og:image" content="https://argilum.com/assets/og.png">
@@ -40,6 +40,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows 10, Windows 11",
   "softwareVersion": "0.1.0",
+  "author": {"@type": "Person", "name": "Carlos González"},
   "inLanguage": "es",
   "url": "https://argilum.com/",
   "image": "https://argilum.com/assets/og.png"
@@ -66,6 +67,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="privacidad.html">Privacidad</a></li>
         <li><a href="juegos.html">Juegos</a></li>
         <li><a href="guia.html">Guía</a></li>
+        <li><a href="ayuda.html">Ayuda</a></li>
         <li><a href="novedades.html">Novedades</a></li>
         <li class="menu-descarga"><a href="descarga.html"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descarga</a></li>
       </ul>
@@ -86,6 +88,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="privacidad.html">Privacidad</a></li>
         <li><a href="juegos.html">Para quien juega</a></li>
         <li><a href="guia.html">Guía de uso</a></li>
+        <li><a href="ayuda.html">Ayuda con tu PC</a></li>
         <li><a href="novedades.html">Novedades</a></li>
       </ul>
       <div class="menu-movil-tema">
@@ -107,11 +110,12 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
       <div class="portada-texto">
         <p class="antetitulo">Diagnóstico para PC con Windows</p>
         <h1 id="titulo-portada">Entiende qué le pasa a tu PC, en palabras claras</h1>
-        <p class="portada-entradilla">Argilum revisa tu equipo con Windows y te explica lo que ve: memoria, discos, espacio, tarjeta gráfica y programas que arrancan con Windows. Te dice qué conviene mirar, por qué y cómo hacerlo tú. Y si te propone un arreglo, antes te pide permiso.</p>
+        <p class="portada-entradilla">Argilum revisa tu equipo con Windows y te explica lo que ve: memoria, discos, espacio, tarjeta gráfica y programas que arrancan con Windows. Te dice qué conviene mirar, por qué y cómo hacerlo tú.</p>
         <div class="portada-botones">
           <a class="boton boton--principal" href="#ventana">Probar la ventana de ejemplo</a>
           <a class="boton boton--secundario" href="descarga.html">Descarga: próximamente</a>
         </div>
+        <p class="portada-ayuda">¿Tu PC va mal hoy? <a href="ayuda.html">Qué mirar, sin descargar nada</a></p>
         <ul class="hechos" aria-label="En pocas palabras">
           <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.4a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18"/></svg>No usa internet</li>
           <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>Revisar no cambia nada</li>
@@ -132,13 +136,69 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
     </div>
   </section>
 
-  <!-- Una página para cada cosa -->
-  <section class="seccion seccion--banda" aria-labelledby="t-mirar">
+  <!-- Por lo que le pasa al PC: ayuda que sirve sin el programa -->
+  <section class="seccion sintomas" aria-labelledby="t-sintomas">
+    <div class="contenedor sintomas-fila">
+      <header>
+        <h2 id="t-sintomas">¿Qué le pasa a tu PC?</h2>
+        <p>Empieza hoy, con lo que ya trae Windows. Sin descargar nada.</p>
+      </header>
+      <ul class="sintomas-lista">
+        <li><a href="pc-lento.html"><strong>Va lento</strong><span>Siete cosas que mirar, de la más rápida a la más cara.</span><svg class="icono sintomas-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="disco-lleno.html"><strong>No le queda espacio</strong><span>Qué ocupa el disco, qué quitar y qué no tocar.</span><svg class="icono sintomas-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="programas-inicio.html"><strong>Tarda en encender</strong><span>Los programas que se abren solos y cómo pararlos.</span><svg class="icono sintomas-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Del dato a la explicación -->
+  <section class="seccion" aria-labelledby="t-claro">
     <div class="contenedor">
       <header class="seccion-cabeza aparece">
-        <p class="antetitulo">Sigue por aquí</p>
-        <h2 id="t-mirar">Qué conviene mirar</h2>
-        <p>Cada apartado tiene su propia página. Empieza por el que más te interese.</p>
+        <h2 id="t-claro">Del dato a lo que significa</h2>
+        <p>Los números ya te los da Windows. Argilum añade lo que falta: si importa, qué puede pasar y qué hacer.</p>
+      </header>
+      <div class="traduce">
+        <div class="traduce-dato aparece">
+          <p class="traduce-rotulo">El dato</p>
+          <p class="traduce-cifra">10 %<span>libre en C:</span></p>
+          <div class="traduce-barra" aria-hidden="true"><i></i></div>
+          <p class="traduce-detalle">Ocupados 401,4 de 446,1&nbsp;GiB, que es lo que Windows llama GB.</p>
+        </div>
+        <div class="traduce-explica aparece">
+          <p class="traduce-rotulo">Lo que te dice Argilum</p>
+          <div class="ap ap--suelta" data-muestra-hallazgo><div class="ap-lista"><div class="ap-fila ap-hallazgo ap-hallazgo--aviso">
+            <div class="ap-fila-boton" style="cursor:default;flex-wrap:wrap;row-gap:8px"><span class="ap-chip tono-aviso">AVISO</span><span class="ap-fila-titulo">Poco espacio libre en C:</span><span class="ap-confianza">Confianza alta</span></div>
+            <div class="ap-detalle" style="padding-left:16px">
+              <div class="ap-que-hacer"><span class="ap-etiqueta">Qué hacer</span><p>Libera espacio en la unidad C: (mueve o elimina lo que no necesites). El análisis de espacio de Argilum indica qué ocupa más. Argilum no borra nada por su cuenta: si te propone un arreglo, antes te pide permiso.</p></div>
+              <div class="ap-detalle-columnas"><div><span class="ap-etiqueta">Qué significa</span><p>La unidad C: tiene poco espacio libre. Cuando una unidad se queda sin espacio, Windows y los programas pueden no poder instalar actualizaciones ni guardar datos. Argilum avisa por debajo de unos umbrales propios, que no son una norma de Microsoft.</p></div><div><span class="ap-etiqueta">Por qué importa</span><p>Puede dificultar las actualizaciones y los programas que necesitan espacio de trabajo. Todavía hay margen, pero conviene actuar.</p></div></div>
+              <div class="ap-secundario"><span class="ap-etiqueta">Cómo comprobarlo</span><p>Vuelve a ejecutar el diagnóstico y comprueba que el espacio libre de C: ha aumentado, o míralo en Este equipo, en el Explorador de archivos.</p><p class="ap-datos">Datos: C: tiene 44,7&nbsp;GiB libres de 446,1&nbsp;GiB (10,0 % libre)</p></div>
+            </div>
+          </div></div></div>
+          <p class="traduce-pie">Es un aviso del equipo de ejemplo. <a href="que-hace.html#hallazgos">Cómo se lee, parte por parte</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- El compromiso -->
+  <section class="seccion seccion--banda" aria-labelledby="t-compromiso">
+    <div class="contenedor compromiso">
+      <h2 id="t-compromiso">Puede arreglar dos cosas. Las demás te las explica.</h2>
+      <div>
+        <p>Mandar a la papelera los temporales antiguos y abrirte la herramienta de Windows que toca. Nada más, y siempre después de preguntarte.</p>
+        <p>No limpia el registro, no toca los servicios de Windows y no promete que el PC vaya a ir más rápido.</p>
+        <p class="compromiso-enlaces"><a href="arreglos.html#nunca">Todo lo que nunca hace</a><a href="privacidad.html">Qué lee de tu equipo</a><a href="privacidad.html#comprobarlo">Cómo comprobarlo tú</a></p>
+        <div class="compromiso-quien"><blockquote class="motivo"><p>«Quiero ayudar a que tu PC vaya mejor sin vender humo, tanto si sabes de ordenadores como si no.»</p></blockquote><p>Argilum lo hace Carlos González. ¿Una duda o un fallo? Escribe a <a href="mailto:hola@argilum.com">hola@argilum.com</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Una página para cada cosa -->
+  <section class="seccion" aria-labelledby="t-mirar">
+    <div class="contenedor">
+      <header class="seccion-cabeza aparece">
+        <h2 id="t-mirar">Conoce Argilum a fondo</h2>
       </header>
       <ul class="paginas aparece">
         <li>
@@ -180,7 +240,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
           <a href="descarga.html">
             <span class="paginas-icono"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
             <h3 class="paginas-titulo"><span class="junto">Descarga<svg class="icono paginas-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></h3>
-            <p class="paginas-texto">La primera versión pública llegará pronto. Qué necesitas y cómo se abre.</p>
+            <p class="paginas-texto">Todavía no se puede descargar: en qué punto está y qué necesitarás.</p>
           </a>
         </li>
       </ul>
@@ -194,9 +254,12 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
       <div>
         <a class="marca" href="./"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="logo-pie" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1B2D54"/><stop offset="1" stop-color="#0D172E"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#logo-pie)"/><polyline points="27,80 50,20 73,80" fill="none" stroke="#FFC44D" stroke-width="11.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="60" r="8.5" fill="#F6F2E2"/></svg><span>Argilum</span></a>
         <p class="pie-descripcion">Diagnóstico para PC con Windows. Te explica lo que ve, sin usar internet, y solo arregla algo con tu permiso.</p>
+        <p class="pie-descripcion">Argilum lo hace Carlos González. ¿Una duda o un fallo? Escribe a <a href="mailto:hola@argilum.com">hola@argilum.com</a>.</p>
       </div>
-      <nav aria-label="Pie de página">
-        <ul>
+      <nav class="pie-enlaces" aria-label="Pie de página">
+        <div>
+          <p class="pie-titulo">Argilum</p>
+          <ul>
           <li><a href="que-hace.html">Qué hace</a></li>
           <li><a href="arreglos.html">Arreglos</a></li>
           <li><a href="privacidad.html">Privacidad</a></li>
@@ -204,7 +267,16 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
           <li><a href="guia.html">Guía de uso</a></li>
           <li><a href="novedades.html">Novedades</a></li>
           <li><a href="descarga.html">Descarga</a></li>
-        </ul>
+          </ul>
+        </div>
+        <div>
+          <p class="pie-titulo"><a href="ayuda.html">Ayuda con tu PC</a></p>
+          <ul>
+          <li><a href="pc-lento.html">Mi PC va lento</a></li>
+          <li><a href="disco-lleno.html">El disco está lleno</a></li>
+          <li><a href="programas-inicio.html">Tarda en encender</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
     <div class="pie-legal">

@@ -8,7 +8,7 @@ from plantilla import pagina
 VERSIONES = []
 
 AVISO = (None, 'Próximamente', 'La primera versión', [
-    'Muy pronto se podrá descargar la primera versión de Argilum. Cuando salga, la tendrás en la página de <a href="descarga.html">Descarga</a>, y aquí verás lo nuevo de cada versión.',
+    'Todavía no ha salido la primera versión de Argilum. Cuando salga, la tendrás en la página de <a href="descarga.html">Descarga</a>, y aquí verás lo nuevo de cada versión.',
 ])
 
 items = []
@@ -38,6 +38,6 @@ cuerpo = '''
   </div>
 '''
 
-pagina('novedades.html', 'Novedades · Argilum',
-       'Las nuevas versiones de Argilum y lo que trae cada una. La primera llegará pronto.',
+pagina('novedades.html', 'Novedades: las versiones de Argilum',
+       'Las nuevas versiones de Argilum y lo que trae cada una. Aún no ha salido la primera.',
        cuerpo, actual='novedades.html')

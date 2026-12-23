@@ -1,5 +1,5 @@
 import sys; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
-from plantilla import pagina
+from plantilla import pagina, muestra_hallazgo
 
 cuerpo = r'''
   <section class="seccion seccion--inicio" aria-labelledby="t-pagina">
@@ -73,7 +73,7 @@ cuerpo = r'''
       </header>
       <div class="anatomia">
         <div class="aparece">
-          <div class="ap ap--suelta" data-muestra-hallazgo></div>
+          MUESTRA
           <p class="texto-suave pequeno" style="margin-top:10px">Un hallazgo del equipo de ejemplo, tal como sale en la ventana.</p>
         </div>
         <ol class="partes aparece" aria-label="Las partes de un hallazgo">
@@ -96,6 +96,8 @@ cuerpo = r'''
   </section>
 '''
 
-pagina('que-hace.html', 'Qué hace · Argilum',
+cuerpo = cuerpo.replace('MUESTRA', muestra_hallazgo())
+
+pagina('que-hace.html', 'Qué hace Argilum: revisar tu PC, el disco y los juegos',
        'Los tres botones de Argilum: revisar el PC, ver qué ocupa el disco y la revisión para juegos. Y cómo explica cada aviso: qué significa, qué hacer y cómo comprobarlo.',
        cuerpo, scripts=('assets/ejemplo.js', 'assets/ventana.js'))

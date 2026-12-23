@@ -68,7 +68,15 @@ const ok = (bien, que, dato) => { if (!bien) fallos++; console.log(`${bien ? 'OK
     caso('abrir otro hallazgo en el móvil', movil, async (p) => {
       await p.goto(B);
       await pulsar(p, '[data-que="diagnostico"]');
-      await p.waitForSelector('.ap-capa');
+      await p.waitForSelector('[data-nota]');
+      ok(await p.locator('.ap-capa').count() === 0, 'el permiso no tapa el resultado');
+      await pulsar(p, '[data-accion="ver-permiso"]');
+      await p.waitForTimeout(500);
+      const botones = await p.evaluate(() => {
+        const v = document.querySelector('.ventana').getBoundingClientRect();
+        return [...document.querySelectorAll('.ap-capa .ap-dialogo-botones button')].every((x) => x.getBoundingClientRect().bottom <= v.bottom);
+      });
+      ok(botones, 'las tres respuestas se ven sin deslizar');
       await pulsar(p, '[data-accion="p-ahora-no"]');
       const y = (i) => p.evaluate((n) => document.querySelectorAll('[data-accion="hallazgo"]')[n].getBoundingClientRect().top, i);
       await p.evaluate(() => {
@@ -92,8 +100,24 @@ const ok = (bien, que, dato) => { if (!bien) fallos++; console.log(`${bien ? 'OK
       await p.goto(B);
       await pulsar(p, '[data-que="diagnostico"]');
       await p.focus('.pie nav a');
-      await p.waitForSelector('.ap-capa');
+      await p.waitForSelector('[data-nota]');
       ok(await p.evaluate(() => !!document.activeElement.closest('.pie')), 'no quita el foco a otra parte de la página');
+      await pulsar(p, '[data-accion="ver-permiso"]');
+      ok(await p.evaluate(() => !!document.activeElement.closest('.ap-capa')), 'al abrirla, el foco entra en ella');
+      await p.keyboard.press('Escape');
+      ok(await p.locator('.ap-capa').count() === 0, 'Escape la cierra');
+    }),
+    caso('apartados plegados en el móvil', movil, async (p) => {
+      await p.goto(B + 'guia.html');
+      ok(await p.locator('.plegado:not([hidden])').count() === 1, 'Guía: solo el primero, abierto');
+      await pulsar(p, '#comandos .plegar');
+      ok(await p.locator('#comandos pre, #comandos table').first().isVisible(), 'Guía: se abre al pulsar su título');
+      await p.goto(B + 'novedades.html');
+      await p.goto(B + 'guia.html#guarda-algo');
+      await p.waitForTimeout(400);
+      ok(await p.locator('#guarda-algo').isVisible(), 'Guía: un enlace abre el apartado al que lleva');
+      await p.goto(B + 'privacidad.html');
+      ok(await p.locator('.plegado:not([hidden])').count() === 1, 'Privacidad: solo el primero, abierto');
     }),
     caso('imprimir en oscuro', { ...grande, colorScheme: 'dark' }, async (p) => {
       await p.goto(B + 'descarga.html');
@@ -140,13 +164,13 @@ const ok = (bien, que, dato) => { if (!bien) fallos++; console.log(`${bien ? 'OK
       await p.click('[data-pagina="espacio"]');
       await p.click('[data-accion="empezar"]');
       ok((await p.textContent('[data-estado]')).startsWith('Hay otro análisis'), 'sale mientras hay otro en marcha');
-      await p.waitForSelector('.ap-capa');
+      await p.waitForSelector('[data-nota]', { state: 'attached' });
       ok(await p.textContent('[data-estado]') === '', 'y se quita cuando ese acaba');
     }),
     caso('fechas del informe', grande, async (p) => {
       await p.goto(B);
       await pulsar(p, '[data-que="diagnostico"]');
-      await p.waitForSelector('.ap-capa');
+      await p.waitForSelector('[data-nota]');
       const t = await p.locator('.ap-informe pre').textContent();
       const [, g] = t.match(/Generado: (\S+ \S+) UTC/);
       const [, a] = t.match(/arranque completo: (\S+ \S+) UTC/);
@@ -174,12 +198,52 @@ const ok = (bien, que, dato) => { if (!bien) fallos++; console.log(`${bien ? 'OK
       const n = await p.evaluate(() => getComputedStyle(document.querySelector('.ap-campos')).gridTemplateColumns.split(' ').length);
       ok(n === 2, 'Juegos: una al lado de la otra', n);
     }),
+    caso('teclado en la ventana', grande, async (p) => {
+      await p.goto(B);
+      const dentro = (q) => p.evaluate((s) => !!document.activeElement.closest(s), q);
+      await p.locator('[data-que="diagnostico"]').first().focus();
+      await p.keyboard.press('Enter');
+      await p.waitForSelector('.ap-analizando');
+      ok(await dentro('[data-ventana]'), 'al empezar con Intro, el foco sigue en la ventana');
+      await p.waitForSelector('[data-nota]');
+      await pulsar(p, '[data-accion="ver-permiso"]');
+      await p.waitForSelector('[data-capa]');
+      let fuera = 0;
+      for (const t of ['Tab', 'Shift+Tab']) for (let i = 0; i < 6; i++) { await p.keyboard.press(t); if (!await dentro('[data-capa]')) fuera++; }
+      ok(fuera === 0, 'el tabulador no sale del permiso', fuera);
+      await p.evaluate(() => document.activeElement.blur());
+      await p.keyboard.press('Escape');
+      ok(await p.locator('[data-capa]').count() === 0, 'Escape lo cierra aunque el foco no esté en él');
+    }),
+    caso('menú en 961 px', { viewport: { width: 961, height: 700 } }, async (p) => {
+      await p.goto(B + 'ayuda.html');
+      const r = await p.evaluate(() => {
+        const x = [...document.querySelectorAll('.cabecera-fila > *')].map((e) => e.getBoundingClientRect()).filter((q) => q.width);
+        return { ancho: document.documentElement.scrollWidth, pisan: x.some((q, i) => i && q.left < x[i - 1].right), fin: x[x.length - 1].right };
+      });
+      ok(r.ancho === 961 && !r.pisan && r.fin <= 961, 'los ocho apartados caben', r);
+    }),
+    caso('selector de tema con el dedo', { viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true }, async (p) => {
+      await p.goto(B);
+      await p.click('.tema--cabecera [data-tema-valor="oscuro"]');
+      await p.waitForTimeout(900);
+      const r = await p.evaluate(() => {
+        const g = document.querySelector('.tema--cabecera');
+        const s = getComputedStyle(g, '::before');
+        const x = g.getBoundingClientRect().left + g.clientLeft + parseFloat(s.left) + new DOMMatrix(s.transform).e;
+        const q = g.querySelector('[data-tema-valor="oscuro"]').getBoundingClientRect();
+        return [x - q.left, parseFloat(s.width) - q.width];
+      });
+      ok(r.every((d) => Math.abs(d) < 1.5), 'la marca cae sobre el botón elegido', r);
+    }),
   ]);
   // Sin JavaScript, el menú del móvil está a la vista.
   const c = await b.newContext({ ...movil, javaScriptEnabled: false });
   const p = await c.newPage();
   await p.goto(B);
   ok(await p.locator('.menu-movil a').first().isVisible(), 'sin JavaScript, el menú del móvil se ve');
+  await p.goto(B + 'que-hace.html');
+  ok((await p.locator('[data-muestra-hallazgo]').innerText()).length > 100, 'sin JavaScript, se lee el hallazgo de muestra');
   await b.close();
   console.log(fallos ? `${fallos} fallos` : 'todo bien');
   process.exit(fallos ? 1 : 0);

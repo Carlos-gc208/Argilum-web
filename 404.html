@@ -50,6 +50,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="/privacidad.html">Privacidad</a></li>
         <li><a href="/juegos.html">Juegos</a></li>
         <li><a href="/guia.html">Guía</a></li>
+        <li><a href="/ayuda.html">Ayuda</a></li>
         <li><a href="/novedades.html">Novedades</a></li>
         <li class="menu-descarga"><a href="/descarga.html"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descarga</a></li>
       </ul>
@@ -70,6 +71,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="/privacidad.html">Privacidad</a></li>
         <li><a href="/juegos.html">Para quien juega</a></li>
         <li><a href="/guia.html">Guía de uso</a></li>
+        <li><a href="/ayuda.html">Ayuda con tu PC</a></li>
         <li><a href="/novedades.html">Novedades</a></li>
       </ul>
       <div class="menu-movil-tema">
@@ -102,9 +104,12 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
       <div>
         <a class="marca" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="logo-pie" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1B2D54"/><stop offset="1" stop-color="#0D172E"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#logo-pie)"/><polyline points="27,80 50,20 73,80" fill="none" stroke="#FFC44D" stroke-width="11.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="60" r="8.5" fill="#F6F2E2"/></svg><span>Argilum</span></a>
         <p class="pie-descripcion">Diagnóstico para PC con Windows. Te explica lo que ve, sin usar internet, y solo arregla algo con tu permiso.</p>
+        <p class="pie-descripcion">Argilum lo hace Carlos González. ¿Una duda o un fallo? Escribe a <a href="mailto:hola@argilum.com">hola@argilum.com</a>.</p>
       </div>
-      <nav aria-label="Pie de página">
-        <ul>
+      <nav class="pie-enlaces" aria-label="Pie de página">
+        <div>
+          <p class="pie-titulo">Argilum</p>
+          <ul>
           <li><a href="/que-hace.html">Qué hace</a></li>
           <li><a href="/arreglos.html">Arreglos</a></li>
           <li><a href="/privacidad.html">Privacidad</a></li>
@@ -112,7 +117,16 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
           <li><a href="/guia.html">Guía de uso</a></li>
           <li><a href="/novedades.html">Novedades</a></li>
           <li><a href="/descarga.html">Descarga</a></li>
-        </ul>
+          </ul>
+        </div>
+        <div>
+          <p class="pie-titulo"><a href="/ayuda.html">Ayuda con tu PC</a></p>
+          <ul>
+          <li><a href="/pc-lento.html">Mi PC va lento</a></li>
+          <li><a href="/disco-lleno.html">El disco está lleno</a></li>
+          <li><a href="/programas-inicio.html">Tarda en encender</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
     <div class="pie-legal">
