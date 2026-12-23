@@ -1,5 +1,5 @@
 import sys, pathlib; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
-from plantilla import pagina, ICONO_DESCARGA, logo, quien
+from plantilla import pagina, ICONO_DESCARGA, logo, quien, motivo
 
 # Las preguntas frecuentes (antes en la portada).
 PREGUNTAS = (pathlib.Path(__file__).resolve().parent / 'preguntas.html').read_text(encoding='utf-8')
@@ -79,7 +79,7 @@ cuerpo = r'''
       <p class="texto-suave" style="margin-top:28px">¿Más dudas? La <a href="guia.html">guía de uso</a> lo explica todo, paso a paso.</p>
     </div>
   </section>
-'''.replace('ICONO_DESCARGA', ICONO_DESCARGA).replace('LOGO_DESCARGA', logo('logo-descarga')).replace('PREGUNTAS', PREGUNTAS).replace('QUIEN', f'\n          <div class="quien"><h2 class="subtitulo">Quién lo hace</h2><p>{quien()}</p></div>' if quien() else '')
+'''.replace('ICONO_DESCARGA', ICONO_DESCARGA).replace('LOGO_DESCARGA', logo('logo-descarga')).replace('PREGUNTAS', PREGUNTAS).replace('QUIEN', f'\n          <div class="quien"><h2 class="subtitulo">Quién lo hace</h2>{motivo()}<p>{quien()}</p></div>' if quien() else '')
 
 pagina('descarga.html', 'Descargar Argilum para Windows 10 y 11: próximamente',
        'Descargar Argilum para Windows 10 y 11. Todavía en pruebas: en qué punto está y cómo será. Sin instalación, sin permisos de administrador y sin usar internet.',

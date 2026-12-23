@@ -25,7 +25,8 @@ AYUDA = [
 ]
 
 # Quién hace Argilum y cómo escribirle. Con None, la web no dice nada.
-AUTOR = 'Carlos'
+AUTOR = 'Carlos González'
+MOTIVO = 'Quiero ayudar a que tu PC vaya mejor sin vender humo, tanto si sabes de ordenadores como si no.'
 CONTACTO = ('mailto:hola@argilum.com', 'hola@argilum.com')  # (dirección del enlace, texto)
 
 
@@ -54,6 +55,12 @@ def quien():
         return ''
     escribir = f' ¿Una duda o un fallo? Escribe a <a href="{CONTACTO[0]}">{CONTACTO[1]}</a>.' if CONTACTO else ''
     return f'Argilum lo hace {AUTOR}.{escribir}'
+
+
+def motivo():
+    """Por qué lo hace, con sus palabras, para la portada y la Descarga; vacío si no se ha puesto."""
+    return f'<blockquote class="motivo"><p>«{MOTIVO}»</p></blockquote>' if AUTOR and MOTIVO else ''
+
 
 # Orden de lectura, para los enlaces «Anterior» y «Siguiente» al final de cada página.
 SECUENCIA = [('index.html', 'Inicio')] + [(a, largo) for a, _, largo in MENU] + [(DESCARGA, 'Descarga')]

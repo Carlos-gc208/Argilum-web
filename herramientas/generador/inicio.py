@@ -1,5 +1,5 @@
 import sys; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
-from plantilla import pagina, quien, muestra_hallazgo
+from plantilla import pagina, AUTOR, quien, motivo, muestra_hallazgo
 
 JSON_LD = '''
 <script type="application/ld+json">
@@ -11,11 +11,12 @@ JSON_LD = '''
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows 10, Windows 11",
   "softwareVersion": "0.1.0",
+  "author": {"@type": "Person", "name": "AUTOR"},
   "inLanguage": "es",
   "url": "https://argilum.com/",
   "image": "https://argilum.com/assets/og.png"
 }
-</script>'''
+</script>'''.replace('AUTOR', AUTOR)
 
 def flecha():
     return '<svg class="icono paginas-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -145,7 +146,7 @@ ITEMS
   </section>
 '''.replace('ITEMS', items).replace('FLECHA', flecha().replace('paginas-flecha', 'sintomas-flecha'))
 cuerpo = cuerpo.replace('MUESTRA', muestra_hallazgo(corta=True))
-cuerpo = cuerpo.replace('QUIEN', f'\n        <p class="compromiso-quien">{quien()}</p>' if quien() else '')
+cuerpo = cuerpo.replace('QUIEN', f'\n        <div class="compromiso-quien">{motivo()}<p>{quien()}</p></div>' if quien() else '')
 
 pagina('index.html', 'Argilum: entiende qué le pasa a tu PC con Windows',
        'Argilum revisa tu PC con Windows y te explica lo que ve, en palabras claras: memoria, discos, espacio, tarjeta gráfica y programas de inicio. No usa internet y solo arregla algo con tu permiso.',
