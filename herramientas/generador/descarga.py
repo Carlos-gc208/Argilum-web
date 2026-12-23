@@ -9,8 +9,8 @@ cuerpo = r'''
     <div class="contenedor">
       <header class="pagina-cabeza">
         <p class="antetitulo">Descarga</p>
-        <h1 id="t-pagina">La primera versión pública llegará pronto</h1>
-        <p>Argilum está en fase de pruebas. Será una carpeta que descomprimes y abres con doble clic, sin instalación.</p>
+        <h1 id="t-pagina">Todavía no se puede descargar</h1>
+        <p>Argilum está en fase de pruebas. Cuando salga, será una carpeta que descomprimes y abres con doble clic, sin instalación.</p>
       </header>
       <div class="descarga">
         <div>
@@ -25,26 +25,24 @@ cuerpo = r'''
                 <p class="descarga-estado">Próximamente · versión 0.1</p>
               </div>
             </div>
-            <p>Todavía no se puede descargar. Cuando esté lista, este botón te dará el archivo, y aquí mismo tendrás un código para comprobar que es el original (su huella <span class="junto">SHA-256</span>).</p>
+            <p>Cuando esté lista la primera versión, este botón te dará el archivo, y aquí mismo tendrás un código para comprobar que es el original (su huella <span class="junto">SHA-256</span>).</p>
             <button type="button" class="boton boton--grande boton--apagado" disabled>ICONO_DESCARGADescargar Argilum · próximamente</button>
             <p class="descarga-detalle">Para Windows 10 y 11 de 64&nbsp;bits&nbsp;· unos 27&nbsp;MB&nbsp;· sin&nbsp;instalación</p>
           </div>
 
-          <h2 class="subtitulo descarga-titulo">Cómo se abre</h2>
-          <ol class="pasos">
-            <li><span>Descomprime el archivo .zip en cualquier carpeta, por ejemplo en tu Escritorio: clic derecho en el .zip y «Extraer todo…».</span></li>
-            <li><span>Entra en la carpeta «argilum» y abre <strong>ArgilumApp.exe</strong> con doble clic.</span></li>
-            <li><span>Pulsa «Revisar mi PC». Tarda unos segundos.</span></li>
-          </ol>
+          <h2 class="subtitulo descarga-titulo">En qué punto está</h2>
+          <ul class="estado-proyecto">
+            <li class="hecho">El programa funciona: revisa el equipo, el espacio y los juegos.<small>Es lo que ves en la <a href="./#ventana">ventana de ejemplo</a>, con los textos del programa.</small></li>
+            <li class="hecho">Más de 3.300 pruebas automáticas, todas pasadas el 22 de diciembre de 2026.<small>Vigilan, entre otras cosas, que no use internet y que no cambie nada sin permiso.</small></li>
+            <li>Falta probarlo en más equipos.<small>Cada PC es distinto. Hasta entonces, no se reparte.</small></li>
+            <li>Falta decidir la firma digital y cerrar la licencia de uso.<small>No hay fecha: saldrá cuando esto esté.</small></li>
+          </ul>
 
           <div class="smartscreen">
-            <h2>Si Windows avisa la primera vez</h2>
-            <p>Windows puede mostrar «Windows protegió su PC» o decir que el editor es desconocido. Sale porque el programa todavía no tiene firma digital, algo habitual en programas nuevos, no porque se haya encontrado nada malo. Para abrirlo igualmente:</p>
-            <ol>
-              <li>Pulsa «Más información».</li>
-              <li>Pulsa «Ejecutar de todas formas».</li>
-            </ol>
-            <p style="margin-top:10px">Descárgalo solo desde esta web: si lo has conseguido en otro sitio, no lo abras.</p>
+            <h2>Cómo sabrás que es de fiar</h2>
+            <p>El único enlace bueno será el de esta página. Si hoy lo ves para descargar en otro sitio, no lo abras: todavía no se reparte.</p>
+            <p>Cuando salga, aquí tendrás tres cosas: la huella del archivo y cómo compararla en Windows, si lleva o no firma digital, y qué verás exactamente la primera vez que lo abras.</p>
+            <p>Y lo que promete sobre tus datos lo podrás <a href="privacidad.html#comprobarlo">comprobar tú</a>, sin fiarte de esta página.</p>
           </div>
         </div>
         <div>
@@ -84,5 +82,5 @@ cuerpo = r'''
 '''.replace('ICONO_DESCARGA', ICONO_DESCARGA).replace('LOGO_DESCARGA', logo('logo-descarga')).replace('PREGUNTAS', PREGUNTAS).replace('QUIEN', f'\n          <div class="quien"><h2 class="subtitulo">Quién lo hace</h2><p>{quien()}</p></div>' if quien() else '')
 
 pagina('descarga.html', 'Descargar Argilum para Windows 10 y 11: próximamente',
-       'Descargar Argilum para Windows 10 y 11. La primera versión pública llegará pronto: sin instalación, sin permisos de administrador y sin usar internet.',
+       'Descargar Argilum para Windows 10 y 11. Todavía en pruebas: en qué punto está y cómo será. Sin instalación, sin permisos de administrador y sin usar internet.',
        cuerpo)

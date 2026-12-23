@@ -1,5 +1,5 @@
 import sys; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
-from plantilla import pagina, quien
+from plantilla import pagina, quien, muestra_hallazgo
 
 JSON_LD = '''
 <script type="application/ld+json">
@@ -37,7 +37,7 @@ PAGINAS = [
      '<path d="M7 9h10a4 4 0 0 1 3.9 4.9l-.6 2.6a2 2 0 0 1-3.4.9L15 15H9l-1.9 2.4a2 2 0 0 1-3.4-.9l-.6-2.6A4 4 0 0 1 7 9z"/><path d="M8 11v3M6.5 12.5h3M16 12.5h.01"/>', ''),
     ('guia.html', 'Guía de uso', 'El manual de Argilum, paso a paso: la ventana, los hallazgos, el historial y más.',
      '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a1.5 1.5 0 0 0-1.5-1.5h-5A1.5 1.5 0 0 1 4 17z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 0 1.5-1.5z"/>', ''),
-    ('descarga.html', 'Descarga', 'La primera versión pública llegará pronto. Qué necesitas y cómo se abre.',
+    ('descarga.html', 'Descarga', 'Todavía no se puede descargar: en qué punto está y qué necesitarás.',
      '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', ' class="paginas-descarga"'),
 ]
 
@@ -61,6 +61,7 @@ cuerpo = r'''
           <a class="boton boton--principal" href="#ventana">Probar la ventana de ejemplo</a>
           <a class="boton boton--secundario" href="descarga.html">Descarga: próximamente</a>
         </div>
+        <p class="portada-ayuda">¿Tu PC va mal hoy? <a href="ayuda.html">Qué mirar, sin descargar nada</a></p>
         <ul class="hechos" aria-label="En pocas palabras">
           <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.4a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18"/></svg>No usa internet</li>
           <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>Revisar no cambia nada</li>
@@ -108,11 +109,11 @@ cuerpo = r'''
           <p class="traduce-rotulo">El dato</p>
           <p class="traduce-cifra">10 %<span>libre en C:</span></p>
           <div class="traduce-barra" aria-hidden="true"><i></i></div>
-          <p class="traduce-detalle">44,7 GiB libres de 446,1 GiB</p>
+          <p class="traduce-detalle">Ocupados 401,4 de 446,1 GB. Quedan 44,7.</p>
         </div>
         <div class="traduce-explica aparece">
           <p class="traduce-rotulo">Lo que te dice Argilum</p>
-          <div class="ap ap--suelta" data-muestra-hallazgo></div>
+          MUESTRA
           <p class="traduce-pie">Es un aviso del equipo de ejemplo. <a href="que-hace.html#hallazgos">Cómo se lee, parte por parte</a></p>
         </div>
       </div>
@@ -126,7 +127,7 @@ cuerpo = r'''
       <div>
         <p>Mandar a la papelera los temporales antiguos y abrirte la herramienta de Windows que toca. Nada más, y siempre después de preguntarte.</p>
         <p>No limpia el registro, no toca los servicios de Windows y no promete que el PC vaya a ir más rápido.</p>
-        <p class="compromiso-enlaces"><a href="arreglos.html#nunca">Todo lo que nunca hace</a><a href="privacidad.html">Qué lee de tu equipo</a></p>QUIEN
+        <p class="compromiso-enlaces"><a href="arreglos.html#nunca">Todo lo que nunca hace</a><a href="privacidad.html">Qué lee de tu equipo</a><a href="privacidad.html#comprobarlo">Cómo comprobarlo tú</a></p>QUIEN
       </div>
     </div>
   </section>
@@ -143,6 +144,7 @@ ITEMS
     </div>
   </section>
 '''.replace('ITEMS', items).replace('FLECHA', flecha().replace('paginas-flecha', 'sintomas-flecha'))
+cuerpo = cuerpo.replace('MUESTRA', muestra_hallazgo(corta=True))
 cuerpo = cuerpo.replace('QUIEN', f'\n        <p class="compromiso-quien">{quien()}</p>' if quien() else '')
 
 pagina('index.html', 'Argilum: entiende qué le pasa a tu PC con Windows',

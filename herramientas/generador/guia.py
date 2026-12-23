@@ -57,7 +57,7 @@ INDICE
             <li><strong>ArgilumApp.exe</strong>: la ventana. Es el que usarás normalmente.</li>
             <li><strong>argilum.exe</strong>: lo mismo desde la <a href="#comandos">línea de comandos</a>.</li>
           </ul>
-          <p>No hace falta instalar nada: se abre con doble clic. Los programas todavía no están firmados, así que es posible que Windows o tu antivirus te pidan confirmación la primera vez. En la <a href="descarga.html">página de descarga</a> se explica qué pulsar.</p>
+          <p>No hace falta instalar nada: se abre con doble clic. La versión de pruebas todavía no lleva firma digital, así que Windows o tu antivirus pueden avisar la primera vez. El día que se publique, la <a href="descarga.html">página de descarga</a> dirá qué verás.</p>
           <p>Para quitarlo, borra la carpeta de Argilum. Borra también la carpeta <code>%LOCALAPPDATA%\Argilum</code>, si existe: ahí guarda tus ajustes y el historial de los arreglos (lo explica la pregunta <a href="#guarda-algo">¿Guarda algo por su cuenta?</a>).</p>
         </section>
 
@@ -203,7 +203,7 @@ INDICE
             <li>Haz el análisis (o, si ya lo tenías, pulsa <strong>Analizar otra vez</strong>): el interruptor se aplica al empezar cada análisis, no al que ya está hecho.</li>
             <li>Guarda o copia ese informe.</li>
           </ol>
-          <p>Los nombres se sustituyen por «Programa 1», «Programa 2»… y las cifras se mantienen. No se ocultan el modelo del procesador, de la tarjeta gráfica ni de los discos. El detalle completo está en la página de <a href="privacidad.html">privacidad</a>.</p>
+          <p>Los programas salen como «Programa 1», «Programa 2»…; los procesos, como «proceso oculto». Las cifras se mantienen. No se ocultan el modelo del procesador, de la tarjeta gráfica ni de los discos. El detalle completo está en la página de <a href="privacidad.html">privacidad</a>.</p>
         </section>
 
         <section id="juegos" aria-labelledby="t-juegos">

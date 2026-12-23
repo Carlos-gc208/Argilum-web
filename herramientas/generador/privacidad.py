@@ -9,7 +9,7 @@ SECCIONES = [
     ('lo-que-revela', 'Lo que sí revela un informe'),
     ('errores', 'Errores'),
     ('permisos', 'Permisos'),
-    ('comprobarlo', 'Cómo se vigila'),
+    ('comprobarlo', 'Cómo comprobarlo tú'),
     ('esta-web', 'Esta web'),
 ]
 indice = '\n'.join(f'          <li><a href="#{i}">{t}</a></li>' for i, t in SECCIONES)
@@ -145,6 +145,7 @@ INDICE
         <section id="errores" aria-labelledby="t-errores">
           <h2 id="t-errores">Errores</h2>
           <p>Si algo falla por dentro, el informe dice qué tipo de error fue, pero no copia el mensaje de Windows, porque podría llevar una ruta con tu nombre.</p>
+          <p>Hay una excepción, y la eliges tú: en la línea de comandos, la opción <code>--debug</code> enseña el error completo en la pantalla, y ahí sí puede salir una ruta con tu nombre. No va en el informe ni se guarda. Revísalo antes de copiárselo a alguien.</p>
         </section>
 
         <section id="permisos" aria-labelledby="t-permisos">
@@ -153,9 +154,16 @@ INDICE
         </section>
 
         <section id="comprobarlo" aria-labelledby="t-comprobarlo">
-          <h2 id="t-comprobarlo">Cómo se vigila</h2>
+          <h2 id="t-comprobarlo">Cómo comprobarlo tú</h2>
+          <p>No hace falta que te fíes de esta página. Con el programa delante, y con lo que trae Windows, puedes mirarlo:</p>
+          <ol class="comprueba">
+            <li><strong>Que no usa internet</strong>Abre el Monitor de recursos (búscalo en el menú Inicio) y entra en Red. Pulsa «Revisar mi PC» en Argilum: ArgilumApp.exe no aparece en la lista. O más fácil: desconecta internet y pruébalo. Funciona igual.</li>
+            <li><strong>Que el informe no lleva tu nombre</strong>Guárdalo, ábrelo con el Bloc de notas, pulsa <span class="junto">Ctrl + F</span> y busca tu nombre de usuario. Es texto normal: lo que ves es todo lo que hay.</li>
+            <li><strong>Que solo guarda lo que dice</strong>Entra en <code>%LOCALAPPDATA%\Argilum</code>. Ahí están tus ajustes y el historial, y los dos se leen con el Bloc de notas.</li>
+            <li><strong>Que el archivo es el original</strong>El día que se publique, la <a href="descarga.html">página de descarga</a> llevará su huella y cómo compararla.</li>
+          </ol>
+          <h3>Cómo se vigila por dentro</h3>
           <p>Estas promesas no dependen solo de la buena intención: el programa tiene pruebas automáticas que fallan si el código intenta usar la red, escribir archivos fuera de lo explicado arriba, cambiar el registro de Windows o enseñar un mensaje de error que no sea suyo.</p>
-          <p>Tú también puedes comprobar una parte: desconecta internet y abre Argilum. Funciona igual.</p>
         </section>
 
         <section id="esta-web" aria-labelledby="t-esta-web">

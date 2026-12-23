@@ -18,7 +18,7 @@ sale en directo** a los pocos minutos.
 | `guia.html` | La guía de uso (el manual del programa, adaptado a la web). |
 | `descarga.html` | La descarga: el botón, cómo se abre, el aviso de Windows, los requisitos y las preguntas frecuentes. |
 | `novedades.html` | Lo que ha cambiado en cada versión. |
-| `pc-lento.html`, `disco-lleno.html`, `programas-inicio.html` | Ayuda que sirve sin tener el programa: qué mirar cuando el PC va lento, no le queda espacio o tarda en encender. Las tres salen de `ayuda.py`. |
+| `ayuda.html`, `pc-lento.html`, `disco-lleno.html`, `programas-inicio.html` | Ayuda que sirve sin tener el programa: la entrada (`ayuda.html`, en el menú) y qué mirar cuando el PC va lento, no le queda espacio o tarda en encender. Las cuatro salen de `ayuda.py`. |
 | `404.html` | La página que sale si alguien abre una dirección que no existe. |
 | `assets/argilum.css` | Todos los estilos: colores, letra, tamaños y movimiento (la sección 21). Los colores son los del programa. |
 | `assets/web.js` | El tema claro u oscuro (el nuevo se abre en círculo), el menú del móvil, el índice que se marca al bajar, la sombra de la cabecera y la aparición suave de los bloques. |

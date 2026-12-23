@@ -31,7 +31,7 @@ addEventListener('pageswap',c);addEventListener('pagereveal',c);
 /* A veces el propio navegador cancela el paso entre páginas por dentro, sin dejar que la página lo vea: ese aviso tampoco va a la consola. */
 addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='InvalidStateError'&&/[Tt]ransition/.test(r.message||''))e.preventDefault();});})();</script>
 <link rel="stylesheet" href="assets/argilum.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Argilum", "item": "https://argilum.com/"}, {"@type": "ListItem", "position": 2, "name": "El disco está lleno: qué quitar y qué no", "item": "https://argilum.com/disco-lleno.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Argilum", "item": "https://argilum.com/"}, {"@type": "ListItem", "position": 2, "name": "Ayuda con tu PC", "item": "https://argilum.com/ayuda.html"}, {"@type": "ListItem", "position": 3, "name": "El disco está lleno: qué quitar y qué no", "item": "https://argilum.com/disco-lleno.html"}]}</script>
 <script src="assets/web.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -51,6 +51,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="privacidad.html">Privacidad</a></li>
         <li><a href="juegos.html">Juegos</a></li>
         <li><a href="guia.html">Guía</a></li>
+        <li><a href="ayuda.html" aria-current="true">Ayuda</a></li>
         <li><a href="novedades.html">Novedades</a></li>
         <li class="menu-descarga"><a href="descarga.html"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descarga</a></li>
       </ul>
@@ -71,6 +72,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="privacidad.html">Privacidad</a></li>
         <li><a href="juegos.html">Para quien juega</a></li>
         <li><a href="guia.html">Guía de uso</a></li>
+        <li><a href="ayuda.html" aria-current="true">Ayuda con tu PC</a></li>
         <li><a href="novedades.html">Novedades</a></li>
       </ul>
       <div class="menu-movil-tema">
@@ -88,7 +90,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
 <main id="contenido">
   <div class="contenedor">
     <header class="pagina-cabeza">
-      <p class="antetitulo">Ayuda con tu PC</p>
+      <p class="antetitulo"><a href="ayuda.html">Ayuda con tu PC</a></p>
       <h1>El disco está lleno: qué quitar y qué no</h1>
       <p>Primero mira qué ocupa. Después quita lo que seguro que sobra. Todo se puede hacer con lo que ya trae Windows.</p>
     </header>
@@ -96,29 +98,29 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
       <div class="ayuda-cuerpo">
         <p class="ayuda-corto"><strong>En corto.</strong> Vacía la papelera, revisa Descargas y usa las Recomendaciones de limpieza de Windows. No borres a mano nada de la carpeta Windows.</p>
       <ol class="ayuda-pasos">
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-1">
           <h2>Mira qué ocupa</h2>
-          <p>Entra en <span class="camino"><b>Configuración</b> <i aria-hidden="true">›</i> <b>Sistema</b> <i aria-hidden="true">›</i> <b>Almacenamiento</b></span>. Windows reparte lo ocupado por tipos: aplicaciones, documentos, archivos temporales… Pulsa uno para ver el detalle.</p>
+          <p>Entra en <span class="camino"><b>Configuración</b> <i aria-hidden="true">›</i> <b>Sistema</b> <i aria-hidden="true">›</i> <b>Almacenamiento</b></span>. Windows reparte lo ocupado por tipos: aplicaciones, documentos, archivos temporales… Pulsa uno para ver el detalle.</p><figure class="dibujo"><div class="dibujo-hoja"><div class="dibujo-disco"><strong>Aplicaciones instaladas</strong><span class="dibujo-barra" aria-hidden="true"><i style="width:68%"></i></span><small>118&nbsp;GB</small></div><div class="dibujo-disco"><strong>Archivos temporales</strong><span class="dibujo-barra" aria-hidden="true"><i style="width:15%"></i></span><small>26,4&nbsp;GB</small></div><div class="dibujo-disco"><strong>Documentos</strong><span class="dibujo-barra" aria-hidden="true"><i style="width:6%"></i></span><small>9,8&nbsp;GB</small></div></div><figcaption>Dibujo de ejemplo. Lo primero que mirar serían las aplicaciones.</figcaption></figure>
         </li>
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-2">
           <h2>Vacía la papelera</h2>
           <p>Lo que borras sigue ocupando sitio hasta que la vacías. Ábrela, comprueba que no hay nada que quieras y pulsa <strong>Vaciar Papelera de reciclaje</strong>.</p>
         </li>
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-3">
           <h2>Revisa la carpeta Descargas</h2>
           <p>Suele estar llena de instaladores y archivos que se usaron una vez. En el Explorador de archivos, ordénala por <strong>Tamaño</strong> y empieza por los grandes.</p>
         </li>
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-4">
           <h2>Usa las Recomendaciones de limpieza</h2>
-          <p>En Windows 11: <span class="camino"><b>Configuración</b> <i aria-hidden="true">›</i> <b>Sistema</b> <i aria-hidden="true">›</i> <b>Almacenamiento</b> <i aria-hidden="true">›</i> <b>Recomendaciones de limpieza</b></span>. Te enseña temporales, archivos grandes o sin usar y programas que no abres. Marcas lo que quieras y pulsas el botón de limpiar.</p><p>Ojo: si aparece la carpeta Descargas en la lista, márcala solo si ya la has revisado.</p>
+          <p>En Windows 11: <span class="camino"><b>Configuración</b> <i aria-hidden="true">›</i> <b>Sistema</b> <i aria-hidden="true">›</i> <b>Almacenamiento</b> <i aria-hidden="true">›</i> <b>Recomendaciones de limpieza</b></span>. Te enseña temporales, archivos grandes o sin usar y programas que no abres. Marcas lo que quieras y pulsas el botón de limpiar.</p><p>Ojo: si aparece la carpeta Descargas en la lista, márcala solo si ya la has revisado.</p><p>En Windows 10: <span class="camino"><b>Configuración</b> <i aria-hidden="true">›</i> <b>Sistema</b> <i aria-hidden="true">›</i> <b>Almacenamiento</b> <i aria-hidden="true">›</i> <b>Archivos temporales</b></span>.</p>
         </li>
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-5">
           <h2>Desinstala lo que no uses</h2>
-          <p><span class="camino"><b>Configuración</b> <i aria-hidden="true">›</i> <b>Aplicaciones</b> <i aria-hidden="true">›</i> <b>Aplicaciones instaladas</b></span>. Ordena por tamaño: los juegos suelen estar arriba del todo. Desinstálalos desde ahí, no borrando su carpeta.</p>
+          <p><span class="camino"><b>Configuración</b> <i aria-hidden="true">›</i> <b>Aplicaciones</b> <i aria-hidden="true">›</i> <b>Aplicaciones instaladas</b></span>. Ordena por tamaño: los juegos suelen estar arriba del todo. Desinstálalos desde ahí, no borrando su carpeta. En Windows 10 se llama <strong>Aplicaciones y características</strong>.</p><p>Ojo con las partidas: algunos juegos las guardan solo en tu equipo. Antes de quitar uno, mira si el juego o su tienda las tiene en la nube.</p>
         </li>
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-6">
           <h2>Si usas OneDrive, deja archivos solo en la nube</h2>
-          <p>En el Explorador, clic derecho en una carpeta de OneDrive y <strong>Liberar espacio</strong>. Los archivos siguen ahí y se descargan al abrirlos, así que necesitarás internet.</p>
+          <p>En el Explorador, clic derecho en una carpeta de OneDrive y <strong>Liberar espacio</strong>. Los archivos siguen ahí y se descargan al abrirlos, así que necesitarás internet.</p><p><strong>No es lo mismo que Eliminar.</strong> Si borras un archivo de OneDrive, se borra también de la nube y de tus otros equipos.</p>
         </li>
       </ol>
         <section class="ayuda-no" aria-labelledby="t-no">
@@ -129,7 +131,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
           <li>Vaciar la unidad pequeña que se llama Recovery o Recuperación: sirve para restaurar el equipo.</li>
           </ul>
         </section>
-        <p class="ayuda-fuentes">Los pasos son los de Windows 11; en Windows 10 algún nombre cambia. De la ayuda de Microsoft: <a href="https://support.microsoft.com/es-es/windows/experience/storage-filemanagement/free-up-drive-space-in-windows">Liberar espacio en unidades de disco</a>.</p>
+        <p class="ayuda-fuentes">Los pasos son los de Windows 11; donde Windows 10 cambia, lo decimos. De la ayuda de Microsoft: <a href="https://support.microsoft.com/es-es/windows/experience/storage-filemanagement/free-up-drive-space-in-windows">Liberar espacio en unidades de disco</a>.</p>
       </div>
       <aside class="ayuda-lado" aria-label="Más ayuda">
         <div class="ayuda-argilum">

@@ -198,12 +198,52 @@ const ok = (bien, que, dato) => { if (!bien) fallos++; console.log(`${bien ? 'OK
       const n = await p.evaluate(() => getComputedStyle(document.querySelector('.ap-campos')).gridTemplateColumns.split(' ').length);
       ok(n === 2, 'Juegos: una al lado de la otra', n);
     }),
+    caso('teclado en la ventana', grande, async (p) => {
+      await p.goto(B);
+      const dentro = (q) => p.evaluate((s) => !!document.activeElement.closest(s), q);
+      await p.locator('[data-que="diagnostico"]').first().focus();
+      await p.keyboard.press('Enter');
+      await p.waitForSelector('.ap-analizando');
+      ok(await dentro('[data-ventana]'), 'al empezar con Intro, el foco sigue en la ventana');
+      await p.waitForSelector('[data-nota]');
+      await pulsar(p, '[data-accion="ver-permiso"]');
+      await p.waitForSelector('[data-capa]');
+      let fuera = 0;
+      for (const t of ['Tab', 'Shift+Tab']) for (let i = 0; i < 6; i++) { await p.keyboard.press(t); if (!await dentro('[data-capa]')) fuera++; }
+      ok(fuera === 0, 'el tabulador no sale del permiso', fuera);
+      await p.evaluate(() => document.activeElement.blur());
+      await p.keyboard.press('Escape');
+      ok(await p.locator('[data-capa]').count() === 0, 'Escape lo cierra aunque el foco no esté en él');
+    }),
+    caso('menú en 961 px', { viewport: { width: 961, height: 700 } }, async (p) => {
+      await p.goto(B + 'ayuda.html');
+      const r = await p.evaluate(() => {
+        const x = [...document.querySelectorAll('.cabecera-fila > *')].map((e) => e.getBoundingClientRect()).filter((q) => q.width);
+        return { ancho: document.documentElement.scrollWidth, pisan: x.some((q, i) => i && q.left < x[i - 1].right), fin: x[x.length - 1].right };
+      });
+      ok(r.ancho === 961 && !r.pisan && r.fin <= 961, 'los ocho apartados caben', r);
+    }),
+    caso('selector de tema con el dedo', { viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true }, async (p) => {
+      await p.goto(B);
+      await p.click('.tema--cabecera [data-tema-valor="oscuro"]');
+      await p.waitForTimeout(900);
+      const r = await p.evaluate(() => {
+        const g = document.querySelector('.tema--cabecera');
+        const s = getComputedStyle(g, '::before');
+        const x = g.getBoundingClientRect().left + g.clientLeft + parseFloat(s.left) + new DOMMatrix(s.transform).e;
+        const q = g.querySelector('[data-tema-valor="oscuro"]').getBoundingClientRect();
+        return [x - q.left, parseFloat(s.width) - q.width];
+      });
+      ok(r.every((d) => Math.abs(d) < 1.5), 'la marca cae sobre el botón elegido', r);
+    }),
   ]);
   // Sin JavaScript, el menú del móvil está a la vista.
   const c = await b.newContext({ ...movil, javaScriptEnabled: false });
   const p = await c.newPage();
   await p.goto(B);
   ok(await p.locator('.menu-movil a').first().isVisible(), 'sin JavaScript, el menú del móvil se ve');
+  await p.goto(B + 'que-hace.html');
+  ok((await p.locator('[data-muestra-hallazgo]').innerText()).length > 100, 'sin JavaScript, se lee el hallazgo de muestra');
   await b.close();
   console.log(fallos ? `${fallos} fallos` : 'todo bien');
   process.exit(fallos ? 1 : 0);

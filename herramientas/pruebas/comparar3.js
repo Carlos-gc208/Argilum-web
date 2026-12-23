@@ -2,7 +2,7 @@
 // y que la publicada sin él (8124): misma imagen, píxel a píxel, en las 9 páginas, ordenador y móvil, claro y oscuro.
 const { chromium } = require('playwright');
 const fs = require('fs');
-const PAGINAS = ['index.html', 'que-hace.html', 'arreglos.html', 'privacidad.html', 'juegos.html', 'guia.html', 'descarga.html', 'novedades.html', 'pc-lento.html', 'disco-lleno.html', 'programas-inicio.html', '404.html'];
+const PAGINAS = ['index.html', 'que-hace.html', 'arreglos.html', 'privacidad.html', 'juegos.html', 'guia.html', 'descarga.html', 'novedades.html', 'ayuda.html', 'pc-lento.html', 'disco-lleno.html', 'programas-inicio.html', '404.html'];
 const reposo = async (p) => {
   await p.evaluate(() => document.querySelectorAll('.aparece').forEach((e) => e.classList.add('visible')));
   await p.waitForTimeout(1600);

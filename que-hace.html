@@ -52,6 +52,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="privacidad.html">Privacidad</a></li>
         <li><a href="juegos.html">Juegos</a></li>
         <li><a href="guia.html">Guía</a></li>
+        <li><a href="ayuda.html">Ayuda</a></li>
         <li><a href="novedades.html">Novedades</a></li>
         <li class="menu-descarga"><a href="descarga.html"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descarga</a></li>
       </ul>
@@ -72,6 +73,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="privacidad.html">Privacidad</a></li>
         <li><a href="juegos.html">Para quien juega</a></li>
         <li><a href="guia.html">Guía de uso</a></li>
+        <li><a href="ayuda.html">Ayuda con tu PC</a></li>
         <li><a href="novedades.html">Novedades</a></li>
       </ul>
       <div class="menu-movil-tema">
@@ -158,7 +160,14 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
       </header>
       <div class="anatomia">
         <div class="aparece">
-          <div class="ap ap--suelta" data-muestra-hallazgo></div>
+          <div class="ap ap--suelta" data-muestra-hallazgo><div class="ap-lista"><div class="ap-fila ap-hallazgo ap-hallazgo--aviso">
+            <div class="ap-fila-boton" style="cursor:default;flex-wrap:wrap;row-gap:8px"><span class="ap-chip tono-aviso">AVISO</span><span class="ap-fila-titulo">Poco espacio libre en C:</span><span class="ap-confianza">Confianza alta</span></div>
+            <div class="ap-detalle" style="padding-left:16px">
+              <div class="ap-que-hacer"><span class="ap-etiqueta">Qué hacer</span><p>Libera espacio en la unidad C: (mueve o elimina lo que no necesites). El análisis de espacio de Argilum (la sección Espacio de la ventana, o el comando argilum space) indica qué ocupa más. Argilum no borra nada por su cuenta: si te propone un arreglo, antes te pide permiso.</p></div>
+              <div class="ap-detalle-columnas"><div><span class="ap-etiqueta">Qué significa</span><p>La unidad C: tiene poco espacio libre. Cuando una unidad se queda sin espacio, Windows y los programas pueden no poder instalar actualizaciones ni guardar datos. Argilum avisa por debajo de unos umbrales propios, que no son una norma de Microsoft.</p></div><div><span class="ap-etiqueta">Por qué importa</span><p>Puede dificultar las actualizaciones y los programas que necesitan espacio de trabajo. Todavía hay margen, pero conviene actuar.</p></div></div>
+              <div class="ap-secundario"><span class="ap-etiqueta">Cómo comprobarlo</span><p>Vuelve a ejecutar el diagnóstico y comprueba que el espacio libre de C: ha aumentado, o míralo en Este equipo, en el Explorador de archivos.</p><p class="ap-datos">Datos: C: tiene 44,7&nbsp;GiB libres de 446,1&nbsp;GiB (10,0 % libre)</p></div>
+            </div>
+          </div></div></div>
           <p class="texto-suave pequeno" style="margin-top:10px">Un hallazgo del equipo de ejemplo, tal como sale en la ventana.</p>
         </div>
         <ol class="partes aparece" aria-label="Las partes de un hallazgo">

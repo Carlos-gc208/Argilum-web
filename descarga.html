@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Descargar Argilum para Windows 10 y 11: próximamente</title>
-<meta name="description" content="Descargar Argilum para Windows 10 y 11. La primera versión pública llegará pronto: sin instalación, sin permisos de administrador y sin usar internet.">
+<meta name="description" content="Descargar Argilum para Windows 10 y 11. Todavía en pruebas: en qué punto está y cómo será. Sin instalación, sin permisos de administrador y sin usar internet.">
 <link rel="canonical" href="https://argilum.com/descarga.html">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F3F7FC" media="(prefers-color-scheme: light)">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Argilum">
 <meta property="og:title" content="Descargar Argilum para Windows 10 y 11: próximamente">
-<meta property="og:description" content="Descargar Argilum para Windows 10 y 11. La primera versión pública llegará pronto: sin instalación, sin permisos de administrador y sin usar internet.">
+<meta property="og:description" content="Descargar Argilum para Windows 10 y 11. Todavía en pruebas: en qué punto está y cómo será. Sin instalación, sin permisos de administrador y sin usar internet.">
 <meta property="og:url" content="https://argilum.com/descarga.html">
 <meta property="og:image" content="https://argilum.com/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -50,6 +50,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="privacidad.html">Privacidad</a></li>
         <li><a href="juegos.html">Juegos</a></li>
         <li><a href="guia.html">Guía</a></li>
+        <li><a href="ayuda.html">Ayuda</a></li>
         <li><a href="novedades.html">Novedades</a></li>
         <li class="menu-descarga"><a href="descarga.html" aria-current="page"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descarga</a></li>
       </ul>
@@ -70,6 +71,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="privacidad.html">Privacidad</a></li>
         <li><a href="juegos.html">Para quien juega</a></li>
         <li><a href="guia.html">Guía de uso</a></li>
+        <li><a href="ayuda.html">Ayuda con tu PC</a></li>
         <li><a href="novedades.html">Novedades</a></li>
       </ul>
       <div class="menu-movil-tema">
@@ -89,8 +91,8 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
     <div class="contenedor">
       <header class="pagina-cabeza">
         <p class="antetitulo">Descarga</p>
-        <h1 id="t-pagina">La primera versión pública llegará pronto</h1>
-        <p>Argilum está en fase de pruebas. Será una carpeta que descomprimes y abres con doble clic, sin instalación.</p>
+        <h1 id="t-pagina">Todavía no se puede descargar</h1>
+        <p>Argilum está en fase de pruebas. Cuando salga, será una carpeta que descomprimes y abres con doble clic, sin instalación.</p>
       </header>
       <div class="descarga">
         <div>
@@ -105,26 +107,24 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
                 <p class="descarga-estado">Próximamente · versión 0.1</p>
               </div>
             </div>
-            <p>Todavía no se puede descargar. Cuando esté lista, este botón te dará el archivo, y aquí mismo tendrás un código para comprobar que es el original (su huella <span class="junto">SHA-256</span>).</p>
+            <p>Cuando esté lista la primera versión, este botón te dará el archivo, y aquí mismo tendrás un código para comprobar que es el original (su huella <span class="junto">SHA-256</span>).</p>
             <button type="button" class="boton boton--grande boton--apagado" disabled><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar Argilum · próximamente</button>
             <p class="descarga-detalle">Para Windows 10 y 11 de 64&nbsp;bits&nbsp;· unos 27&nbsp;MB&nbsp;· sin&nbsp;instalación</p>
           </div>
 
-          <h2 class="subtitulo descarga-titulo">Cómo se abre</h2>
-          <ol class="pasos">
-            <li><span>Descomprime el archivo .zip en cualquier carpeta, por ejemplo en tu Escritorio: clic derecho en el .zip y «Extraer todo…».</span></li>
-            <li><span>Entra en la carpeta «argilum» y abre <strong>ArgilumApp.exe</strong> con doble clic.</span></li>
-            <li><span>Pulsa «Revisar mi PC». Tarda unos segundos.</span></li>
-          </ol>
+          <h2 class="subtitulo descarga-titulo">En qué punto está</h2>
+          <ul class="estado-proyecto">
+            <li class="hecho">El programa funciona: revisa el equipo, el espacio y los juegos.<small>Es lo que ves en la <a href="./#ventana">ventana de ejemplo</a>, con los textos del programa.</small></li>
+            <li class="hecho">Más de 3.300 pruebas automáticas, todas pasadas el 22 de diciembre de 2026.<small>Vigilan, entre otras cosas, que no use internet y que no cambie nada sin permiso.</small></li>
+            <li>Falta probarlo en más equipos.<small>Cada PC es distinto. Hasta entonces, no se reparte.</small></li>
+            <li>Falta decidir la firma digital y cerrar la licencia de uso.<small>No hay fecha: saldrá cuando esto esté.</small></li>
+          </ul>
 
           <div class="smartscreen">
-            <h2>Si Windows avisa la primera vez</h2>
-            <p>Windows puede mostrar «Windows protegió su PC» o decir que el editor es desconocido. Sale porque el programa todavía no tiene firma digital, algo habitual en programas nuevos, no porque se haya encontrado nada malo. Para abrirlo igualmente:</p>
-            <ol>
-              <li>Pulsa «Más información».</li>
-              <li>Pulsa «Ejecutar de todas formas».</li>
-            </ol>
-            <p style="margin-top:10px">Descárgalo solo desde esta web: si lo has conseguido en otro sitio, no lo abras.</p>
+            <h2>Cómo sabrás que es de fiar</h2>
+            <p>El único enlace bueno será el de esta página. Si hoy lo ves para descargar en otro sitio, no lo abras: todavía no se reparte.</p>
+            <p>Cuando salga, aquí tendrás tres cosas: la huella del archivo y cómo compararla en Windows, si lleva o no firma digital, y qué verás exactamente la primera vez que lo abras.</p>
+            <p>Y lo que promete sobre tus datos lo podrás <a href="privacidad.html#comprobarlo">comprobar tú</a>, sin fiarte de esta página.</p>
           </div>
         </div>
         <div>
@@ -188,8 +188,8 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
           <div class="pregunta-respuesta"><p>Dos cosas, en una carpeta de tu usuario: tus ajustes (el tema y si Solo mirar está activado) y el historial de los arreglos, con fechas y cifras pero sin nombres de archivos ni rutas. Se pueden leer con el Bloc de notas, y puedes borrarlos cuando quieras.</p></div>
         </details>
         <details class="pregunta">
-          <summary>¿Por qué Windows me avisa al abrirlo?<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="pregunta-respuesta"><p>Porque los programas aún no tienen firma digital, algo habitual en programas nuevos. Windows muestra «editor desconocido» y te deja abrirlo igualmente desde «Más información».</p></div>
+          <summary>¿Me avisará Windows al abrirlo?<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="pregunta-respuesta"><p>Puede que sí. Windows avisa cuando un programa es nuevo o no lleva firma digital, y la versión de pruebas todavía no la lleva. El día que se publique, la página de descarga dirá si está firmado y qué verás. Mientras tanto, no abras nada que diga ser Argilum: aún no se reparte.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Cómo lo desinstalo?<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>

@@ -90,7 +90,7 @@ const { chromium } = require('playwright');
   ok(boton && boton.x + boton.width <= 360 && boton.x >= caja.x + caja.width, 'Móvil 360: el botón de menú cabe a la derecha');
   await p.click('.menu-boton'); await p.waitForTimeout(250);
   const enlaces = await p.locator('#menu-movil a').allInnerTexts();
-  ok(enlaces.join('|') === 'Inicio|Qué hace|Arreglos con tu permiso|Privacidad|Para quien juega|Guía de uso|Novedades', 'Menú del móvil: ' + enlaces.join(', '));
+  ok(enlaces.join('|') === 'Inicio|Qué hace|Arreglos con tu permiso|Privacidad|Para quien juega|Guía de uso|Ayuda con tu PC|Novedades', 'Menú del móvil: ' + enlaces.join(', '));
   ok(await p.locator('#menu-movil a[aria-current="page"]').innerText() === 'Para quien juega', 'Menú del móvil marca la página actual');
   await p.keyboard.press('Escape'); await p.waitForTimeout(250);
   ok(!(await p.locator('#menu-movil').evaluate(e => e.classList.contains('abierto'))), 'Esc cierra el menú');

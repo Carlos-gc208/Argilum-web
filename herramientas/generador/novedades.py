@@ -39,5 +39,5 @@ cuerpo = '''
 '''
 
 pagina('novedades.html', 'Novedades: las versiones de Argilum',
-       'Las nuevas versiones de Argilum y lo que trae cada una. La primera llegará pronto.',
+       'Las nuevas versiones de Argilum y lo que trae cada una. Aún no ha salido la primera.',
        cuerpo, actual='novedades.html')

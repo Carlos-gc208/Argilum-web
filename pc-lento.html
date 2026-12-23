@@ -31,7 +31,7 @@ addEventListener('pageswap',c);addEventListener('pagereveal',c);
 /* A veces el propio navegador cancela el paso entre páginas por dentro, sin dejar que la página lo vea: ese aviso tampoco va a la consola. */
 addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='InvalidStateError'&&/[Tt]ransition/.test(r.message||''))e.preventDefault();});})();</script>
 <link rel="stylesheet" href="assets/argilum.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Argilum", "item": "https://argilum.com/"}, {"@type": "ListItem", "position": 2, "name": "Mi PC va lento: qué mirar primero", "item": "https://argilum.com/pc-lento.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Argilum", "item": "https://argilum.com/"}, {"@type": "ListItem", "position": 2, "name": "Ayuda con tu PC", "item": "https://argilum.com/ayuda.html"}, {"@type": "ListItem", "position": 3, "name": "Mi PC va lento: qué mirar primero", "item": "https://argilum.com/pc-lento.html"}]}</script>
 <script src="assets/web.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -51,6 +51,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="privacidad.html">Privacidad</a></li>
         <li><a href="juegos.html">Juegos</a></li>
         <li><a href="guia.html">Guía</a></li>
+        <li><a href="ayuda.html" aria-current="true">Ayuda</a></li>
         <li><a href="novedades.html">Novedades</a></li>
         <li class="menu-descarga"><a href="descarga.html"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descarga</a></li>
       </ul>
@@ -71,6 +72,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="privacidad.html">Privacidad</a></li>
         <li><a href="juegos.html">Para quien juega</a></li>
         <li><a href="guia.html">Guía de uso</a></li>
+        <li><a href="ayuda.html" aria-current="true">Ayuda con tu PC</a></li>
         <li><a href="novedades.html">Novedades</a></li>
       </ul>
       <div class="menu-movil-tema">
@@ -88,7 +90,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
 <main id="contenido">
   <div class="contenedor">
     <header class="pagina-cabeza">
-      <p class="antetitulo">Ayuda con tu PC</p>
+      <p class="antetitulo"><a href="ayuda.html">Ayuda con tu PC</a></p>
       <h1>Mi PC va lento: qué mirar primero</h1>
       <p>Casi siempre es una de estas siete cosas. Van en orden: primero lo que cuesta un minuto, al final lo que cuesta dinero.</p>
     </header>
@@ -96,33 +98,33 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
       <div class="ayuda-cuerpo">
         <p class="ayuda-corto"><strong>En corto.</strong> Reinicia, mira qué programa está ocupando el equipo y comprueba que el disco no esté casi lleno. Si aun así va lento siempre, mira si Windows está en un disco duro antiguo.</p>
       <ol class="ayuda-pasos">
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-1">
           <h2>Reinicia de verdad</h2>
           <p>Elige <strong>Reiniciar</strong>, no Apagar. Con el inicio rápido de Windows, apagar y encender no siempre empieza de cero, y algunas actualizaciones solo terminan al reiniciar.</p>
         </li>
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-2">
           <h2>Mira qué lo está ocupando ahora</h2>
-          <p>Pulsa <kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>Esc</kbd> para abrir el <strong>Administrador de tareas</strong>. En <strong>Procesos</strong>, pulsa el título de la columna CPU, Memoria o Disco para poner arriba lo que más gasta.</p><p>Si es un programa que conoces y no lo estás usando, guarda lo que tengas abierto en él y ciérralo. Si no sabes qué es, no lo cierres: busca antes su nombre.</p>
+          <p>Pulsa <kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>Esc</kbd> para abrir el <strong>Administrador de tareas</strong>. En <strong>Procesos</strong>, pulsa el título de la columna CPU, Memoria o Disco para poner arriba lo que más gasta.</p><figure class="dibujo"><div class="dibujo-hoja"><div class="dibujo-tabla"><span>Nombre</span><span>CPU</span><span>Memoria</span><span>Disco</span><span>Navegador</span><span class="dibujo-fuerte">62 %</span><span>2.140 MB</span><span>1 MB/s</span><span>Antivirus</span><span>6 %</span><span>180 MB</span><span>4 MB/s</span><span>Música</span><span>1 %</span><span>210 MB</span><span>0 MB/s</span></div></div><figcaption>Dibujo de ejemplo. Aquí lo que ocupa el equipo es el navegador, con un 62 % del procesador.</figcaption></figure><p>Si es un programa que conoces y no lo estás usando, guarda lo que tengas abierto en él y ciérralo. Si no sabes qué es, no lo cierres: busca antes su nombre.</p>
         </li>
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-3">
           <h2>Comprueba el espacio libre</h2>
-          <p>Abre el Explorador de archivos y entra en <strong>Este equipo</strong>. Si la barra de C: está en rojo, Windows no tiene sitio para trabajar ni para actualizarse. Sigue por <a href="disco-lleno.html">El disco está lleno</a>.</p>
+          <p>Abre el Explorador de archivos y entra en <strong>Este equipo</strong>. Si la barra de C: está en rojo, queda poco sitio para trabajar y para actualizarse. Sigue por <a href="disco-lleno.html">El disco está lleno</a>.</p><figure class="dibujo"><div class="dibujo-hoja"><div class="dibujo-disco"><strong>Disco local (C:)</strong><span class="dibujo-barra" aria-hidden="true"><i class="lleno" style="width:94%"></i></span><small>14,2&nbsp;GB disponibles de 237&nbsp;GB</small></div><div class="dibujo-disco"><strong>Datos (D:)</strong><span class="dibujo-barra" aria-hidden="true"><i style="width:41%"></i></span><small>548&nbsp;GB disponibles de 931&nbsp;GB</small></div></div><figcaption>Dibujo de ejemplo. C: está casi lleno; D: tiene sitio de sobra.</figcaption></figure>
         </li>
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-4">
           <h2>Quita programas del arranque</h2>
           <p>Si lo peor es al encender, suele ser esto: muchos programas que se abren a la vez. Se desactivan en dos minutos y se pueden volver a activar: <a href="programas-inicio.html">Tarda en encender</a>.</p>
         </li>
-        <li class="ayuda-paso">
-          <h2>Mira si tienes un SSD o un disco duro</h2>
-          <p>En el Administrador de tareas, entra en <strong>Rendimiento</strong> y pulsa el disco donde está C:. Pone <strong>SSD</strong> o <strong>HDD</strong>.</p><p>Si pone HDD, Windows está en un disco duro mecánico, mucho más lento. Cambiarlo por un SSD es de lo que más se nota en un equipo antiguo.</p>
+        <li class="ayuda-paso" id="paso-5">
+          <h2>Descarta un virus</h2>
+          <p>Haz un <strong>Examen rápido</strong> con el antivirus de Windows: <span class="camino"><b>Configuración</b> <i aria-hidden="true">›</i> <b>Privacidad y seguridad</b> <i aria-hidden="true">›</i> <b>Seguridad de Windows</b> <i aria-hidden="true">›</i> <b>Protección contra virus y amenazas</b></span>.</p><p>En Windows 10: <span class="camino"><b>Configuración</b> <i aria-hidden="true">›</i> <b>Actualización y seguridad</b> <i aria-hidden="true">›</i> <b>Seguridad de Windows</b></span>.</p>
         </li>
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-6">
+          <h2>Mira si tienes un SSD o un disco duro</h2>
+          <p>En el Administrador de tareas, entra en <strong>Rendimiento</strong> y pulsa el disco donde está C:. Pone <strong>SSD</strong> o <strong>HDD</strong>.</p><figure class="dibujo"><div class="dibujo-hoja"><div class="dibujo-fila"><span>Disco 0 (C:)<small>Windows está aquí</small></span><span class="dibujo-etiqueta">HDD</span></div><div class="dibujo-fila"><span>Disco 1 (D:)<small>Archivos</small></span><span class="dibujo-etiqueta">SSD</span></div></div><figcaption>Dibujo de ejemplo. Este equipo saldría ganando con Windows en el SSD.</figcaption></figure><p>Si pone HDD, Windows está en un disco duro mecánico, mucho más lento. Cambiarlo por un SSD es de lo que más se nota en un equipo antiguo. Antes de cambiar nada, haz una copia de tus archivos en otro disco o en la nube.</p>
+        </li>
+        <li class="ayuda-paso" id="paso-7">
           <h2>Mira si te falta memoria</h2>
           <p>En <strong>Rendimiento</strong>, <strong>Memoria</strong>, con tus programas de siempre abiertos. Si sigue por encima del 90 % durante varios minutos, el equipo va justo. Con menos de 8&nbsp;GB es fácil que pase: cierra lo que no uses o mira en la web del fabricante si se puede ampliar.</p>
-        </li>
-        <li class="ayuda-paso">
-          <h2>Descarta un virus</h2>
-          <p>Haz un <strong>Examen rápido</strong> con el antivirus de Windows: <span class="camino"><b>Configuración</b> <i aria-hidden="true">›</i> <b>Privacidad y seguridad</b> <i aria-hidden="true">›</i> <b>Seguridad de Windows</b> <i aria-hidden="true">›</i> <b>Protección contra virus y amenazas</b></span>.</p>
         </li>
       </ol>
         <section class="ayuda-no" aria-labelledby="t-no">
@@ -133,7 +135,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
           <li>Cambiar varias cosas a la vez: si mejora o empeora, no sabrás cuál fue.</li>
           </ul>
         </section>
-        <p class="ayuda-fuentes">Los pasos son los de Windows 11; en Windows 10 algún nombre cambia. De la ayuda de Microsoft: <a href="https://support.microsoft.com/es-es/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows">Sugerencias para mejorar el rendimiento del PC</a>.</p>
+        <p class="ayuda-fuentes">Los pasos son los de Windows 11; donde Windows 10 cambia, lo decimos. De la ayuda de Microsoft: <a href="https://support.microsoft.com/es-es/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows">Sugerencias para mejorar el rendimiento del PC</a>.</p>
       </div>
       <aside class="ayuda-lado" aria-label="Más ayuda">
         <div class="ayuda-argilum">

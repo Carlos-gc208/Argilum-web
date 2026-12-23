@@ -1022,7 +1022,8 @@
       delete st.estadoPagina[st.pagina];
       const oculto = st.ocultar;
       const inicio = performance.now();
-      pintar();
+      // El botón pulsado desaparece al pintar: el foco pasa al título, para que el teclado siga dentro de la ventana.
+      pintar({ enfocar: pagina.contains(document.activeElement) });
       anunciar(que === 'espacio' ? 'Midiendo qué ocupa la unidad de Windows.' : 'Analizando tu equipo.');
       if (que === 'diag') {
         await espera(2600);
@@ -1361,11 +1362,25 @@
     });
 
     /* Teclado */
+    function cerrarConEscape(ev) {
+      ev.preventDefault();
+      if (st.dialogo.fase === 'pregunta') accionDialogo('p-ahora-no');
+      else if (st.dialogo.fase === 'abierto') siguiente();
+    }
+    // Con el permiso abierto y el foco en ningún sitio (tras pulsar en el fondo), Escape también lo cierra.
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && st.dialogo && document.activeElement === document.body) cerrarConEscape(ev);
+    });
     ap.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape' && st.dialogo) {
-        ev.preventDefault();
-        if (['pregunta'].includes(st.dialogo.fase)) accionDialogo('p-ahora-no');
-        else if (st.dialogo.fase === 'abierto') siguiente();
+      if (ev.key === 'Escape' && st.dialogo) { cerrarConEscape(ev); return; }
+      if (ev.key === 'Tab' && st.dialogo) {
+        // Mientras se pide permiso, el tabulador da la vuelta dentro de la ventana de permiso.
+        const botones = Array.from(ap.querySelectorAll('[data-capa] button:not([disabled])'));
+        const i = botones.indexOf(document.activeElement);
+        if (botones.length && (ev.shiftKey ? i <= 0 : i === botones.length - 1)) {
+          ev.preventDefault();
+          botones[ev.shiftKey ? botones.length - 1 : 0].focus();
+        }
         return;
       }
       if (ev.key === 'Escape' && estrecha() && !plegada()) { st.plegadaElegida = null; aplicarPlegado(); ap.querySelector('.ap-plegar').focus(); return; }
@@ -1630,26 +1645,6 @@
     pintar(false);
   }
 
-  /* 13. Muestra de un hallazgo, abierta, igual que en la ventana -------- */
-  function crearMuestra(raiz) {
-    const f = E.diag.findings[0];
-    raiz.innerHTML = `<div class="ap-lista"><div class="ap-fila ap-hallazgo ap-hallazgo--${TONO[f.chip]}">
-      <div class="ap-fila-boton" style="cursor:default;flex-wrap:wrap;row-gap:8px">
-        <span class="ap-chip tono-${TONO[f.chip]}">${esc(f.label)}</span>
-        <span class="ap-fila-titulo">${esc(f.title)}</span>
-        <span class="ap-confianza">${esc(f.confidence)}</span>
-      </div>
-      <div class="ap-detalle" style="padding-left:16px">
-        <div class="ap-que-hacer"><span class="ap-etiqueta">Qué hacer</span><p>${esc(f.todo)}</p></div>
-        <div class="ap-detalle-columnas">
-          <div><span class="ap-etiqueta">Qué significa</span><p>${esc(f.meaning)}</p></div>
-          <div><span class="ap-etiqueta">Por qué importa</span><p>${esc(f.impact)}</p></div>
-        </div>
-        <div class="ap-secundario"><span class="ap-etiqueta">Cómo comprobarlo</span><p>${esc(f.check)}</p><p class="ap-datos">Datos: ${esc(f.evidence.join('; '))}</p></div>
-      </div>
-    </div></div>`;
-  }
-
   /* 14. Arranque ----------------------------------------------------------- */
   function arrancar() {
     let ventana = null;
@@ -1659,7 +1654,6 @@
     document.querySelectorAll('[data-mini-historial]').forEach(crearMiniHistorial);
     document.querySelectorAll('[data-demo-ocultar]').forEach(crearDemoOcultar);
     document.querySelectorAll('[data-calculadora]').forEach(crearCalculadora);
-    document.querySelectorAll('[data-muestra-hallazgo]').forEach(crearMuestra);
     // Enlaces "Verlo en la ventana": abren esa sección y suben hasta la ventana.
     document.addEventListener('click', (ev) => {
       const a = ev.target.closest('[data-abrir-ventana]');

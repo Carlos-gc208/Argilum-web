@@ -31,7 +31,7 @@ addEventListener('pageswap',c);addEventListener('pagereveal',c);
 /* A veces el propio navegador cancela el paso entre páginas por dentro, sin dejar que la página lo vea: ese aviso tampoco va a la consola. */
 addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='InvalidStateError'&&/[Tt]ransition/.test(r.message||''))e.preventDefault();});})();</script>
 <link rel="stylesheet" href="assets/argilum.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Argilum", "item": "https://argilum.com/"}, {"@type": "ListItem", "position": 2, "name": "Tarda en encender: quita programas del inicio", "item": "https://argilum.com/programas-inicio.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Argilum", "item": "https://argilum.com/"}, {"@type": "ListItem", "position": 2, "name": "Ayuda con tu PC", "item": "https://argilum.com/ayuda.html"}, {"@type": "ListItem", "position": 3, "name": "Tarda en encender: quita programas del inicio", "item": "https://argilum.com/programas-inicio.html"}]}</script>
 <script src="assets/web.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -51,6 +51,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="privacidad.html">Privacidad</a></li>
         <li><a href="juegos.html">Juegos</a></li>
         <li><a href="guia.html">Guía</a></li>
+        <li><a href="ayuda.html" aria-current="true">Ayuda</a></li>
         <li><a href="novedades.html">Novedades</a></li>
         <li class="menu-descarga"><a href="descarga.html"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descarga</a></li>
       </ul>
@@ -71,6 +72,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         <li><a href="privacidad.html">Privacidad</a></li>
         <li><a href="juegos.html">Para quien juega</a></li>
         <li><a href="guia.html">Guía de uso</a></li>
+        <li><a href="ayuda.html" aria-current="true">Ayuda con tu PC</a></li>
         <li><a href="novedades.html">Novedades</a></li>
       </ul>
       <div class="menu-movil-tema">
@@ -88,7 +90,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
 <main id="contenido">
   <div class="contenedor">
     <header class="pagina-cabeza">
-      <p class="antetitulo">Ayuda con tu PC</p>
+      <p class="antetitulo"><a href="ayuda.html">Ayuda con tu PC</a></p>
       <h1>Tarda en encender: quita programas del inicio</h1>
       <p>Muchos programas se apuntan solos para abrirse con Windows. Puedes quitarlos de ahí sin desinstalarlos, y volver atrás cuando quieras.</p>
     </header>
@@ -96,25 +98,25 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
       <div class="ayuda-cuerpo">
         <p class="ayuda-corto"><strong>En corto.</strong> Ve a <span class="camino"><b>Configuración</b> <i aria-hidden="true">›</i> <b>Aplicaciones</b> <i aria-hidden="true">›</i> <b>Inicio</b></span>, apaga los que no necesites nada más encender y reinicia.</p>
       <ol class="ayuda-pasos">
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-1">
           <h2>Abre la lista</h2>
-          <p><span class="camino"><b>Configuración</b> <i aria-hidden="true">›</i> <b>Aplicaciones</b> <i aria-hidden="true">›</i> <b>Inicio</b></span>. Cada programa tiene un interruptor y, al lado, cuánto pesa en el arranque: sin impacto, bajo, medio o alto.</p><p>También está en el Administrador de tareas (<kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>Esc</kbd>), en <strong>Aplicaciones de arranque</strong>. En Windows 10 se llama <strong>Inicio</strong>.</p>
+          <p><span class="camino"><b>Configuración</b> <i aria-hidden="true">›</i> <b>Aplicaciones</b> <i aria-hidden="true">›</i> <b>Inicio</b></span>. Cada programa tiene un interruptor y, al lado, cuánto pesa en el arranque: sin impacto, bajo, medio o alto.</p><figure class="dibujo"><div class="dibujo-hoja"><div class="dibujo-fila"><span>Lanzador de juegos<small>Impacto alto</small></span><span class="dibujo-valor">Desactivado</span><span class="dibujo-llave" aria-hidden="true"></span></div><div class="dibujo-fila"><span>Música<small>Impacto medio</small></span><span class="dibujo-valor">Desactivado</span><span class="dibujo-llave" aria-hidden="true"></span></div><div class="dibujo-fila"><span>Seguridad de Windows<small>Impacto bajo</small></span><span class="dibujo-valor">Activado</span><span class="dibujo-llave si" aria-hidden="true"></span></div></div><figcaption>Dibujo de ejemplo. El programa de seguridad se queda encendido.</figcaption></figure><p>También está en el Administrador de tareas (<kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>Esc</kbd>), en <strong>Aplicaciones de arranque</strong>. En Windows 10 se llama <strong>Inicio</strong>.</p>
         </li>
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-2">
           <h2>Decide cuáles apagas</h2>
           <p><strong>Suelen sobrar:</strong> lanzadores de juegos, programas de música, chats que no uses a diario y actualizadores.</p><p><strong>Mejor dejarlos:</strong> el antivirus, el sonido, el panel táctil o el teclado del portátil, y la copia de seguridad o la nube si dependes de ella.</p><p>¿No sabes qué es? Déjalo encendido y busca su nombre antes.</p>
         </li>
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-3">
           <h2>Apaga y reinicia</h2>
           <p>Empieza por los de impacto alto. El programa sigue instalado: lo abres tú cuando lo necesites.</p>
         </li>
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-4">
           <h2>Si echas algo en falta</h2>
           <p>Vuelve a la misma lista y enciende su interruptor. No se ha perdido nada.</p>
         </li>
-        <li class="ayuda-paso">
+        <li class="ayuda-paso" id="paso-5">
           <h2>Si sigue tardando</h2>
-          <p>Lo más probable es que Windows esté en un disco duro antiguo en lugar de un SSD. Cómo mirarlo: <a href="pc-lento.html">Mi PC va lento</a>, paso 5.</p>
+          <p>Lo más probable es que Windows esté en un disco duro antiguo en lugar de un SSD. Cómo mirarlo: <a href="pc-lento.html#paso-6">Mi PC va lento, paso 6</a>.</p>
         </li>
       </ol>
         <section class="ayuda-no" aria-labelledby="t-no">
@@ -124,7 +126,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
           <li>Desactivar servicios de Windows siguiendo una lista de internet: es otra cosa, y puede dejar algo sin funcionar.</li>
           </ul>
         </section>
-        <p class="ayuda-fuentes">Los pasos son los de Windows 11; en Windows 10 algún nombre cambia. De la ayuda de Microsoft: <a href="https://support.microsoft.com/es-es/windows/experience/startup-boot/configure-startup-applications-in-windows">Configurar las aplicaciones de inicio</a>.</p>
+        <p class="ayuda-fuentes">Los pasos son los de Windows 11; donde Windows 10 cambia, lo decimos. De la ayuda de Microsoft: <a href="https://support.microsoft.com/es-es/windows/experience/startup-boot/configure-startup-applications-in-windows">Configurar las aplicaciones de inicio</a>.</p>
       </div>
       <aside class="ayuda-lado" aria-label="Más ayuda">
         <div class="ayuda-argilum">

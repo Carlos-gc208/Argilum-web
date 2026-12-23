@@ -1,7 +1,7 @@
 # Plantilla común de la web de Argilum: cabecera, menú, pie y <head> de cada página.
 # Cada página se genera con pagina(...). Para cambiar el menú o el pie, se cambia aquí
 # y se vuelven a generar todas (python3 todo.py).
-import pathlib, re
+import html as _html, json, pathlib, re
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]  # la carpeta del repositorio
 
@@ -15,6 +15,8 @@ MENU = [
 ]
 DESCARGA = 'descarga.html'
 
+AYUDA_INICIO = 'ayuda.html'
+
 # Páginas que ayudan aunque no se tenga el programa: (archivo, texto del enlace).
 AYUDA = [
     ('pc-lento.html', 'Mi PC va lento'),
@@ -25,6 +27,26 @@ AYUDA = [
 # Quién hace Argilum y cómo escribirle. Con None, la web no dice nada.
 AUTOR = 'Carlos'
 CONTACTO = ('mailto:hola@argilum.com', 'hola@argilum.com')  # (dirección del enlace, texto)
+
+
+def muestra_hallazgo(corta=False):
+    """El primer hallazgo del equipo de ejemplo, como sale en la ventana. «corta», para la portada: sin
+    la línea de comandos y con las unidades como las escribe Windows (GB)."""
+    texto = (RAIZ / 'assets/ejemplo.js').read_text(encoding='utf-8')
+    f = json.loads(texto[texto.index('window.ARGILUM_EJEMPLO = ') + 25:].rstrip().rstrip(';'))['diag']['findings'][0]
+    e = lambda t: _html.escape(t, quote=False)
+    hacer, comprobar = f['todo'], f'<p>{e(f["check"])}</p><p class="ap-datos">Datos: {e("; ".join(f["evidence"]))}</p>'
+    if corta:
+        hacer = hacer.replace(' (la sección Espacio de la ventana, o el comando argilum space)', '')
+        comprobar = comprobar.replace('GiB', 'GB')
+    return f'''<div class="ap ap--suelta" data-muestra-hallazgo><div class="ap-lista"><div class="ap-fila ap-hallazgo ap-hallazgo--aviso">
+            <div class="ap-fila-boton" style="cursor:default;flex-wrap:wrap;row-gap:8px"><span class="ap-chip tono-aviso">{e(f["label"])}</span><span class="ap-fila-titulo">{e(f["title"])}</span><span class="ap-confianza">{e(f["confidence"])}</span></div>
+            <div class="ap-detalle" style="padding-left:16px">
+              <div class="ap-que-hacer"><span class="ap-etiqueta">Qué hacer</span><p>{e(hacer)}</p></div>
+              <div class="ap-detalle-columnas"><div><span class="ap-etiqueta">Qué significa</span><p>{e(f["meaning"])}</p></div><div><span class="ap-etiqueta">Por qué importa</span><p>{e(f["impact"])}</p></div></div>
+              <div class="ap-secundario"><span class="ap-etiqueta">Cómo comprobarlo</span>{comprobar}</div>
+            </div>
+          </div></div></div>'''
 
 
 def quien():
@@ -68,6 +90,8 @@ def enlace(archivo, base):
 
 
 def actual_attr(archivo, actual):
+    if archivo == AYUDA_INICIO and actual in [a for a, _ in AYUDA]:
+        return ' aria-current="true"'  # dentro de ese apartado, pero no es esa página
     return ' aria-current="page"' if archivo == actual else ''
 
 
@@ -76,6 +100,7 @@ def cabecera(actual, base):
     movil = '\n'.join(
         [f'        <li><a href="{enlace("index.html", base)}"{actual_attr("index.html", actual)}>Inicio</a></li>']
         + [f'        <li><a href="{enlace(a, base)}"{actual_attr(a, actual)}>{largo}</a></li>' for a, _, largo in MENU]
+        + [f'        <li><a href="{enlace(AYUDA_INICIO, base)}"{actual_attr(AYUDA_INICIO, actual)}>Ayuda con tu PC</a></li>']
         + [f'        <li><a href="{enlace("novedades.html", base)}"{actual_attr("novedades.html", actual)}>Novedades</a></li>'])
     return f'''<a class="saltar" href="#contenido">Saltar al contenido</a>
 
@@ -88,6 +113,7 @@ def cabecera(actual, base):
     <nav class="menu-principal" aria-label="Principal">
       <ul>
 {items}
+        <li><a href="{enlace(AYUDA_INICIO, base)}"{actual_attr(AYUDA_INICIO, actual)}>Ayuda</a></li>
         <li><a href="{enlace('novedades.html', base)}"{actual_attr('novedades.html', actual)}>Novedades</a></li>
         <li class="menu-descarga"><a href="{enlace(DESCARGA, base)}"{actual_attr(DESCARGA, actual)}>{ICONO_DESCARGA}Descarga</a></li>
       </ul>
