@@ -73,7 +73,7 @@ def ayuda(archivo, titulo_web, descripcion, h1, entradilla, corto, pasos, evitar
           <h2>Qué hace Argilum con esto</h2>
           <p>{argilum}</p>
           <a class="boton boton--principal" href="./#{enlace_ventana}">Probarlo en el ejemplo</a>
-          <p class="pequeno">Todavía no se puede <a href="descarga.html">descargar</a>.</p>
+          <p class="pequeno">De momento, la <a href="descarga.html">descarga</a> es solo para probadores.</p>
         </div>
         <h2 class="ayuda-otras">También puede ayudarte</h2>
         <ul>

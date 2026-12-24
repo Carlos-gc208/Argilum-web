@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Descargar Argilum para Windows 10 y 11: próximamente</title>
-<meta name="description" content="Descargar Argilum para Windows 10 y 11. Todavía en pruebas: en qué punto está y cómo será. Sin instalación, sin permisos de administrador y sin usar internet.">
+<title>Descargar Argilum para Windows 10 y 11: versión para probadores</title>
+<meta name="description" content="Descargar Argilum para Windows 10 y 11. De momento, solo para probadores con contraseña: en qué punto está y qué necesitas. Sin instalación, sin permisos de administrador y sin usar internet.">
 <link rel="canonical" href="https://argilum.com/descarga.html">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F3F7FC" media="(prefers-color-scheme: light)">
@@ -16,8 +16,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Argilum">
-<meta property="og:title" content="Descargar Argilum para Windows 10 y 11: próximamente">
-<meta property="og:description" content="Descargar Argilum para Windows 10 y 11. Todavía en pruebas: en qué punto está y cómo será. Sin instalación, sin permisos de administrador y sin usar internet.">
+<meta property="og:title" content="Descargar Argilum para Windows 10 y 11: versión para probadores">
+<meta property="og:description" content="Descargar Argilum para Windows 10 y 11. De momento, solo para probadores con contraseña: en qué punto está y qué necesitas. Sin instalación, sin permisos de administrador y sin usar internet.">
 <meta property="og:url" content="https://argilum.com/descarga.html">
 <meta property="og:image" content="https://argilum.com/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -32,6 +32,7 @@ addEventListener('pageswap',c);addEventListener('pagereveal',c);
 addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='InvalidStateError'&&/[Tt]ransition/.test(r.message||''))e.preventDefault();});})();</script>
 <link rel="stylesheet" href="assets/argilum.css">
 <script src="assets/web.js" defer></script>
+<script src="assets/probadores.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -91,41 +92,69 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
     <div class="contenedor">
       <header class="pagina-cabeza">
         <p class="antetitulo">Descarga</p>
-        <h1 id="t-pagina">Todavía no se puede descargar</h1>
-        <p>Argilum está en fase de pruebas. Cuando salga, será una carpeta que descomprimes y abres con doble clic, sin instalación.</p>
+        <h1 id="t-pagina">De momento, solo para probadores</h1>
+        <p>Argilum está en fase de pruebas. Si eres probador, descárgalo aquí con la contraseña que te dieron.</p>
       </header>
       <div class="descarga">
         <div>
-          <!-- Cuando se publique: cambiar el <button ... disabled> de abajo por un enlace <a href="..."> al .zip,
-               con las clases «boton boton--principal boton--grande» (sin «boton--apagado» ni «disabled»),
-               y poner aquí la huella SHA-256 del archivo. -->
-          <div class="descarga-caja">
+          <!-- El archivo publicado va cifrado con la contraseña de probador (assets/probadores.js y
+               herramientas/descarga/cifrar.py). Cuando sea para todo el mundo, bastará un enlace normal al .zip. -->
+          <div class="descarga-caja" data-probadores>
             <div class="descarga-producto">
               <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="logo-descarga" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1B2D54"/><stop offset="1" stop-color="#0D172E"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#logo-descarga)"/><polyline points="27,80 50,20 73,80" fill="none" stroke="#FFC44D" stroke-width="11.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="60" r="8.5" fill="#F6F2E2"/></svg>
               <div>
                 <p class="descarga-nombre">Argilum para Windows</p>
-                <p class="descarga-estado">Próximamente · versión 0.1</p>
+                <p class="descarga-estado">Versión 0.1.0 · para probadores</p>
               </div>
             </div>
-            <p>Cuando esté lista la primera versión, este botón te dará el archivo, y aquí mismo tendrás un código para comprobar que es el original (su huella <span class="junto">SHA-256</span>).</p>
-            <button type="button" class="boton boton--grande boton--apagado" disabled><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar Argilum · próximamente</button>
+            <p>Al pulsar el botón te pedirá la contraseña que te dieron.</p>
+            <button type="button" class="boton boton--principal boton--grande necesita-js" data-abrir><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar Argilum</button>
+            <noscript><p><strong>Para descargarlo hace falta JavaScript.</strong> Actívalo en tu navegador y recarga la página.</p></noscript>
+            <form class="probador" novalidate hidden>
+              <label for="clave-probador">Contraseña de probador</label>
+              <input id="clave-probador" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="clave-error">
+              <p class="probador-error" id="clave-error" role="alert" data-error hidden></p>
+              <label class="probador-ver"><input type="checkbox" data-ver> Mostrar la contraseña</label>
+              <button type="submit" class="boton boton--principal boton--grande"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar</button>
+              <p class="probador-estado" role="status" data-estado hidden></p>
+              <progress aria-label="Descarga de Argilum" hidden></progress>
+              <p class="descarga-detalle">La contraseña se comprueba en tu navegador: no se envía ni se guarda.</p>
+            </form>
+            <div class="probador-hecho" data-hecho tabindex="-1" hidden>
+              <p><strong>Listo: Argilum-0.1.0.zip está en tus descargas.</strong></p>
+              <ol>
+                <li>Clic derecho en el archivo y «Extraer todo…».</li>
+                <li>Entra en la carpeta «argilum» y abre <strong>ArgilumApp.exe</strong> con doble clic.</li>
+                <li>Si Windows avisa, mira <a href="#aviso-windows">qué verás la primera vez</a>.</li>
+              </ol>
+              <button type="button" class="boton boton--texto" data-otra>Descargarlo otra vez</button>
+            </div>
             <p class="descarga-detalle">Para Windows 10 y 11 de 64&nbsp;bits&nbsp;· unos 27&nbsp;MB&nbsp;· sin&nbsp;instalación</p>
+          </div>
+
+          <div class="smartscreen" id="aviso-windows">
+            <h2>Qué verás la primera vez que lo abras</h2>
+            <p>Esta versión todavía no lleva firma digital, así que Windows puede decir «Windows protegió su PC». Si lo has descargado de esta página, pulsa «Más información» y después «Ejecutar de todas formas».</p>
+            <p>Si Windows o tu antivirus no te dejan abrirlo, no apagues nada: cuéntaselo a quien te dio la contraseña. También es parte de la prueba.</p>
+          </div>
+
+          <div class="smartscreen">
+            <h2>Cómo saber que es el original</h2>
+            <p>El único sitio bueno para descargarlo es esta página. Si lo ves en otro, no lo abras.</p>
+            <p>Para comprobarlo, pulsa con el botón derecho en el menú Inicio, abre Terminal (o PowerShell) y pega esto:</p>
+            <pre class="huella"><code>Get-FileHash "$HOME\Downloads\Argilum-0.1.0.zip"</code></pre>
+            <p>El código que sale (la huella SHA-256) tiene que ser este, sin importar las mayúsculas:</p>
+            <pre class="huella"><code>8cae01a2ee5e0f130a5ff9436f8cfb7c2795edb1e23d5fe3c28d2d20977ce900</code></pre>
+            <p>Y lo que promete sobre tus datos lo puedes <a href="privacidad.html#comprobarlo">comprobar tú</a>, sin fiarte de esta página.</p>
           </div>
 
           <h2 class="subtitulo descarga-titulo">En qué punto está</h2>
           <ul class="estado-proyecto">
             <li class="hecho">El programa funciona: revisa el equipo, el espacio y los juegos.<small>Es lo que ves en la <a href="./#ventana">ventana de ejemplo</a>, con los textos del programa.</small></li>
-            <li class="hecho">Más de 3.300 pruebas automáticas, todas pasadas el 22 de diciembre de 2026.<small>Vigilan, entre otras cosas, que no use internet y que no cambie nada sin permiso.</small></li>
-            <li>Falta probarlo en más equipos.<small>Cada PC es distinto. Hasta entonces, no se reparte.</small></li>
-            <li>Falta decidir la firma digital y cerrar la licencia de uso.<small>No hay fecha: saldrá cuando esto esté.</small></li>
+            <li class="hecho">Más de 4.000 pruebas automáticas, todas pasadas el 24 de diciembre de 2026.<small>Vigilan, entre otras cosas, que no use internet y que no cambie nada sin permiso.</small></li>
+            <li class="hecho">Los primeros probadores ya pueden descargarlo.<small>Cada PC es distinto: ahora toca ver cómo va en los suyos.</small></li>
+            <li>Falta decidir la firma digital y cerrar la licencia de uso.<small>La descarga para todo el mundo saldrá cuando esto esté. No hay fecha.</small></li>
           </ul>
-
-          <div class="smartscreen">
-            <h2>Cómo sabrás que es de fiar</h2>
-            <p>El único enlace bueno será el de esta página. Si hoy lo ves para descargar en otro sitio, no lo abras: todavía no se reparte.</p>
-            <p>Cuando salga, aquí tendrás tres cosas: la huella del archivo y cómo compararla en Windows, si lleva o no firma digital, y qué verás exactamente la primera vez que lo abras.</p>
-            <p>Y lo que promete sobre tus datos lo podrás <a href="privacidad.html#comprobarlo">comprobar tú</a>, sin fiarte de esta página.</p>
-          </div>
         </div>
         <div>
           <h2 class="subtitulo">Lo que necesitas</h2>
@@ -138,7 +167,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
             <dt>Para quitarlo</dt><dd>Borra su carpeta<small>Quedan tus ajustes y el historial: abajo, en «¿Cómo lo desinstalo?», tienes dónde están.</small></dd>
           </dl>
           <div class="mientras">
-            <h2 class="subtitulo">Mientras tanto</h2>
+            <h2 class="subtitulo">Si no eres probador</h2>
             <ul>
               <li><a href="./#ventana">Prueba la ventana de ejemplo</a><span>Se usa aquí mismo, sin descargar nada.</span></li>
               <li><a href="pc-lento.html">Mi PC va lento: qué mirar</a><span>Los pasos, con lo que ya trae Windows.</span></li>
@@ -161,7 +190,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
       <div class="preguntas aparece">
         <details class="pregunta">
           <summary>Mi PC va lento. ¿Me sirve?<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="pregunta-respuesta"><p>Sí, para saber por qué. Argilum mira las causas más comunes: un disco casi lleno, un disco duro antiguo, poca memoria, muchos programas al encender o demasiados días sin reiniciar. No acelera nada por sí solo. Mientras no se pueda descargar, tienes esos mismos pasos en <a href="pc-lento.html">Mi PC va lento</a>.</p></div>
+          <div class="pregunta-respuesta"><p>Sí, para saber por qué. Argilum mira las causas más comunes: un disco casi lleno, un disco duro antiguo, poca memoria, muchos programas al encender o demasiados días sin reiniciar. No acelera nada por sí solo. Mientras la descarga sea solo para probadores, tienes esos mismos pasos en <a href="pc-lento.html">Mi PC va lento</a>.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Cuánto cuesta?<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -189,7 +218,7 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name===
         </details>
         <details class="pregunta">
           <summary>¿Me avisará Windows al abrirlo?<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="pregunta-respuesta"><p>Puede que sí. Windows avisa cuando un programa es nuevo o no lleva firma digital, y la versión de pruebas todavía no la lleva. El día que se publique, la página de descarga dirá si está firmado y qué verás. Mientras tanto, no abras nada que diga ser Argilum: aún no se reparte.</p></div>
+          <div class="pregunta-respuesta"><p>Puede que sí. Windows avisa cuando un programa es nuevo o no lleva firma digital, y la versión de pruebas todavía no la lleva. Arriba, en <a href="#aviso-windows">Qué verás la primera vez</a>, tienes qué pulsar. Ábrelo solo si lo has descargado de esta página.</p></div>
         </details>
         <details class="pregunta">
           <summary>¿Cómo lo desinstalo?<svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
