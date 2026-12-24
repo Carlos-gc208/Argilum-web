@@ -1,0 +1,12 @@
+{
+  "version": "0.1.0",
+  "nombre": "Argilum-0.1.0.zip",
+  "bytes": 26955319,
+  "sha256": "8cae01a2ee5e0f130a5ff9436f8cfb7c2795edb1e23d5fe3c28d2d20977ce900",
+  "archivo": "argilum-0.1.0-9dde66d987.cifrado",
+  "vueltas": 1500000,
+  "sal": "q2WJfWpgjJrC8JBZ7z+53g==",
+  "ivClave": "wmNs1CVKtBF+m+t9",
+  "claveCifrada": "haEmyYi80FMKrwwduxp1mylfiohL7LIzHW8aar4d/BHMi62qAVAgr+tdWva0bV6/",
+  "ivArchivo": "uoZmFBO3V1uhrnmm"
+}
