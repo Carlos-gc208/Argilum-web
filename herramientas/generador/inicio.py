@@ -38,7 +38,7 @@ PAGINAS = [
      '<path d="M7 9h10a4 4 0 0 1 3.9 4.9l-.6 2.6a2 2 0 0 1-3.4.9L15 15H9l-1.9 2.4a2 2 0 0 1-3.4-.9l-.6-2.6A4 4 0 0 1 7 9z"/><path d="M8 11v3M6.5 12.5h3M16 12.5h.01"/>', ''),
     ('guia.html', 'Guía de uso', 'El manual de Argilum, paso a paso: la ventana, los hallazgos, el historial y más.',
      '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a1.5 1.5 0 0 0-1.5-1.5h-5A1.5 1.5 0 0 1 4 17z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 0 1.5-1.5z"/>', ''),
-    ('descarga.html', 'Descarga', 'Todavía no se puede descargar: en qué punto está y qué necesitarás.',
+    ('descarga.html', 'Descarga', 'De momento, solo para probadores: en qué punto está y qué necesitarás.',
      '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', ' class="paginas-descarga"'),
 ]
 
@@ -60,7 +60,7 @@ cuerpo = r'''
         <p class="portada-entradilla">Argilum revisa tu equipo con Windows y te explica lo que ve: memoria, discos, espacio, tarjeta gráfica y programas que arrancan con Windows. Te dice qué conviene mirar, por qué y cómo hacerlo tú.</p>
         <div class="portada-botones">
           <a class="boton boton--principal" href="#ventana">Probar la ventana de ejemplo</a>
-          <a class="boton boton--secundario" href="descarga.html">Descarga: próximamente</a>
+          <a class="boton boton--secundario" href="descarga.html">Descarga para probadores</a>
         </div>
         <p class="portada-ayuda">¿Tu PC va mal hoy? <a href="ayuda.html">Qué mirar, sin descargar nada</a></p>
         <ul class="hechos" aria-label="En pocas palabras">

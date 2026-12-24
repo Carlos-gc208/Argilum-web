@@ -1427,6 +1427,35 @@ html:not(.js) :is(.tema, .menu-movil-tema, .menu-boton, .demo) { display: none; 
   .descarga { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* La descarga para probadores: contraseña, progreso y qué hacer después. */
+.probador { display: grid; gap: 8px; margin-top: 20px; }
+.probador [hidden], .descarga-caja > [hidden] { display: none; }
+.probador > label:first-child { font-weight: 600; }
+.probador input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: 6px;
+  background: var(--entrada);
+}
+.probador input[aria-invalid="true"] { border-color: var(--crit); }
+.probador .probador-error { margin: 0; color: var(--crit); font-weight: 600; }
+.probador .probador-ver { display: flex; align-items: center; gap: 10px; min-height: 32px; justify-self: start; color: var(--suave); cursor: pointer; }
+.probador-ver input { width: 18px; height: 18px; margin: 0; accent-color: var(--acento); }
+.probador .boton { margin-top: 4px; justify-self: start; }
+.probador .boton[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+.probador .probador-estado { margin: 4px 0 0; color: var(--texto); }
+.probador progress { width: 100%; height: 8px; accent-color: var(--acento); }
+.probador .descarga-detalle { margin-top: 4px; }
+.probador-hecho { margin-top: 20px; }
+.probador-hecho:focus { outline: none; }
+.probador-hecho strong { color: var(--texto); }
+.probador-hecho ol { margin: 10px 0 0; padding-left: 1.25rem; color: var(--suave); }
+.probador-hecho .boton { margin-top: 12px; }
+html:not(.js) .necesita-js { display: none; }
+.huella { margin: 10px 0; padding: 12px 14px; border: 1px solid var(--borde); border-radius: 6px; background: var(--hundido); font-size: 0.875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 /* 16. Preguntas frecuentes ------------------------------------------------- */
 .preguntas { border-top: 1px solid var(--borde); }
 @media (min-width: 1000px) {

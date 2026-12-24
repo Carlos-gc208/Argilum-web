@@ -8,7 +8,7 @@ from plantilla import pagina
 VERSIONES = []
 
 AVISO = (None, 'Próximamente', 'La primera versión', [
-    'Todavía no ha salido la primera versión de Argilum. Cuando salga, la tendrás en la página de <a href="descarga.html">Descarga</a>, y aquí verás lo nuevo de cada versión.',
+    'La primera versión de Argilum está en pruebas y, de momento, solo la tienen los probadores. Cuando salga para todo el mundo, la tendrás en la página de <a href="descarga.html">Descarga</a>, y aquí verás lo nuevo de cada versión.',
 ])
 
 items = []

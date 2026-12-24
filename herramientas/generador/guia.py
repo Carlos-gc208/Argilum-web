@@ -26,7 +26,7 @@ cuerpo = r'''
       <p class="antetitulo">Guía de uso</p>
       <h1>Cómo se usa Argilum</h1>
       <p>El manual del programa. No hace falta leerlo entero: ve a lo que te interese.</p>
-      <p class="fecha">Para la versión 0.1.0, que todavía no se ha publicado.</p>
+      <p class="fecha">Para la versión 0.1.0, de momento solo para probadores.</p>
     </header>
 
     <div class="con-indice">
@@ -57,7 +57,7 @@ INDICE
             <li><strong>ArgilumApp.exe</strong>: la ventana. Es el que usarás normalmente.</li>
             <li><strong>argilum.exe</strong>: lo mismo desde la <a href="#comandos">línea de comandos</a>.</li>
           </ul>
-          <p>No hace falta instalar nada: se abre con doble clic. La versión de pruebas todavía no lleva firma digital, así que Windows o tu antivirus pueden avisar la primera vez. El día que se publique, la <a href="descarga.html">página de descarga</a> dirá qué verás.</p>
+          <p>No hace falta instalar nada: se abre con doble clic. La versión de pruebas todavía no lleva firma digital, así que Windows o tu antivirus pueden avisar la primera vez. En <a href="descarga.html#aviso-windows">Descarga</a> tienes qué verás y qué hacer.</p>
           <p>Para quitarlo, borra la carpeta de Argilum. Borra también la carpeta <code>%LOCALAPPDATA%\Argilum</code>, si existe: ahí guarda tus ajustes y el historial de los arreglos (lo explica la pregunta <a href="#guarda-algo">¿Guarda algo por su cuenta?</a>).</p>
         </section>
 

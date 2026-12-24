@@ -25,6 +25,7 @@ sale en directo** a los pocos minutos.
 | `assets/ventana.js` | La ventana de ejemplo: cada pantalla, la ventana de permiso, el historial y las cuentas de Medidas. |
 | `assets/ejemplo.js` | Los datos inventados del equipo de ejemplo (los de las pruebas del programa). |
 | `assets/og.png` | La imagen que sale al compartir el enlace en redes o en mensajería. |
+| `assets/probadores.js`, `descargas/` | La descarga para probadores: pide la contraseña y descifra el archivo. |
 | `favicon.*`, `apple-touch-icon.png`, `assets/icono-*.png`, `assets/logo.svg` | El logo, dibujado como el icono del programa. |
 | `herramientas/` | Lo que no es la web en sí: el generador de las páginas y las pruebas automáticas. Se publica también, pero no enlazado. |
 | `CNAME` | El dominio, argilum.com. No hay que tocarlo. |
@@ -37,12 +38,14 @@ sale en directo** a los pocos minutos.
   en `plantilla.py`, y cada página tiene su script. Para cambiar un texto, cámbialo en el script
   de esa página y ejecuta `python herramientas/generador/todo.py`, que vuelve a escribir todas.
   Si cambias un `.html` a mano, lleva el mismo cambio a su script, o se perderá la próxima vez.
-- **Cuando haya descarga:** en `herramientas/generador/descarga.py`. El botón es un
-  `<button ... disabled>`: hay que cambiarlo por un enlace `<a href="...">` al archivo, con las
-  clases `boton boton--principal boton--grande` (sin `boton--apagado`), y poner su huella SHA-256
-  (hay una nota en el propio archivo). Cambia también el botón «Descarga: próximamente» de la
-  portada (`inicio.py`) y la pregunta frecuente sobre el aviso de Windows (`preguntas.html`) si
-  deja de hacer falta.
+- **La descarga para probadores:** el `.zip` se publica cifrado en `descargas/`, y `assets/probadores.js`
+  lo descifra en el navegador con la contraseña de probador. Para subir otro `.zip` o cambiar la
+  contraseña: `python3 herramientas/descarga/cifrar.py ruta/al.zip VERSIÓN` (necesita `cryptography`) y
+  después `todo.py`. **La contraseña no se escribe nunca en este repositorio, que es público.** Lo ya
+  publicado sigue en el historial de git: cambiar la contraseña no protege los archivos anteriores.
+- **Cuando sea para todo el mundo:** en `herramientas/generador/descarga.py`, cambiar el bloque
+  `data-probadores` por un enlace normal al archivo, y los textos «para probadores» de `inicio.py`,
+  `ayuda.py`, `guia.py`, `novedades.py`, `privacidad.py` y `preguntas.html`.
 - **Una versión nueva:** añade una entrada arriba del todo en la lista `VERSIONES` de `novedades.py` (mientras esté vacía, la página solo dice que la primera versión llegará pronto) y cambia la versión
   en `descarga.py`, `inicio.py`, `guia.py` y `privacidad.py` (busca `0.1`).
 
